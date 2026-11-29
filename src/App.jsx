@@ -9,6 +9,7 @@ import Solicitud from './pages/Solicitud.jsx'
 import Exito from './pages/Exito.jsx'
 import Panel from './pages/Panel.jsx'
 import Publicar from './pages/Publicar.jsx'
+import Historial from './pages/Historial.jsx'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/panel" element={<Panel />} />
           <Route path="/publicar" element={<Publicar />} />
           <Route path="/editar/:id" element={<Publicar />} />
+          <Route path="/historial" element={<Historial />} />
           <Route path="*" element={<Inicio />} />
         </Routes>
       </main>
