@@ -57,6 +57,9 @@ export default function Header() {
           <NavLink to="/historial" className={cls} onClick={close}>
             <History size={16} /> Mis pedidos
           </NavLink>
+          <NavLink to="/precios" className={cls} onClick={close}>
+            Precios
+          </NavLink>
           <NavLink to="/solicitud" className={cls} onClick={close}>
             <ShoppingCart size={16} /> Carrito ({count})
           </NavLink>
