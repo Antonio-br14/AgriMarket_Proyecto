@@ -27,6 +27,9 @@ p.sub{color:var(--gris);margin:0 0 22px;}
 .card .nombre{font-weight:700;}
 .card .precio{color:var(--verde-osc);font-weight:800;}
 .card .prod{color:var(--gris);font-size:13px;}
+.card .foto{position:relative;}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--borde);background:#fff;color:var(--gris);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.fav.activo{color:#c0392b;border-color:#f0c9a8;background:#fff7f4;}
 .btn{display:inline-block;background:var(--verde);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;}
 .btn:hover{background:var(--verde-osc);}
 .btn.sec{background:#fff;color:var(--verde-osc);border:1.5px solid var(--verde);}

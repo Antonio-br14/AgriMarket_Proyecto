@@ -60,6 +60,9 @@ export default function Header() {
           <NavLink to="/precios" className={cls} onClick={close}>
             Precios
           </NavLink>
+          <NavLink to="/favoritos" className={cls} onClick={close}>
+            Favoritos
+          </NavLink>
           <NavLink to="/solicitud" className={cls} onClick={close}>
             <ShoppingCart size={16} /> Carrito ({count})
           </NavLink>
