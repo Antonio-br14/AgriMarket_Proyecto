@@ -5,6 +5,7 @@ import {
   Store,
   ShoppingCart,
   LayoutDashboard,
+  History,
   User,
   LogOut,
   Menu,
@@ -52,6 +53,9 @@ export default function Header() {
           </NavLink>
           <NavLink to="/panel" className={cls} onClick={close}>
             <LayoutDashboard size={16} /> Mi panel
+          </NavLink>
+          <NavLink to="/historial" className={cls} onClick={close}>
+            <History size={16} /> Mis pedidos
           </NavLink>
           <NavLink to="/solicitud" className={cls} onClick={close}>
             <ShoppingCart size={16} /> Carrito ({count})
