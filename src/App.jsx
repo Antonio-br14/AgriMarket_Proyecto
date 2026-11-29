@@ -10,6 +10,7 @@ import Exito from './pages/Exito.jsx'
 import Panel from './pages/Panel.jsx'
 import Publicar from './pages/Publicar.jsx'
 import Historial from './pages/Historial.jsx'
+import Precios from './pages/Precios.jsx'
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/publicar" element={<Publicar />} />
           <Route path="/editar/:id" element={<Publicar />} />
           <Route path="/historial" element={<Historial />} />
+          <Route path="/precios" element={<Precios />} />
           <Route path="*" element={<Inicio />} />
         </Routes>
       </main>
