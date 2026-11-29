@@ -5,6 +5,7 @@ export const KEYS = {
   sesion: 'agri_sesion',
   carrito: 'agri_carrito',
   precios: 'agri_precios',
+  favoritos: 'agri_favoritos',
 }
 
 export const load = (key, fallback) => {

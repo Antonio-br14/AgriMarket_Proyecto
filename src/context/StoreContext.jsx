@@ -42,11 +42,13 @@ export function StoreProvider({ children }) {
     }
     return []
   })
+  const [favoritos, setFavoritos] = useState(() => load(KEYS.favoritos, []))
 
   useEffect(() => { save(KEYS.sesion, user) }, [user])
   useEffect(() => { save(KEYS.productos, productos) }, [productos])
   useEffect(() => { save(KEYS.solicitudes, solicitudes) }, [solicitudes])
   useEffect(() => { save(KEYS.carrito, cart) }, [cart])
+  useEffect(() => { save(KEYS.favoritos, favoritos) }, [favoritos])
 
   const login = (u) => setUser(u)
 
@@ -70,6 +72,9 @@ export function StoreProvider({ children }) {
   })
 
   const removeFromCart = (ix) => setCart((prev) => prev.filter((_, i) => i !== ix))
+
+  const toggleFavorito = (id) =>
+    setFavoritos((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
   const confirmar = (consumidor) => {
     if (!cart.length) return 0
@@ -104,6 +109,7 @@ export function StoreProvider({ children }) {
     productos,
     solicitudes,
     cart,
+    favoritos,
     login,
     entrarComo,
     logout,
@@ -116,6 +122,7 @@ export function StoreProvider({ children }) {
     eliminarProducto,
     responderSolicitud,
     actualizarPerfil,
+    toggleFavorito,
   }
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
