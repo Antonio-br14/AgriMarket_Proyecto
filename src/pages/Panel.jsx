@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 import { useToast } from '../context/ToastContext'
 import { money } from '../data/storage'
+import { solicitudesACsv } from '../data/csv'
 
 export default function Panel() {
   const { user, productos, solicitudes, actualizarPerfil, eliminarProducto, responderSolicitud } =
@@ -30,6 +31,21 @@ export default function Panel() {
   const responder = (id, estado) => {
     responderSolicitud(id, estado)
     push(estado === 'Aceptada' ? 'Solicitud aceptada' : 'Solicitud rechazada')
+  }
+
+  const exportar = () => {
+    if (!solicitudes.length) {
+      push('No hay solicitudes para exportar')
+      return
+    }
+    const blob = new Blob([solicitudesACsv(solicitudes)], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const enlace = document.createElement('a')
+    enlace.href = url
+    enlace.download = 'solicitudes-agrimarket.csv'
+    enlace.click()
+    URL.revokeObjectURL(url)
+    push('Solicitudes exportadas')
   }
 
   return (
@@ -106,7 +122,12 @@ export default function Panel() {
         ))}
       </div>
 
-      <h2>Solicitudes recibidas</h2>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+        <h2>Solicitudes recibidas</h2>
+        <button className="btn sec" onClick={exportar}>
+          Exportar CSV
+        </button>
+      </div>
       {solicitudes.length > 0 ? (
         solicitudes.map((s) => (
           <div className="lista-item" key={s.id}>
