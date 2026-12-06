@@ -28,7 +28,7 @@ export default function Detalle() {
         </Link>
       </p>
       <div className="detalle">
-        <div className="foto">{p.emoji}</div>
+        <div className="foto" aria-hidden="true">{p.emoji}</div>
         <div>
           <span className="etiqueta">{p.categoria}</span>
           <h1 style={{ marginTop: 10 }}>{p.nombre}</h1>
@@ -40,8 +40,9 @@ export default function Detalle() {
           </div>
           <p style={{ color: 'var(--gris)' }}>{p.desc}</p>
           <div className="campo" style={{ maxWidth: 180, marginTop: 16 }}>
-            <label>Cantidad</label>
+            <label htmlFor="detalle-cantidad">Cantidad</label>
             <input
+              id="detalle-cantidad"
               type="number"
               min="1"
               value={qty}

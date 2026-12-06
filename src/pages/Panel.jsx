@@ -72,20 +72,30 @@ export default function Panel() {
       <form onSubmit={guardarPerfil} className="caja" style={{ maxWidth: 640, margin: 0 }}>
         <div className="fila">
           <div className="campo">
-            <label>Finca</label>
-            <input value={perfil.finca} onChange={(e) => setPerfil({ ...perfil, finca: e.target.value })} />
+            <label htmlFor="panel-finca">Finca</label>
+            <input
+              id="panel-finca"
+              value={perfil.finca}
+              onChange={(e) => setPerfil({ ...perfil, finca: e.target.value })}
+            />
           </div>
           <div className="campo">
-            <label>Vereda</label>
-            <input value={perfil.vereda} onChange={(e) => setPerfil({ ...perfil, vereda: e.target.value })} />
+            <label htmlFor="panel-vereda">Vereda</label>
+            <input
+              id="panel-vereda"
+              value={perfil.vereda}
+              onChange={(e) => setPerfil({ ...perfil, vereda: e.target.value })}
+            />
           </div>
         </div>
         <div className="campo">
-          <label>Teléfono de contacto</label>
+          <label htmlFor="panel-telefono">Teléfono de contacto</label>
           <input
+            id="panel-telefono"
             value={perfil.telefono}
             onChange={(e) => setPerfil({ ...perfil, telefono: e.target.value })}
             placeholder="Número de contacto"
+            autoComplete="tel"
           />
         </div>
         <button className="btn" type="submit">
@@ -100,7 +110,7 @@ export default function Panel() {
       <div className="grid" style={{ marginTop: 14 }}>
         {misProductos.map((p) => (
           <div className="card" key={p.id}>
-            <div className="foto">{p.emoji}</div>
+            <div className="foto" aria-hidden="true">{p.emoji}</div>
             <div className="cuerpo">
               <div className="nombre">{p.nombre}</div>
               <div className="precio">
@@ -110,10 +120,10 @@ export default function Panel() {
                 {p.productor} · {p.vereda}
               </div>
               <div className="fila" style={{ marginTop: 8 }}>
-                <Link className="btn sec" to={`/editar/${p.id}`}>
+                <Link className="btn sec" to={`/editar/${p.id}`} aria-label={'Editar ' + p.nombre}>
                   Editar
                 </Link>
-                <button className="btn sec" onClick={() => eliminar(p.id)}>
+                <button className="btn sec" onClick={() => eliminar(p.id)} aria-label={'Eliminar ' + p.nombre}>
                   Eliminar
                 </button>
               </div>
@@ -131,7 +141,7 @@ export default function Panel() {
       {solicitudes.length > 0 ? (
         solicitudes.map((s) => (
           <div className="lista-item" key={s.id}>
-            <div className="mini">📦</div>
+            <div className="mini" aria-hidden="true">📦</div>
             <div className="info">
               <b>Solicitud #{String(s.id).slice(-4)}</b>
               <small>

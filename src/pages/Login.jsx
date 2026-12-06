@@ -23,17 +23,34 @@ export default function Login() {
     <div className="caja">
       <h1>Ingresar</h1>
       <p className="sub">Acceda a su cuenta de AgriMarket.</p>
-      <div className="campo">
-        <label>Correo</label>
-        <input type="email" defaultValue="maria@ejemplo.com" />
-      </div>
-      <div className="campo">
-        <label>Contraseña</label>
-        <input type="password" defaultValue="123456" />
-      </div>
-      <button className="btn bloque" onClick={entrar}>
-        Ingresar
-      </button>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          entrar()
+        }}
+      >
+        <div className="campo">
+          <label htmlFor="login-correo">Correo</label>
+          <input
+            id="login-correo"
+            type="email"
+            defaultValue="maria@ejemplo.com"
+            autoComplete="email"
+          />
+        </div>
+        <div className="campo">
+          <label htmlFor="login-clave">Contraseña</label>
+          <input
+            id="login-clave"
+            type="password"
+            defaultValue="123456"
+            autoComplete="current-password"
+          />
+        </div>
+        <button className="btn bloque" type="submit">
+          Ingresar
+        </button>
+      </form>
       <p style={{ textAlign: 'center', marginTop: 14, color: 'var(--gris)' }}>
         ¿No tiene cuenta? <Link className="link" to="/registro">Regístrese</Link>
       </p>

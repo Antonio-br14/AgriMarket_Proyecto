@@ -44,7 +44,7 @@ export default function Header() {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <nav className={open ? 'abierto' : ''}>
+        <nav aria-label="Navegación principal" className={open ? 'abierto' : ''}>
           <NavLink to="/" end className={cls} onClick={close}>
             <Store size={16} /> Inicio
           </NavLink>

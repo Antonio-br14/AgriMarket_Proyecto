@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header.jsx'
+import TitleManager from './components/TitleManager.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Login from './pages/Login.jsx'
 import Registro from './pages/Registro.jsx'
@@ -16,8 +17,19 @@ import Favoritos from './pages/Favoritos.jsx'
 export default function App() {
   return (
     <>
+      <a
+        className="skip-link"
+        href="#contenido"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('contenido')?.focus()
+        }}
+      >
+        Saltar al contenido
+      </a>
+      <TitleManager />
       <Header />
-      <main className="contenedor">
+      <main id="contenido" tabIndex={-1} className="contenedor">
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/login" element={<Login />} />
