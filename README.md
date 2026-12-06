@@ -9,6 +9,20 @@ Prototipo funcional de una plataforma web para la **comercialización directa de
 
 ![Pantalla de inicio](capturas/inicio.png)
 
+## Entrega final - Análisis y diseño de sistemas
+
+Este repositorio se reutiliza para la entrega final del proyecto AgriMarket. El MVP es **solo frontend**: usa React, Vite y `localStorage` como mecanismo de persistencia; no requiere backend ni base de datos para desplegarse.
+
+- **Docente:** Tatiana Lizbeth Cabrera Vargas
+- **Repositorio:** https://github.com/Antonio-br14/AgriMarket-
+- **Figma:** https://www.figma.com/design/OuKVpZzNMY4gfrzjhDTxwI/AgriMarket-%C2%B7-Actividad-2?node-id=0-1&t=SHYAk67AYlZdsncD-1
+- **Maze T1:** https://app.maze.co/report/New-study-4/ykGh1wnJfOYDm833uOWc-KEgSqdMraWq/intro
+- **Maze T2:** https://app.maze.co/report/New-study-2/FgxTy2l8CzEH-yPNlGfcoVYQTollZhWS/intro
+- **Maze T3:** https://app.maze.co/report/New-study-3/ciOTRa9qbv0eXY5-kMX7-RwHb5oNltQL/intro
+- **Trello:** https://trello.com/b/cvtxjMnA/agrimarket
+- **Despliegue:** pendiente de publicar en Vercel, Netlify o GitHub Pages.
+- **Video:** pendiente de cargar y enlazar en el documento consolidado.
+
 ## Contenido
 
 - **Prototipo funcional** del producto mínimo viable (MVP): registro, perfil del productor, publicación de productos, catálogo, búsqueda, detalle y solicitudes de compra.
@@ -91,9 +105,10 @@ Abre la URL que indica la terminal (por defecto http://localhost:5173).
 
 ```bash
 npm test
+npm run test:coverage
 ```
 
-Incluye pruebas de utilidades (formato de moneda y almacenamiento) y de renderizado del catálogo.
+Incluye pruebas de utilidades, componentes, rutas, formularios, carrito, panel y flujo de compra. Cobertura actual: **94,09 % de líneas/statements** y **86,97 % de ramas**; el umbral configurado es 85 % de líneas/statements, 80 % de ramas y 70 % de funciones.
 
 ## Integración continua
 
@@ -101,8 +116,8 @@ El repositorio incluye `.github/workflows/ci.yml`, que ejecuta lint, pruebas y b
 
 ## Despliegue
 
+- **Vercel:** importa el repositorio, framework Vite, build `npm run build`, output `dist`. No requiere variables de entorno ni backend.
 - **Netlify:** usa `netlify.toml` (build `npm run build`, publica `dist`).
-- **Vercel:** usa `vercel.json`.
 - **GitHub Pages:** publica el contenido de `dist/` (la app usa HashRouter, por lo que no requiere configuración de rutas).
 
 ## Equipo
