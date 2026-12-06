@@ -11,18 +11,22 @@ export default function Registro() {
   const [email, setEmail] = useState('')
   const [rol, setRol] = useState('consumidor')
   const [error, setError] = useState('')
+  const [campoError, setCampoError] = useState('')
 
   const enviar = (e) => {
     e.preventDefault()
     if (!nombre.trim()) {
       setError('Escribe tu nombre completo.')
+      setCampoError('nombre')
       return
     }
     if (!email.includes('@')) {
       setError('Escribe un correo válido.')
+      setCampoError('correo')
       return
     }
     setError('')
+    setCampoError('')
     registrar({ nombre: nombre.trim(), email: email.trim(), rol })
     push('Cuenta creada. ¡Bienvenido a AgriMarket!')
     nav(rol === 'productor' ? '/panel' : '/')
@@ -34,30 +38,51 @@ export default function Registro() {
       <p className="sub">Regístrese como productor o consumidor.</p>
       <form onSubmit={enviar} noValidate>
         <div className="campo">
-          <label>Nombre completo</label>
-          <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej. María Fernanda" />
+          <label htmlFor="registro-nombre">Nombre completo</label>
+          <input
+            id="registro-nombre"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            placeholder="Ej. María Fernanda"
+            autoComplete="name"
+            aria-invalid={campoError === 'nombre'}
+            aria-describedby={error ? 'registro-error' : undefined}
+          />
         </div>
         <div className="campo">
-          <label>Correo</label>
+          <label htmlFor="registro-correo">Correo</label>
           <input
+            id="registro-correo"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="correo@ejemplo.com"
+            autoComplete="email"
+            aria-invalid={campoError === 'correo'}
+            aria-describedby={error ? 'registro-error' : undefined}
           />
         </div>
         <div className="campo">
-          <label>Contraseña</label>
-          <input type="password" defaultValue="123456" />
+          <label htmlFor="registro-clave">Contraseña</label>
+          <input
+            id="registro-clave"
+            type="password"
+            defaultValue="123456"
+            autoComplete="new-password"
+          />
         </div>
         <div className="campo">
-          <label>Rol</label>
-          <select value={rol} onChange={(e) => setRol(e.target.value)}>
+          <label htmlFor="registro-rol">Rol</label>
+          <select id="registro-rol" value={rol} onChange={(e) => setRol(e.target.value)}>
             <option value="consumidor">Consumidor</option>
             <option value="productor">Productor</option>
           </select>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && (
+          <p className="error" id="registro-error" role="alert">
+            {error}
+          </p>
+        )}
         <button className="btn bloque" type="submit">
           Registrarme
         </button>

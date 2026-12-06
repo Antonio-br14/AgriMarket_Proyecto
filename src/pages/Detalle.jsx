@@ -40,8 +40,9 @@ export default function Detalle() {
           </div>
           <p style={{ color: 'var(--gris)' }}>{p.desc}</p>
           <div className="campo" style={{ maxWidth: 180, marginTop: 16 }}>
-            <label>Cantidad</label>
+            <label htmlFor="detalle-cantidad">Cantidad</label>
             <input
+              id="detalle-cantidad"
               type="number"
               min="1"
               value={qty}

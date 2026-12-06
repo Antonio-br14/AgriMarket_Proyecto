@@ -72,20 +72,30 @@ export default function Panel() {
       <form onSubmit={guardarPerfil} className="caja" style={{ maxWidth: 640, margin: 0 }}>
         <div className="fila">
           <div className="campo">
-            <label>Finca</label>
-            <input value={perfil.finca} onChange={(e) => setPerfil({ ...perfil, finca: e.target.value })} />
+            <label htmlFor="panel-finca">Finca</label>
+            <input
+              id="panel-finca"
+              value={perfil.finca}
+              onChange={(e) => setPerfil({ ...perfil, finca: e.target.value })}
+            />
           </div>
           <div className="campo">
-            <label>Vereda</label>
-            <input value={perfil.vereda} onChange={(e) => setPerfil({ ...perfil, vereda: e.target.value })} />
+            <label htmlFor="panel-vereda">Vereda</label>
+            <input
+              id="panel-vereda"
+              value={perfil.vereda}
+              onChange={(e) => setPerfil({ ...perfil, vereda: e.target.value })}
+            />
           </div>
         </div>
         <div className="campo">
-          <label>Teléfono de contacto</label>
+          <label htmlFor="panel-telefono">Teléfono de contacto</label>
           <input
+            id="panel-telefono"
             value={perfil.telefono}
             onChange={(e) => setPerfil({ ...perfil, telefono: e.target.value })}
             placeholder="Número de contacto"
+            autoComplete="tel"
           />
         </div>
         <button className="btn" type="submit">

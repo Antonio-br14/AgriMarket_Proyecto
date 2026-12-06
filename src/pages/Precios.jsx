@@ -9,11 +9,13 @@ export default function Precios() {
   const [precios, setPrecios] = useState(() => load(KEYS.precios, []))
   const [form, setForm] = useState({ producto: '', precio: '', fecha: hoy() })
   const [error, setError] = useState('')
+  const [campoError, setCampoError] = useState('')
 
   const registrar = (e) => {
     e.preventDefault()
     if (!form.producto.trim() || !form.precio || Number(form.precio) <= 0 || !form.fecha) {
       setError('Complete el producto, un precio mayor que cero y la fecha.')
+      setCampoError(!form.producto.trim() ? 'producto' : 'precio')
       return
     }
     const nuevo = {
@@ -27,6 +29,7 @@ export default function Precios() {
     save(KEYS.precios, siguiente)
     setForm({ producto: '', precio: '', fecha: hoy() })
     setError('')
+    setCampoError('')
     push('Precio de referencia registrado')
   }
 
@@ -38,33 +41,44 @@ export default function Precios() {
       <form onSubmit={registrar} className="caja" noValidate style={{ maxWidth: 640, margin: 0 }}>
         <div className="fila">
           <div className="campo">
-            <label>Producto</label>
+            <label htmlFor="precio-producto">Producto</label>
             <input
+              id="precio-producto"
               value={form.producto}
               onChange={(e) => setForm({ ...form, producto: e.target.value })}
               placeholder="Ej.: Plátano hartón"
+              aria-invalid={campoError === 'producto'}
+              aria-describedby={error ? 'precio-error' : undefined}
             />
           </div>
           <div className="campo">
-            <label>Precio por unidad (COP)</label>
+            <label htmlFor="precio-valor">Precio por unidad (COP)</label>
             <input
+              id="precio-valor"
               type="number"
               min="1"
               value={form.precio}
               onChange={(e) => setForm({ ...form, precio: e.target.value })}
               placeholder="2500"
+              aria-invalid={campoError === 'precio'}
+              aria-describedby={error ? 'precio-error' : undefined}
             />
           </div>
           <div className="campo">
-            <label>Fecha</label>
+            <label htmlFor="precio-fecha">Fecha</label>
             <input
+              id="precio-fecha"
               type="date"
               value={form.fecha}
               onChange={(e) => setForm({ ...form, fecha: e.target.value })}
             />
           </div>
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && (
+          <p className="error" id="precio-error" role="alert">
+            {error}
+          </p>
+        )}
         <button className="btn" type="submit">
           Registrar precio
         </button>
