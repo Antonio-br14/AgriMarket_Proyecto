@@ -10,7 +10,7 @@ export default function ProductCard({ p }) {
   return (
     <div className="card">
       <div className="foto">
-        {p.emoji}
+        <span aria-hidden="true">{p.emoji}</span>
         <button
           className={`fav ${fav ? 'activo' : ''}`}
           onClick={() => toggleFavorito(p.id)}
@@ -24,7 +24,14 @@ export default function ProductCard({ p }) {
         <div className="nombre">{p.nombre}</div>
         <div className="precio">{money(p.precio)} / {p.unidad}</div>
         <div className="prod">{p.productor} · {p.vereda}</div>
-        <Link className="btn" style={{ marginTop: 8 }} to={`/producto/${p.id}`}>Ver producto</Link>
+        <Link
+          className="btn"
+          style={{ marginTop: 8 }}
+          to={`/producto/${p.id}`}
+          aria-label={'Ver producto: ' + p.nombre}
+        >
+          Ver producto
+        </Link>
       </div>
     </div>
   )

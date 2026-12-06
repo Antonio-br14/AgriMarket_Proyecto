@@ -90,7 +90,7 @@ export default function Precios() {
       ) : (
         precios.map((p) => (
           <div className="lista-item" key={p.id}>
-            <div className="mini">🏷️</div>
+            <div className="mini" aria-hidden="true">🏷️</div>
             <div className="info">
               <b>{p.producto}</b>
               <small>Vigente desde {p.fecha}</small>

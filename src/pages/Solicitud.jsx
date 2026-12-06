@@ -56,7 +56,7 @@ export default function Solicitud() {
       <p className="sub">Revise los productos y confirme su solicitud.</p>
       {cart.map((i, ix) => (
         <div className="lista-item" key={ix}>
-          <div className="mini">{i.emoji}</div>
+          <div className="mini" aria-hidden="true">{i.emoji}</div>
           <div className="info">
             <b>{i.nombre}</b>
             <small>
@@ -64,7 +64,12 @@ export default function Solicitud() {
             </small>
           </div>
           <div style={{ fontWeight: 800, color: 'var(--verde-osc)' }}>{money(i.precio * i.cant)}</div>
-          <button className="btn sec" style={{ padding: '6px 10px' }} onClick={() => removeFromCart(ix)}>
+          <button
+            className="btn sec"
+            style={{ padding: '6px 10px' }}
+            onClick={() => removeFromCart(ix)}
+            aria-label={'Quitar ' + i.nombre}
+          >
             Quitar
           </button>
         </div>

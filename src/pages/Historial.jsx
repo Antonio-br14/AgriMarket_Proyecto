@@ -23,7 +23,7 @@ export default function Historial() {
       ) : (
         mias.map((s) => (
           <div className="lista-item" key={s.id}>
-            <div className="mini">🧾</div>
+            <div className="mini" aria-hidden="true">🧾</div>
             <div className="info">
               <b>Solicitud #{String(s.id).slice(-4)}</b>
               <small>

@@ -28,7 +28,7 @@ export default function Detalle() {
         </Link>
       </p>
       <div className="detalle">
-        <div className="foto">{p.emoji}</div>
+        <div className="foto" aria-hidden="true">{p.emoji}</div>
         <div>
           <span className="etiqueta">{p.categoria}</span>
           <h1 style={{ marginTop: 10 }}>{p.nombre}</h1>
