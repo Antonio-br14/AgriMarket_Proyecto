@@ -2,6 +2,13 @@ import { createContext, useContext } from 'react'
 import { KEYS } from '../data/storage'
 import { seedData } from '../data/seed'
 import { usePersistentState } from '../hooks/usePersistentState'
+import { agregarAlCarrito, quitarDelCarrito, totalCarrito } from '../domain/carrito'
+import { crearSolicitud, responderSolicitud as responderEnLista } from '../domain/solicitudes'
+import {
+  actualizarProducto as actualizarEnLista,
+  crearProducto,
+  eliminarProducto as eliminarDeLista,
+} from '../domain/productos'
 import {
   CONSUMIDOR_DEMO,
   PRODUCTOR_DEMO,
@@ -36,42 +43,34 @@ export function StoreProvider({ children }) {
 
   const registrar = (datos) => setUser({ id: Date.now(), ...datos })
 
-  const addToCart = (p, cant) => setCart((prev) => {
-    const ex = prev.find((i) => i.id === p.id)
-    if (ex) return prev.map((i) => i.id === p.id ? { ...i, cant: i.cant + cant } : i)
-    return [...prev, { id: p.id, nombre: p.nombre, precio: p.precio, emoji: p.emoji, cant, unidad: p.unidad }]
-  })
+  const addToCart = (p, cant) => setCart((prev) => agregarAlCarrito(prev, p, cant))
 
-  const removeFromCart = (ix) => setCart((prev) => prev.filter((_, i) => i !== ix))
+  const removeFromCart = (ix) => setCart((prev) => quitarDelCarrito(prev, ix))
 
   const toggleFavorito = (id) =>
     setFavoritos((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
   const confirmar = (consumidor) => {
     if (!cart.length) return 0
-    const total = cart.reduce((s, i) => s + i.precio * i.cant, 0)
+    const total = totalCarrito(cart)
     setSolicitudes((prev) => [
       ...prev,
-      { id: Date.now(), items: cart.slice(), total, estado: 'Pendiente', consumidor: consumidor || user?.nombre || 'Invitado', fecha: new Date().toLocaleDateString('es-CO') },
+      crearSolicitud({ items: cart, consumidor: consumidor || user?.nombre || 'Invitado' }),
     ])
     setCart([])
     return total
   }
 
-  const publicar = (datos) => {
-    setProductos((prev) => [
-      { id: Date.now(), ...datos, productor: 'José Ramón', vereda: 'El Naranjal' },
-      ...prev,
-    ])
-  }
+  const publicar = (datos) =>
+    setProductos((prev) => [crearProducto(datos, PRODUCTOR_DEMO), ...prev])
 
   const actualizarProducto = (id, datos) =>
-    setProductos((prev) => prev.map((p) => (p.id === id ? { ...p, ...datos } : p)))
+    setProductos((prev) => actualizarEnLista(prev, id, datos))
 
-  const eliminarProducto = (id) => setProductos((prev) => prev.filter((p) => p.id !== id))
+  const eliminarProducto = (id) => setProductos((prev) => eliminarDeLista(prev, id))
 
   const responderSolicitud = (id, estado) =>
-    setSolicitudes((prev) => prev.map((s) => (s.id === id ? { ...s, estado } : s)))
+    setSolicitudes((prev) => responderEnLista(prev, id, estado))
 
   const actualizarPerfil = (datos) => setUser((prev) => ({ ...prev, ...datos }))
 

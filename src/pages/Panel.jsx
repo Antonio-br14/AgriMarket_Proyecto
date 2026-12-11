@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 import { useToast } from '../context/ToastContext'
 import { money } from '../data/storage'
+import { PRODUCTOR_DEMO } from '../data/demo'
 import { solicitudesACsv } from '../data/csv'
 
 export default function Panel() {
   const { user, productos, solicitudes, actualizarPerfil, eliminarProducto, responderSolicitud } =
     useStore()
   const { push } = useToast()
-  const misProductos = productos.filter((p) => p.productor === 'José Ramón')
+  const misProductos = productos.filter((p) => p.productor === PRODUCTOR_DEMO.nombre)
   const ventas = solicitudes.reduce((s, x) => s + x.total, 0)
   const [perfil, setPerfil] = useState({
     finca: user?.finca || 'Finca El Naranjal',
