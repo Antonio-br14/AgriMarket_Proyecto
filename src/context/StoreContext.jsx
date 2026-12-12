@@ -1,62 +1,40 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-import { KEYS, load, save } from '../data/storage'
+import { createContext, useContext } from 'react'
+import { KEYS } from '../data/storage'
 import { seedData } from '../data/seed'
+import { usePersistentState } from '../hooks/usePersistentState'
+import { agregarAlCarrito, quitarDelCarrito, totalCarrito } from '../domain/carrito'
+import { crearSolicitud, responderSolicitud as responderEnLista } from '../domain/solicitudes'
+import {
+  actualizarProducto as actualizarEnLista,
+  crearProducto,
+  eliminarProducto as eliminarDeLista,
+} from '../domain/productos'
+import {
+  CONSUMIDOR_DEMO,
+  PRODUCTOR_DEMO,
+  carritoDemo,
+  demoActiva,
+  solicitudesDemo,
+} from '../data/demo'
 
 const StoreContext = createContext(null)
 
 export function StoreProvider({ children }) {
   seedData()
 
-  const [user, setUser] = useState(() => load(KEYS.sesion, null))
-  const [productos, setProductos] = useState(() => load(KEYS.productos, []))
-  const [solicitudes, setSolicitudes] = useState(() => {
-    const s = load(KEYS.solicitudes, [])
-    if (s.length) return s
-    // Ayuda para demostracion/capturas: #/panel?demo=panel
-    if (typeof window !== 'undefined' && window.location.hash.includes('demo=panel')) {
-      return [
-        {
-          id: 900001,
-          items: [
-            { id: 1, nombre: 'Plátano hartón', precio: 2500, cant: 2, unidad: 'kg', emoji: '🍌' },
-            { id: 4, nombre: 'Lechuga', precio: 1500, cant: 1, unidad: 'unidad', emoji: '🥬' },
-          ],
-          total: 6500,
-          estado: 'Pendiente',
-          consumidor: 'María Fernanda',
-          fecha: new Date().toLocaleDateString('es-CO'),
-        },
-      ]
-    }
-    return s
-  })
-  const [cart, setCart] = useState(() => {
-    const c = load(KEYS.carrito, [])
-    if (c.length) return c
-    // Ayuda para demostracion/capturas: #/solicitud?demo=carrito
-    if (typeof window !== 'undefined' && window.location.hash.includes('demo=carrito')) {
-      return [
-        { id: 1, nombre: 'Plátano hartón', precio: 2500, emoji: '🍌', cant: 2, unidad: 'kg' },
-        { id: 4, nombre: 'Lechuga', precio: 1500, emoji: '🥬', cant: 1, unidad: 'unidad' },
-      ]
-    }
-    return []
-  })
-  const [favoritos, setFavoritos] = useState(() => load(KEYS.favoritos, []))
-
-  useEffect(() => { save(KEYS.sesion, user) }, [user])
-  useEffect(() => { save(KEYS.productos, productos) }, [productos])
-  useEffect(() => { save(KEYS.solicitudes, solicitudes) }, [solicitudes])
-  useEffect(() => { save(KEYS.carrito, cart) }, [cart])
-  useEffect(() => { save(KEYS.favoritos, favoritos) }, [favoritos])
+  const [user, setUser] = usePersistentState(KEYS.sesion, null)
+  const [productos, setProductos] = usePersistentState(KEYS.productos, [])
+  const [solicitudes, setSolicitudes] = usePersistentState(KEYS.solicitudes, () =>
+    demoActiva('demo=panel') ? solicitudesDemo() : [],
+  )
+  const [cart, setCart] = usePersistentState(KEYS.carrito, () =>
+    demoActiva('demo=carrito') ? carritoDemo() : [],
+  )
+  const [favoritos, setFavoritos] = usePersistentState(KEYS.favoritos, [])
 
   const login = (u) => setUser(u)
 
-  const entrarComo = (rol) => setUser(
-    rol === 'productor'
-      ? { id: 2, nombre: 'José Ramón', rol: 'productor', vereda: 'El Naranjal', finca: 'Finca El Naranjal' }
-      : { id: 1, nombre: 'María Fernanda', rol: 'consumidor' }
-  )
+  const entrarComo = (rol) => setUser(rol === 'productor' ? PRODUCTOR_DEMO : CONSUMIDOR_DEMO)
 
   const logout = () => {
     setUser(null)
@@ -65,42 +43,34 @@ export function StoreProvider({ children }) {
 
   const registrar = (datos) => setUser({ id: Date.now(), ...datos })
 
-  const addToCart = (p, cant) => setCart((prev) => {
-    const ex = prev.find((i) => i.id === p.id)
-    if (ex) return prev.map((i) => i.id === p.id ? { ...i, cant: i.cant + cant } : i)
-    return [...prev, { id: p.id, nombre: p.nombre, precio: p.precio, emoji: p.emoji, cant, unidad: p.unidad }]
-  })
+  const addToCart = (p, cant) => setCart((prev) => agregarAlCarrito(prev, p, cant))
 
-  const removeFromCart = (ix) => setCart((prev) => prev.filter((_, i) => i !== ix))
+  const removeFromCart = (ix) => setCart((prev) => quitarDelCarrito(prev, ix))
 
   const toggleFavorito = (id) =>
     setFavoritos((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
   const confirmar = (consumidor) => {
     if (!cart.length) return 0
-    const total = cart.reduce((s, i) => s + i.precio * i.cant, 0)
+    const total = totalCarrito(cart)
     setSolicitudes((prev) => [
       ...prev,
-      { id: Date.now(), items: cart.slice(), total, estado: 'Pendiente', consumidor: consumidor || user?.nombre || 'Invitado', fecha: new Date().toLocaleDateString('es-CO') },
+      crearSolicitud({ items: cart, consumidor: consumidor || user?.nombre || 'Invitado' }),
     ])
     setCart([])
     return total
   }
 
-  const publicar = (datos) => {
-    setProductos((prev) => [
-      { id: Date.now(), ...datos, productor: 'José Ramón', vereda: 'El Naranjal' },
-      ...prev,
-    ])
-  }
+  const publicar = (datos) =>
+    setProductos((prev) => [crearProducto(datos, PRODUCTOR_DEMO), ...prev])
 
   const actualizarProducto = (id, datos) =>
-    setProductos((prev) => prev.map((p) => (p.id === id ? { ...p, ...datos } : p)))
+    setProductos((prev) => actualizarEnLista(prev, id, datos))
 
-  const eliminarProducto = (id) => setProductos((prev) => prev.filter((p) => p.id !== id))
+  const eliminarProducto = (id) => setProductos((prev) => eliminarDeLista(prev, id))
 
   const responderSolicitud = (id, estado) =>
-    setSolicitudes((prev) => prev.map((s) => (s.id === id ? { ...s, estado } : s)))
+    setSolicitudes((prev) => responderEnLista(prev, id, estado))
 
   const actualizarPerfil = (datos) => setUser((prev) => ({ ...prev, ...datos }))
 
