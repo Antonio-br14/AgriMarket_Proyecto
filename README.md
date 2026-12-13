@@ -108,7 +108,7 @@ npm test
 npm run test:coverage
 ```
 
-Incluye pruebas de utilidades, componentes, rutas, formularios, carrito, panel y flujo de compra. Cobertura actual: **94,09 % de líneas/statements** y **86,97 % de ramas**; el umbral configurado es 85 % de líneas/statements, 80 % de ramas y 70 % de funciones.
+Incluye 49 pruebas en 9 archivos: unitarias de dominio, datos y hooks, de componentes y de integración. Cobertura actual: **94,4 % de líneas/statements**, **88,44 % de ramas** y **72,54 % de funciones**; el umbral configurado es 85 % de líneas/statements, 80 % de ramas y 70 % de funciones.
 
 ## Integración continua
 
@@ -117,7 +117,7 @@ El repositorio incluye `.github/workflows/ci.yml`, que ejecuta lint, pruebas y b
 ## Despliegue
 
 - **Vercel:** importa el repositorio, framework Vite, build `npm run build`, output `dist`. No requiere variables de entorno ni backend.
-- **Netlify:** usa `netlify.toml` (build `npm run build`, publica `dist`).
+- **Netlify:** https://agrimarketac.netlify.app/ (build `npm run build`, publica `dist`).
 - **GitHub Pages:** publica el contenido de `dist/` (la app usa HashRouter, por lo que no requiere configuración de rutas).
 
 ## Equipo
