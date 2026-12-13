@@ -9,7 +9,34 @@ Prototipo funcional de una plataforma web para la **comercialización directa de
 
 ![Pantalla de inicio](capturas/inicio.png)
 
+## Actividad 5 - Implementación del prototipo en POO
+
+Entrega final del curso **Proyecto de software** (docente Ana Milena Mosquera). El prototipo funcional de la Actividad 4 se transcribió a una **aplicación de consola en JavaScript/Node.js** que aplica programación orientada a objetos: clases, encapsulamiento con campos privados, herencia, polimorfismo y abstracción.
+
+- **Código POO:** carpeta [`poo/`](poo/) con dominio, servicio, persistencia, interfaz de consola y pruebas.
+- **Demostración automática:** `npm run poo:demo` recorre el flujo completo sin interacción manual.
+- **Consola interactiva:** `npm run poo`.
+- **Pruebas:** `npm run test:poo` (21 pruebas con el runner de Node).
+- **Prototipo web desplegado:** https://agrimarketac.netlify.app/
+- **Documento final (PDF):** [`docs/Actividad5_Implementacion_AgriMarket.pdf`](docs/Actividad5_Implementacion_AgriMarket.pdf)
+
+### Clases principales
+
+| Clase | Responsabilidad |
+| --- | --- |
+| `Persona` (abstracta) | Datos comunes y contrato del rol. |
+| `Consumidor` | Carrito de compras y solicitudes. |
+| `Productor` | Perfil de la finca y publicación de productos. |
+| `Producto` | Datos, reglas de precio, disponibilidad y estado. |
+| `Carrito` / `ItemCarrito` | Acumulación de productos y cálculo de totales. |
+| `Solicitud` | Estado, transiciones (aceptar/rechazar) y total. |
+| `Catalogo` | Búsqueda, filtro y ordenamiento. |
+| `Tienda` | Casos de uso y coordinación del dominio. |
+| `Repositorio` → `RepositorioArchivo` | Abstracción de persistencia en JSON. |
+
 ## Entrega final - Análisis y diseño de sistemas
+
+> Esta sección corresponde a otra asignatura. La entrega de **Proyecto de software** (Actividad 5) se documenta en la sección anterior y en `docs/Actividad5_Implementacion_AgriMarket.pdf`.
 
 Este repositorio se reutiliza para la entrega final del proyecto AgriMarket. El MVP es **solo frontend**: usa React, Vite y `localStorage` como mecanismo de persistencia; no requiere backend ni base de datos para desplegarse.
 
@@ -26,9 +53,18 @@ Este repositorio se reutiliza para la entrega final del proyecto AgriMarket. El 
 ## Contenido
 
 - **Prototipo funcional** del producto mínimo viable (MVP): registro, perfil del productor, publicación de productos, catálogo, búsqueda, detalle y solicitudes de compra.
+- **Implementación POO en consola** del mismo MVP en la carpeta `poo/`.
 - Documentos del proyecto (formulación y construcción del prototipo) en `docs/`.
 - Capturas de pantalla en `capturas/`.
 - Diagramas (EDT, cronograma, matriz de riesgos y mapa) en `diagramas/`.
+
+### Documentos de la entrega
+
+| Documento | Archivo |
+| --- | --- |
+| Actividad 2 - Formulación del proyecto | `docs/Actividad2_Formulacion_Proyecto_AgriMarket.pdf` |
+| Actividad 4 - Diseño del prototipo | `docs/Actividad4_Prototipo_Funcional_AgriMarket.pdf` |
+| Actividad 5 - Implementación en POO (entrega final) | `docs/Actividad5_Implementacion_AgriMarket.pdf` |
 
 ## Demo sin instalar nada
 
@@ -57,6 +93,16 @@ src/
 │                       Solicitud, Exito, Panel, Publicar
 ├── context/            StoreContext (estado), ToastContext (notificaciones)
 └── data/               seed.js (datos de ejemplo), storage.js
+
+poo/
+├── dominio/            Persona, Producto, Carrito, Solicitud, Catalogo, Tienda
+├── persistencia/       Repositorio, RepositorioArchivo, RepositorioMemoria
+├── interfaz/           Formato de tablas de consola
+├── pruebas/            Pruebas con node:test
+├── index.js            Menú interactivo
+└── demo.js             Demostración guiada
+
+docs/                   Documentos de las actividades 2, 4 y 5
 ```
 
 ## Puesta en marcha
@@ -79,8 +125,11 @@ Abre la URL que indica la terminal (por defecto http://localhost:5173).
 | `npm run preview` | Previsualiza la compilación |
 | `npm run lint` | Análisis estático con ESLint |
 | `npm run format` | Formatea con Prettier |
-| `npm test` | Ejecuta las pruebas |
+| `npm test` | Ejecuta las pruebas del prototipo web |
 | `npm run test:watch` | Pruebas en modo interactivo |
+| `npm run test:poo` | Ejecuta las 21 pruebas de la implementación POO |
+| `npm run poo` | Inicia la consola interactiva de AgriMarket |
+| `npm run poo:demo` | Ejecuta la demostración guiada del flujo completo |
 
 ## Rutas
 
@@ -108,7 +157,9 @@ npm test
 npm run test:coverage
 ```
 
-Incluye 49 pruebas en 9 archivos: unitarias de dominio, datos y hooks, de componentes y de integración. Cobertura actual: **94,4 % de líneas/statements**, **88,44 % de ramas** y **72,54 % de funciones**; el umbral configurado es 85 % de líneas/statements, 80 % de ramas y 70 % de funciones.
+El prototipo web incluye 49 pruebas en 9 archivos: unitarias de dominio, datos y hooks, de componentes y de integración. Cobertura actual: **94,4 % de líneas/statements**, **88,44 % de ramas** y **72,54 % de funciones**; el umbral configurado es 85 % de líneas/statements, 80 % de ramas y 70 % de funciones.
+
+La implementación POO agrega 21 pruebas con `npm run test:poo`: dominio, servicio y persistencia. El total del proyecto es de 70 pruebas automatizadas.
 
 ## Integración continua
 
@@ -127,7 +178,7 @@ El repositorio incluye `.github/workflows/ci.yml`, que ejecuta lint, pruebas y b
 
 Facultad de Ingeniería - Programa de Ingeniería de Software
 Corporación Universitaria Iberoamericana
-Docente: Ana Mosquera
+Docente: Ana Milena Mosquera
 2026
 
 ## Licencia

@@ -8,6 +8,7 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.js',
     css: false,
+    exclude: ['**/node_modules/**', 'poo/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],

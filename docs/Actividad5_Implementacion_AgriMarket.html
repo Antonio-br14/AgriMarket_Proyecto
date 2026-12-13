@@ -1,0 +1,3027 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Actividad 5 - Implementación del prototipo en POO</title>
+<style>
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 2.0; color: #000; }
+  p { margin: 0; text-align: justify; text-indent: 1.27cm; }
+  p.noindent { text-indent: 0; }
+  h1 { font-size: 12pt; font-weight: bold; text-align: center; margin: 18pt 0 6pt 0; }
+  h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: 14pt 0 4pt 0; }
+  h3 { font-size: 12pt; font-weight: bold; font-style: italic; text-align: left; margin: 12pt 0 4pt 0; }
+  ul, ol { margin: 0 0 0 1.27cm; text-align: justify; }
+  li { margin-bottom: 4pt; }
+  .cover { text-align: center; text-indent: 0; line-height: 2.0; }
+  .cover .title { font-weight: bold; }
+  table.tbl { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.15; margin: 6pt 0; }
+  table.tbl th, table.tbl td { border: 1px solid #555; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  table.tbl th { background: #EDEDED; font-weight: bold; }
+  .figtitle { text-indent: 0; font-weight: bold; margin: 8pt 0 0 0; }
+  .figttl { text-indent: 0; font-style: italic; margin: 0 0 4pt 0; }
+  .nota { text-indent: 0; font-size: 10pt; line-height: 1.15; margin: 4pt 0 10pt 0; }
+  .figimg { text-align: center; text-indent: 0; margin: 6pt 0; }
+  .tbltitle { text-indent: 0; font-weight: bold; margin: 8pt 0 0 0; }
+  .tblttl { text-indent: 0; font-style: italic; margin: 0 0 4pt 0; }
+  .ref { text-indent: -1.27cm; margin-left: 1.27cm; text-align: left; margin-bottom: 6pt; }
+  .codigo-titulo { font-family: "Consolas", monospace; font-size: 9pt; font-weight: bold; text-indent: 0; margin: 10pt 0 2pt 0; }
+  pre.code { font-family: "Consolas", monospace; font-size: 8pt; line-height: 1.05; background: #F7F7F7; border: 1px solid #BBBBBB; padding: 5pt 6pt; margin: 2pt 0 10pt 0; text-align: left; text-indent: 0; white-space: pre; }
+  pre.terminal { font-family: "Consolas", monospace; font-size: 7.5pt; line-height: 1.0; background: #FAFAFA; border: 1px solid #999999; padding: 5pt 6pt; margin: 2pt 0 10pt 0; text-align: left; text-indent: 0; white-space: pre; }
+  .pagebreak { page-break-after: always; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+<p class="noindent">&nbsp;</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">&nbsp;</p>
+<p class="title">Actividad 5 - Implementación del prototipo en POO</p>
+<p class="noindent">Manual técnico y continuidad del proyecto AgriMarket</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Antonio José Barrios Reyes</p>
+<p class="noindent">Cristian Santiago Hernández García</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Facultad de Ingeniería</p>
+<p class="noindent">Programa de Ingeniería de Software</p>
+<p class="noindent">Corporación Universitaria Iberoamericana</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Proyecto de software</p>
+<p class="noindent">Docente: Ana Milena Mosquera</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Diciembre de 2026</p>
+</div>
+<div class="pagebreak"></div>
+
+<!-- INTRODUCCION -->
+<h1>Introducción</h1>
+<p>El presente documento cierra el proyecto AgriMarket y da continuidad a la formulación de la Actividad 2 y al prototipo funcional de la Actividad 4 (Barrios Reyes y Hernández García, 2026a, 2026b). En esta fase se entrega el proceso de implementación del prototipo en un lenguaje de programación orientado a objetos, junto con el manual técnico que explica las clases, las decisiones de diseño, las pruebas y la forma de ejecutar la solución. La implementación se construyó con JavaScript sobre Node.js y aplica encapsulamiento, herencia, polimorfismo y abstracción, además de buenas prácticas de validación, manejo de errores, pruebas automatizadas y control de versiones (Martin, 2008; Pressman, 2010).</p>
+<p>El documento se organiza en nueve secciones. Primero se presenta el marco conceptual de la programación orientada a objetos y el lenguaje seleccionado. Luego se retoma la continuidad del proyecto y se describe la arquitectura en capas de la solución. Después se documenta la implementación de cada clase con sus líneas de código, se traza cada historia de usuario frente a la clase o método que la resuelve y se presentan las pruebas y los resultados de calidad. Finalmente, se explican la instalación y el uso, se incluyen las evidencias y se formulan las conclusiones. El código completo, la salida de la demostración y los resultados de las pruebas se incluyen en los anexos y en el repositorio del proyecto.</p>
+<p>La implementación conserva el alcance del producto mínimo viable (MVP) definido en la Actividad 2: registro e ingreso, perfil y publicación del productor, catálogo con búsqueda y filtro, detalle del producto, solicitud de compra, confirmación y respuesta a las solicitudes. Sobre esa base, el código orientado a objetos agrega mejoras de diseño, como el agrupamiento de una solicitud por productor, el cifrado de contraseñas con SHA-256, la separación entre dominio, servicio, persistencia e interfaz, y un conjunto de veintiuna pruebas automatizadas. Estas decisiones buscan un software funcional, mantenible y trazable con las necesidades del territorio (Omaña y Cadenas, 2010).</p>
+
+<!-- 1. MARCO CONCEPTUAL -->
+<h1>1. Marco conceptual de la programación orientada a objetos</h1>
+<p>La programación orientada a objetos (POO) organiza el software alrededor de objetos que combinan estado y comportamiento. Un objeto es una instancia de una clase; la clase define los atributos que describen el estado y los métodos que expresan las operaciones permitidas. Este enfoque facilita modelar el dominio del problema con las mismas nociones que usan los usuarios y reduce el acoplamiento entre partes del sistema (Gamma et al., 1994; Sommerville, 2011). En AgriMarket, las clases <em>Productor</em>, <em>Producto</em>, <em>Carrito</em> y <em>Solicitud</em> representan directamente los conceptos del negocio agrícola.</p>
+
+<h2>1.1 Pilares aplicados</h2>
+<h3>Encapsulamiento</h3>
+<p>El encapsulamiento protege el estado interno y obliga a modificarlo únicamente a través de métodos que validan las reglas. En la implementación se usan campos privados de JavaScript (<em>#atributo</em>) y se exponen lectores controlados; por ejemplo, <em>Producto</em> no permite asignar un precio negativo ni una categoría inexistente. El resultado es que las reglas del negocio no dependen de la interfaz de consola y se pueden probar de forma aislada (Martin, 2008).</p>
+
+<h3>Herencia</h3>
+<p>La herencia permite reutilizar comportamiento común y especializar. <em>Persona</em> concentra identificador, nombre, correo y contraseña cifrada; <em>Consumidor</em> y <em>Productor</em> heredan esos datos y agregan los suyos. Así se evita duplicar validaciones y se garantiza que todo usuario cumpla las mismas reglas mínimas.</p>
+
+<h3>Polimorfismo</h3>
+<p>El polimorfismo permite que un mismo mensaje produzca comportamientos distintos según el objeto. El método <em>describir()</em> se define en <em>Persona</em> y se sobrescribe en <em>Productor</em> para incluir la finca y la vereda; el método <em>rol()</em> se implementa en cada subclase. La tienda trabaja con referencias de tipo <em>Persona</em> sin conocer la clase concreta y delega en el objeto la respuesta correcta.</p>
+
+<h3>Abstracción</h3>
+<p>La abstracción consiste en modelar lo esencial y ocultar el detalle. <em>Persona</em> y <em>Repositorio</em> son clases abstractas: definen el contrato y obligan a las subclases a implementarlo. La tienda depende de <em>Repositorio</em>, no de un archivo o de una base de datos concreta; por eso las pruebas usan <em>RepositorioMemoria</em> y la ejecución real usa <em>RepositorioArchivo</em> sin cambiar la lógica del negocio (Fowler, 2002).</p>
+
+<p class="tbltitle">Tabla 1</p>
+<p class="tblttl">Pilares de la POO y su evidencia en la implementación</p>
+<table class="tbl">
+<tr><th style="width:18%">Pilar</th><th style="width:44%">Implementación en AgriMarket</th><th>Evidencia</th></tr>
+<tr><td>Encapsulamiento</td><td>Campos privados, lectores controlados y validaciones en <em>Producto</em>, <em>Solicitud</em> y <em>Persona</em>; la contraseña se guarda cifrada.</td><td>Sección 4.1 y 4.2; pruebas de dominio.</td></tr>
+<tr><td>Herencia</td><td><em>Consumidor</em> y <em>Productor</em> extienden <em>Persona</em>; <em>RepositorioArchivo</em> y <em>RepositorioMemoria</em> extienden <em>Repositorio</em>.</td><td>Sección 4.1 y 4.7; Figura 2.</td></tr>
+<tr><td>Polimorfismo</td><td><em>rol()</em> y <em>describir()</em> se resuelven según la subclase; la tienda usa <em>Persona</em> y <em>Repositorio</em> como tipos generales.</td><td>Pruebas «Persona…» y «Repositorio…».</td></tr>
+<tr><td>Abstracción</td><td><em>Persona</em> y <em>Repositorio</em> definen contratos; <em>Tienda</em> coordina casos de uso sin depender de detalles de persistencia o de interfaz.</td><td>Sección 4.6 y 4.7; Figura 1.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia con base en Gamma et al. (1994) y Sommerville (2011).</p>
+
+<h2>1.2 Buenas prácticas de programación</h2>
+<p>Además de los pilares de la POO, la implementación adopta prácticas que mejoran la calidad y la mantenibilidad. Los nombres de clases, métodos y variables son descriptivos y están en español; las reglas de validación se concentran en el dominio; los errores se expresan con excepciones propias (<em>ErrorDeValidacion</em>, <em>ErrorDeNegocio</em>, <em>ErrorDeAutenticacion</em>); la configuración se inyecta por constructor (repositorio y reloj); y la lógica se cubre con pruebas automatizadas. El proyecto aplica ESLint y Prettier, mantiene una estructura de carpetas por capas y usa Git con ramas y mensajes convencionales, en línea con las recomendaciones de código limpio y de mejora continua (Martin, 2008; Omaña y Cadenas, 2010).</p>
+
+<h2>1.3 Lenguaje seleccionado</h2>
+<p>Se seleccionó JavaScript sobre Node.js porque el prototipo funcional de la Actividad 4 ya está construido con React y JavaScript, porque el lenguaje soporta programación orientada a objetos basada en clases desde ECMAScript 2015 (Mozilla, s. f.) y porque Node.js permite ejecutar una aplicación de consola sin servidor ni dependencias externas. JavaScript es un lenguaje multiparadigma: admite funciones, objetos y clases; la implementación aprovecha las clases, los campos privados, la herencia y los módulos ES. Node.js aporta los módulos nativos <em>fs</em>, <em>path</em>, <em>crypto</em> y <em>readline</em> para persistencia, rutas, cifrado y entrada de datos (Node.js, s. f.). Esta decisión mantiene la coherencia con el repositorio y con el despliegue web, y reduce el riesgo de reescribir el proyecto en otro lenguaje.</p>
+
+<!-- 2. CONTINUIDAD -->
+<h1>2. Continuidad del proyecto: de la formulación al código</h1>
+<p>La entrega final no es un proyecto nuevo: continúa la formulación de la Actividad 2 y el prototipo funcional de la Actividad 4. La Tabla 2 resume el hilo conductor y muestra cómo cada artefacto previo se convierte en una decisión de implementación.</p>
+
+<p class="tbltitle">Tabla 2</p>
+<p class="tblttl">Continuidad entre las entregas del proyecto AgriMarket</p>
+<table class="tbl">
+<tr><th style="width:16%">Entrega</th><th style="width:30%">Producto obtenido</th><th style="width:28%">Aporte a la entrega final</th><th>Evidencia</th></tr>
+<tr><td>Actividad 2</td><td>Formulación del proyecto: problema, objetivos, alcance, EDT, riesgos, cronograma, presupuesto, requisitos e historias de usuario.</td><td>Define el alcance del MVP y las historias US-01 a US-12 que se implementan o se difieren.</td><td>Documento de formulación (Barrios Reyes y Hernández García, 2026a).</td></tr>
+<tr><td>Actividad 4</td><td>Prototipo funcional de alta fidelidad en React, Vite y CSS, con evaluación con cinco usuarios y refinamiento.</td><td>Aporta las pantallas, los flujos y las reglas de interacción que se transcriben a POO.</td><td>Documento del prototipo (Barrios Reyes y Hernández García, 2026b); aplicación desplegada.</td></tr>
+<tr><td>Actividad 5</td><td>Aplicación de consola en JavaScript/Node con clases, persistencia JSON, pruebas y documentación técnica.</td><td>Implementa el MVP en un lenguaje orientado a objetos y evidencia los pilares de la POO.</td><td>Este documento y el repositorio del proyecto.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia.</p>
+
+<h2>2.1 Síntesis de la Actividad 2</h2>
+<p>La Actividad 2 identificó que en Purísima (Córdoba, Colombia) los pequeños productores dependen de intermediarios, desconocen los precios reales y pierden parte de la cosecha por demoras en la comercialización. La solución propuesta fue una plataforma web de comercialización directa con catálogo y solicitudes de compra. El alcance del MVP quedó delimitado por las historias US-01 a US-10; las historias US-11 (historial de solicitudes) y US-12 (precios de referencia del administrador) se marcaron como fases posteriores. La formulación incluyó objetivos, interesados, estructura de desglose, matriz de riesgos, cronograma y presupuesto, y sirvió de base para el prototipo.</p>
+
+<h2>2.2 Síntesis de la Actividad 4</h2>
+<p>La Actividad 4 construyó un prototipo funcional de alta fidelidad con React 18, Vite, React Router y almacenamiento local. El prototipo permitió registrarse, iniciar sesión, publicar productos, explorar el catálogo, consultar el detalle y generar solicitudes de compra. La evaluación con cinco usuarios y la revisión heurística permitieron ajustar la visibilidad del buscador, la claridad del total y el énfasis en el perfil del productor (Barrios Reyes y Hernández García, 2026b). Ese prototipo es la referencia funcional de esta entrega.</p>
+
+<h2>2.3 Decisión de implementación</h2>
+<p>Como el prototipo estaba escrito con componentes funcionales de React, no evidenciaba por sí solo los conceptos de la POO que exige esta actividad. Por ello se construyó una aplicación de consola independiente, dentro del mismo repositorio, que reutiliza las reglas del MVP y las expresa con clases, objetos, herencia y polimorfismo. La aplicación web desplegada se conserva como evidencia del prototipo y la aplicación de consola se entrega como implementación orientada a objetos. Ambas comparten el mismo dominio y los mismos datos de ejemplo.</p>
+
+<!-- 3. ARQUITECTURA -->
+<h1>3. Arquitectura de la solución</h1>
+<p>La solución se organiza en cuatro capas con dependencias dirigidas hacia el dominio. La capa de interfaz presenta los menús y el formato de salida; la capa de servicio coordina los casos de uso; la capa de dominio contiene las entidades y las reglas; y la capa de persistencia guarda y recupera el estado. Esta separación permite cambiar la interfaz o el almacenamiento sin reescribir las reglas del negocio (Fowler, 2002; Martin, 2008).</p>
+
+<p class="figtitle">Figura 1</p>
+<p class="figttl">Arquitectura en capas de la implementación POO</p>
+<p class="figimg"><img src="figuras/act5_arquitectura.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. La interfaz depende del servicio; el servicio depende del dominio y de la abstracción del repositorio; la persistencia implementa esa abstracción.</p>
+
+<h2>3.1 Estructura del proyecto</h2>
+<p>El código se ubica en la carpeta <em>poo/</em> del repositorio. La Tabla 3 describe la responsabilidad de cada archivo y su tamaño aproximado en líneas.</p>
+
+<p class="tbltitle">Tabla 3</p>
+<p class="tblttl">Estructura de la implementación orientada a objetos</p>
+<table class="tbl">
+<tr><th style="width:30%">Archivo</th><th style="width:52%">Responsabilidad</th><th>Líneas</th></tr>
+<tr><td>poo/dominio/persona.js</td><td>Persona abstracta, Consumidor y Productor.</td><td>121</td></tr>
+<tr><td>poo/dominio/producto.js</td><td>Producto, validaciones y disponibilidad.</td><td>133</td></tr>
+<tr><td>poo/dominio/carrito.js</td><td>ItemCarrito y Carrito; totales y agrupamiento.</td><td>135</td></tr>
+<tr><td>poo/dominio/solicitud.js</td><td>Solicitud y transiciones de estado.</td><td>117</td></tr>
+<tr><td>poo/dominio/catalogo.js</td><td>Catálogo; búsqueda, filtro y orden.</td><td>79</td></tr>
+<tr><td>poo/dominio/tienda.js</td><td>Servicio con los casos de uso del MVP.</td><td>399</td></tr>
+<tr><td>poo/dominio/constantes.js, errores.js, utilidades.js, csv.js</td><td>Constantes, excepciones, validaciones y exportación CSV.</td><td>115</td></tr>
+<tr><td>poo/persistencia/repositorio.js</td><td>Repositorio abstracto, en archivo y en memoria.</td><td>47</td></tr>
+<tr><td>poo/interfaz/consola.js</td><td>Tablas y formato de salida.</td><td>92</td></tr>
+<tr><td>poo/index.js, poo/demo.js</td><td>Menú interactivo y demostración guiada.</td><td>329 y 83</td></tr>
+<tr><td>poo/pruebas/*.test.js</td><td>Pruebas de dominio, servicio y persistencia.</td><td>421</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia. El total del código de la aplicación (sin pruebas) es de aproximadamente 1.150 líneas, y con pruebas supera las 2.000 líneas.</p>
+
+<h2>3.2 Modelo de clases</h2>
+<p>La Figura 2 presenta el diagrama de clases. Las relaciones principales son: <em>Consumidor</em> y <em>Productor</em> heredan de <em>Persona</em>; <em>Carrito</em> se compone de <em>ItemCarrito</em>; <em>Catálogo</em> se compone de <em>Producto</em>; <em>Tienda</em> usa <em>Catálogo</em>, <em>Solicitud</em> y <em>Repositorio</em>; y las implementaciones de <em>Repositorio</em> heredan de la abstracción.</p>
+
+<p class="figtitle">Figura 2</p>
+<p class="figttl">Diagrama de clases de la implementación POO de AgriMarket</p>
+<p class="figimg"><img src="figuras/act5_clases.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. Los métodos se muestran de forma resumida; el código completo está en el Anexo A.</p>
+
+<h2>3.3 Decisiones de diseño</h2>
+<ul>
+<li><strong>Agrupamiento por productor:</strong> al confirmar una solicitud, el carrito se agrupa por productor y se genera una solicitud independiente para cada uno. Esto corrige la simplificación del prototipo, donde una sola solicitud mezclaba productos de varios productores, y permite que cada productor responda solo lo que le corresponde.</li>
+<li><strong>Inyección de dependencias:</strong> <em>Tienda</em> recibe el repositorio y la función de reloj por constructor. Así las pruebas usan memoria y una fecha fija, y la ejecución real usa un archivo JSON y la fecha del sistema.</li>
+<li><strong>Persistencia abstraída:</strong> la interfaz <em>Repositorio</em> desacopla el dominio del almacenamiento. Cambiar a una base de datos implicaría crear una nueva implementación sin tocar las clases del negocio.</li>
+<li><strong>Seguridad básica:</strong> las contraseñas se almacenan como hash SHA-256 y nunca en texto plano; las comparaciones se hacen sobre el hash.</li>
+<li><strong>Errores explícitos:</strong> las excepciones propias distinguen validación, autenticación y reglas de negocio, lo que facilita mensajes claros y pruebas precisas.</li>
+<li><strong>Inmutabilidad de lectura:</strong> los lectores devuelven copias de las colecciones para que el exterior no modifique el estado interno sin pasar por los métodos.</li>
+</ul>
+
+<!-- 4. IMPLEMENTACION -->
+<h1>4. Implementación de las clases (manual técnico)</h1>
+<p>Esta sección documenta las clases principales con sus líneas de código. El código completo de todos los archivos se incluye en el Anexo A. Las referencias de archivo y línea permiten ubicar cada fragmento en el repositorio.</p>
+
+<h2>4.1 Persona, Consumidor y Productor</h2>
+<p><em>Persona</em> es la clase abstracta de la jerarquía. Valida el identificador, el nombre, el correo y la contraseña; cifra la clave con SHA-256; expone el método abstracto <em>rol()</em> y una fábrica <em>desdeJSON()</em> que reconstruye la subclase correcta. <em>Consumidor</em> agrega el carrito y <em>Productor</em> agrega finca, vereda y teléfono, además de sobrescribir <em>describir()</em>.</p>
+<p class="codigo-titulo">poo/dominio/persona.js (Persona abstracta)</p>
+<pre class="code">import { ROL } from './constantes.js'
+import { ErrorDeValidacion } from './errores.js'
+import { cifrarClave, validarEmail, validarTexto } from './utilidades.js'
+import { Carrito } from './carrito.js'
+
+export class Persona {
+  #id
+  #nombre
+  #email
+  #claveHash
+
+  constructor({ id, nombre, email, clave, claveHash }) {
+    const identificador = Number(id)
+    if (!Number.isInteger(identificador) || identificador &lt;= 0) {
+      throw new ErrorDeValidacion('El identificador debe ser un entero positivo.')
+    }
+    this.#id = identificador
+    this.#nombre = validarTexto(nombre, 'nombre')
+    this.#email = validarEmail(email)
+    if (claveHash) {
+      this.#claveHash = String(claveHash)
+    } else {
+      this.#claveHash = cifrarClave(validarTexto(clave, 'contraseña', { min: 6 }))
+    }
+  }
+
+  get id() {
+    return this.#id
+  }
+
+  get nombre() {
+    return this.#nombre
+  }
+
+  get email() {
+    return this.#email
+  }
+
+  get rol() {
+    throw new Error('El rol debe definirse en la subclase.')
+  }
+
+  verificarClave(clave) {
+    return this.#claveHash === cifrarClave(String(clave))
+  }
+
+  describir() {
+    return `${this.#nombre} &lt;${this.#email}&gt;`
+  }
+
+  toJSON() {
+    return {
+      id: this.#id,
+      nombre: this.#nombre,
+      email: this.#email,
+      claveHash: this.#claveHash,
+      rol: this.rol,
+    }
+  }
+
+  static desdeJSON(datos) {
+    if (datos.rol === ROL.PRODUCTOR) return Productor.desdeJSON(datos)
+    if (datos.rol === ROL.CONSUMIDOR) return Consumidor.desdeJSON(datos)
+    throw new ErrorDeValidacion(`Rol desconocido: ${datos.rol}`)
+  }
+}</pre>
+<p class="codigo-titulo">poo/dominio/persona.js (subclases)</p>
+<pre class="code">export class Consumidor extends Persona {
+  #carrito
+
+  constructor(datos) {
+    super(datos)
+    this.#carrito =
+      datos.carrito instanceof Carrito
+        ? datos.carrito
+        : Carrito.desdeJSON(datos.carrito)
+  }
+
+  get rol() {
+    return ROL.CONSUMIDOR
+  }
+
+  get carrito() {
+    return this.#carrito
+  }
+
+  toJSON() {
+    return { ...super.toJSON(), carrito: this.#carrito.toJSON() }
+  }
+
+  static desdeJSON(datos) {
+    return new Consumidor(datos)
+  }
+}
+
+export class Productor extends Persona {
+  #finca
+  #vereda
+  #telefono
+
+  constructor(datos) {
+    super(datos)
+    this.#finca = validarTexto(datos.finca ?? 'Finca sin nombre', 'finca')
+    this.#vereda = validarTexto(datos.vereda ?? 'Sin vereda', 'vereda')
+    this.#telefono = String(datos.telefono ?? '').trim()
+  }
+
+  get rol() {
+    return ROL.PRODUCTOR
+  }
+
+  get finca() {
+    return this.#finca
+  }
+
+  get vereda() {
+    return this.#vereda
+  }
+
+  get telefono() {
+    return this.#telefono
+  }
+
+  actualizarPerfil({ finca, vereda, telefono } = {}) {
+    if (finca !== undefined) this.#finca = validarTexto(finca, 'finca')
+    if (vereda !== undefined) this.#vereda = validarTexto(vereda, 'vereda')
+    if (telefono !== undefined) this.#telefono = String(telefono).trim()
+    return this
+  }
+
+  describir() {
+    return `${this.nombre} · ${this.#finca} (${this.#vereda})`
+  }
+
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      finca: this.#finca,
+      vereda: this.#vereda,
+      telefono: this.#telefono,
+    }
+  }
+
+  static desdeJSON(datos) {
+    return new Productor(datos)
+  }
+}
+</pre>
+<p>La herencia se evidencia en <em>Consumidor extends Persona</em> y <em>Productor extends Persona</em>. El polimorfismo se observa en <em>rol()</em> y <em>describir()</em>: la tienda invoca estos métodos sin conocer la clase concreta. El encapsulamiento se garantiza con los campos <em>#nombre</em>, <em>#email</em> y <em>#claveHash</em>, que no son accesibles desde fuera de la clase.</p>
+
+<h2>4.2 Producto</h2>
+<p><em>Producto</em> modela un bien ofrecido por un productor. El constructor valida el identificador, el nombre, la categoría, la unidad, el precio y la cantidad; el método <em>disponible()</em> combina el estado activo con la existencia; <em>actualizar()</em> revalida los cambios y <em>desactivar()</em> implementa una eliminación lógica.</p>
+<p class="codigo-titulo">poo/dominio/producto.js</p>
+<pre class="code">import { CATEGORIAS, UNIDADES } from './constantes.js'
+import { ErrorDeValidacion } from './errores.js'
+import {
+  validarEnteroNoNegativo,
+  validarEnteroPositivo,
+  validarTexto,
+} from './utilidades.js'
+
+export class Producto {
+  #id
+  #nombre
+  #categoria
+  #precio
+  #unidad
+  #cantidad
+  #desc
+  #emoji
+  #productorId
+  #productor
+  #vereda
+  #activo
+
+  constructor(datos) {
+    const identificador = Number(datos.id)
+    if (!Number.isInteger(identificador) || identificador &lt;= 0) {
+      throw new ErrorDeValidacion('El identificador del producto es inválido.')
+    }
+    this.#id = identificador
+    this.#nombre = validarTexto(datos.nombre, 'nombre del producto')
+    if (!CATEGORIAS.includes(datos.categoria)) {
+      throw new ErrorDeValidacion(`Categoría inválida: ${datos.categoria}`)
+    }
+    this.#categoria = datos.categoria
+    if (!UNIDADES.includes(datos.unidad)) {
+      throw new ErrorDeValidacion(`Unidad inválida: ${datos.unidad}`)
+    }
+    this.#unidad = datos.unidad
+    this.#precio = validarEnteroPositivo(datos.precio, 'precio')
+    this.#cantidad = validarEnteroNoNegativo(datos.cantidad, 'cantidad')
+    this.#desc = String(datos.desc ?? '').trim()
+    this.#emoji = String(datos.emoji ?? '🌽')
+    this.#productorId = Number(datos.productorId)
+    this.#productor = validarTexto(datos.productor, 'productor')
+    this.#vereda = validarTexto(datos.vereda, 'vereda')
+    this.#activo = datos.activo !== false
+  }
+
+  get id() {
+    return this.#id
+  }
+
+  get nombre() {
+    return this.#nombre
+  }
+
+  get categoria() {
+    return this.#categoria
+  }
+
+  get precio() {
+    return this.#precio
+  }
+
+  get unidad() {
+    return this.#unidad
+  }
+
+  get cantidad() {
+    return this.#cantidad
+  }
+
+  get desc() {
+    return this.#desc
+  }
+
+  get emoji() {
+    return this.#emoji
+  }
+
+  get productorId() {
+    return this.#productorId
+  }
+
+  get productor() {
+    return this.#productor
+  }
+
+  get vereda() {
+    return this.#vereda
+  }
+
+  get activo() {
+    return this.#activo
+  }
+
+  get disponible() {
+    return this.#activo &amp;&amp; this.#cantidad &gt; 0
+  }
+
+  actualizar({ nombre, categoria, unidad, precio, cantidad, desc, emoji } = {}) {
+    if (nombre !== undefined) {
+      this.#nombre = validarTexto(nombre, 'nombre del producto')
+    }
+    if (categoria !== undefined) {
+      if (!CATEGORIAS.includes(categoria)) {
+        throw new ErrorDeValidacion(`Categoría inválida: ${categoria}`)
+      }
+      this.#categoria = categoria
+    }
+    if (unidad !== undefined) {
+      if (!UNIDADES.includes(unidad)) {
+        throw new ErrorDeValidacion(`Unidad inválida: ${unidad}`)
+      }
+      this.#unidad = unidad
+    }
+    if (precio !== undefined) {
+      this.#precio = validarEnteroPositivo(precio, 'precio')
+    }
+    if (cantidad !== undefined) {
+      this.#cantidad = validarEnteroNoNegativo(cantidad, 'cantidad')
+    }
+    if (desc !== undefined) this.#desc = String(desc).trim()
+    if (emoji !== undefined) this.#emoji = String(emoji)
+    return this
+  }
+
+  desactivar() {
+    this.#activo = false
+    return this
+  }
+
+  toJSON() {
+    return {</pre>
+<p>Las validaciones impiden precios negativos o decimales, categorías fuera del catálogo y cantidades negativas. La prueba «Producto: valida precio, categoría, unidad y disponibilidad» verifica estos casos.</p>
+
+<h2>4.3 Carrito e ItemCarrito</h2>
+<p><em>ItemCarrito</em> guarda una copia de los datos del producto y la cantidad; su <em>subtotal()</em> se calcula con el precio y la cantidad. <em>Carrito</em> compone los ítems, acumula cantidades cuando se agrega el mismo producto, calcula el total y agrupa por productor para generar solicitudes independientes.</p>
+<p class="codigo-titulo">poo/dominio/carrito.js</p>
+<pre class="code">import { ErrorDeNegocio, NoEncontrado } from './errores.js'
+import { validarEnteroPositivo } from './utilidades.js'
+
+export class ItemCarrito {
+  #productoId
+  #nombre
+  #precio
+  #unidad
+  #emoji
+  #productorId
+  #cantidad
+
+  constructor(producto, cantidad) {
+    this.#productoId = producto.id
+    this.#nombre = producto.nombre
+    this.#precio = producto.precio
+    this.#unidad = producto.unidad
+    this.#emoji = producto.emoji
+    this.#productorId = producto.productorId
+    this.#cantidad = validarEnteroPositivo(cantidad, 'cantidad')
+  }
+
+  get productoId() {
+    return this.#productoId
+  }
+
+  get nombre() {
+    return this.#nombre
+  }
+
+  get precio() {
+    return this.#precio
+  }
+
+  get unidad() {
+    return this.#unidad
+  }
+
+  get emoji() {
+    return this.#emoji
+  }
+
+  get productorId() {
+    return this.#productorId
+  }
+
+  get cantidad() {
+    return this.#cantidad
+  }
+
+  get subtotal() {
+    return this.#precio * this.#cantidad
+  }
+
+  aumentar(cantidad) {
+    this.#cantidad = validarEnteroPositivo(
+      this.#cantidad + Number(cantidad),
+      'cantidad',
+    )
+    return this
+  }
+
+  toJSON() {
+    return {
+      productoId: this.#productoId,
+      nombre: this.#nombre,
+      precio: this.#precio,
+      unidad: this.#unidad,
+      emoji: this.#emoji,
+      productorId: this.#productorId,
+      cantidad: this.#cantidad,
+    }
+  }
+
+  static desdeJSON(datos) {
+    return new ItemCarrito(
+      {
+        id: datos.productoId,
+        nombre: datos.nombre,
+        precio: datos.precio,
+        unidad: datos.unidad,
+        emoji: datos.emoji,
+        productorId: datos.productorId,
+      },
+      datos.cantidad,
+    )
+  }
+}
+
+export class Carrito {
+  #items
+
+  constructor(items = []) {
+    this.#items = items
+  }
+
+  get items() {
+    return [...this.#items]
+  }
+
+  get vacio() {
+    return this.#items.length === 0
+  }
+
+  get total() {
+    return this.#items.reduce((suma, item) =&gt; suma + item.subtotal, 0)
+  }
+
+  get cantidadProductos() {
+    return this.#items.reduce((suma, item) =&gt; suma + item.cantidad, 0)
+  }
+
+  agregar(producto, cantidad) {
+    if (!producto.disponible) {
+      throw new ErrorDeNegocio(
+        `El producto "${producto.nombre}" no está disponible.`,
+      )
+    }
+    const existente = this.#items.find(
+      (item) =&gt; item.productoId === producto.id,
+    )
+    if (existente) {
+      existente.aumentar(cantidad)
+      return this
+    }
+    this.#items.push(new ItemCarrito(producto, cantidad))
+    return this
+  }
+
+  quitar(indice) {
+    if (indice &lt; 0 || indice &gt;= this.#items.length) {
+      throw new NoEncontrado('El artículo indicado no existe en la solicitud.')
+    }
+    this.#items.splice(indice, 1)
+    return this
+  }
+
+  vaciar() {
+    this.#items = []
+    return this
+  }
+
+  agruparPorProductor() {
+    const grupos = new Map()
+    for (const item of this.#items) {
+      if (!grupos.has(item.productorId)) grupos.set(item.productorId, [])
+      grupos.get(item.productorId).push(item)
+    }
+    return grupos
+  }
+
+  toJSON() {
+    return this.#items.map((item) =&gt; item.toJSON())
+  }
+
+  static desdeJSON(lista) {
+    if (!Array.isArray(lista)) return new Carrito()
+    return new Carrito(lista.map((item) =&gt; ItemCarrito.desdeJSON(item)))
+  }
+}
+</pre>
+<p>La composición se representa con el atributo privado <em>#items</em> y se refleja en el diagrama de clases con un rombo. Los lectores devuelven una copia del arreglo para proteger el estado.</p>
+
+<h2>4.4 Solicitud</h2>
+<p><em>Solicitud</em> representa un pedido de un consumidor a un productor. Calcula el total a partir de los ítems, valida la forma de entrega y controla las transiciones de estado: una solicitud pendiente puede aceptarse o rechazarse una sola vez. El método privado <em>#cambiarEstado()</em> impide respuestas dobles.</p>
+<p class="codigo-titulo">poo/dominio/solicitud.js</p>
+<pre class="code">import { ENTREGAS, ESTADO } from './constantes.js'
+import { ErrorDeNegocio, ErrorDeValidacion } from './errores.js'
+import { ItemCarrito } from './carrito.js'
+import { fechaCorta, validarTexto } from './utilidades.js'
+
+export class Solicitud {
+  #id
+  #items
+  #total
+  #estado
+  #consumidorId
+  #consumidor
+  #productorId
+  #fecha
+  #entrega
+  #direccion
+  #telefono
+
+  constructor(datos) {
+    const identificador = Number(datos.id)
+    if (!Number.isInteger(identificador) || identificador &lt;= 0) {
+      throw new ErrorDeValidacion('El identificador de la solicitud es inválido.')
+    }
+    if (!datos.items?.length) {
+      throw new ErrorDeNegocio('La solicitud debe tener al menos un producto.')
+    }
+    if (!ENTREGAS.includes(datos.entrega ?? ENTREGAS[0])) {
+      throw new ErrorDeValidacion(`Forma de entrega inválida: ${datos.entrega}`)
+    }
+    this.#id = identificador
+    this.#items = datos.items.map((item) =&gt;
+      item instanceof ItemCarrito ? item : ItemCarrito.desdeJSON(item),
+    )
+    this.#total = this.#items.reduce((suma, item) =&gt; suma + item.subtotal, 0)
+    this.#estado = datos.estado ?? ESTADO.PENDIENTE
+    this.#consumidorId = Number(datos.consumidorId)
+    this.#consumidor = validarTexto(datos.consumidor, 'consumidor')
+    this.#productorId = Number(datos.productorId)
+    this.#fecha = datos.fecha ?? fechaCorta()
+    this.#entrega = datos.entrega ?? ENTREGAS[0]
+    this.#direccion = validarTexto(datos.direccion, 'dirección')
+    this.#telefono = validarTexto(datos.telefono, 'teléfono')
+  }
+
+  get id() {
+    return this.#id
+  }
+
+  get items() {
+    return [...this.#items]
+  }
+
+  get total() {
+    return this.#total
+  }
+
+  get estado() {
+    return this.#estado
+  }
+
+  get consumidorId() {
+    return this.#consumidorId
+  }
+
+  get consumidor() {
+    return this.#consumidor
+  }
+
+  get productorId() {
+    return this.#productorId
+  }
+
+  get fecha() {
+    return this.#fecha
+  }
+
+  get entrega() {
+    return this.#entrega
+  }
+
+  get direccion() {
+    return this.#direccion
+  }
+
+  get telefono() {
+    return this.#telefono
+  }
+
+  get pendiente() {
+    return this.#estado === ESTADO.PENDIENTE
+  }
+
+  get resumen() {
+    return this.#items
+      .map((item) =&gt; `${item.cantidad} ${item.unidad} ${item.nombre}`)
+      .join(' | ')
+  }
+
+  aceptar() {
+    this.#cambiarEstado(ESTADO.ACEPTADA)
+    return this
+  }
+
+  rechazar() {
+    this.#cambiarEstado(ESTADO.RECHAZADA)
+    return this
+  }
+
+  #cambiarEstado(nuevoEstado) {
+    if (this.#estado !== ESTADO.PENDIENTE) {
+      throw new ErrorDeNegocio(
+        `La solicitud #${this.#id} ya fue ${this.#estado.toLowerCase()}.`,
+      )
+    }
+    this.#estado = nuevoEstado
+  }
+</pre>
+<p>La prueba «Solicitud: calcula total, cambia de estado y bloquea dobles respuestas» verifica el cálculo y la transición. Este control evita que un productor acepte y rechace la misma solicitud.</p>
+
+<h2>4.5 Catálogo</h2>
+<p><em>Catálogo</em> encapsula la colección de productos y ofrece operaciones de consulta: listar disponibles, filtrar por categoría, buscar por nombre o productor y ordenar por precio o nombre. No modifica el estado de los productos; su responsabilidad es la consulta.</p>
+<p class="codigo-titulo">poo/dominio/catalogo.js</p>
+<pre class="code">import { ORDENES } from './constantes.js'
+import { NoEncontrado } from './errores.js'
+import { Producto } from './producto.js'
+
+export class Catalogo {
+  #productos
+
+  constructor(productos = []) {
+    this.#productos = productos.map((producto) =&gt;
+      producto instanceof Producto ? producto : Producto.desdeJSON(producto),
+    )
+  }
+
+  get productos() {
+    return [...this.#productos]
+  }
+
+  get disponibles() {
+    return this.#productos.filter((producto) =&gt; producto.disponible)
+  }
+
+  get categorias() {
+    return [...new Set(this.#productos.map((producto) =&gt; producto.categoria))]
+  }
+
+  agregar(producto) {
+    this.#productos.unshift(producto)
+    return producto
+  }
+
+  buscarPorId(id) {
+    const producto = this.#productos.find(
+      (item) =&gt; String(item.id) === String(id),
+    )
+    if (!producto) throw new NoEncontrado(`Producto ${id} no encontrado.`)
+    return producto
+  }
+
+  eliminar(id) {
+    const producto = this.buscarPorId(id)
+    this.#productos = this.#productos.filter((item) =&gt; item !== producto)
+    return producto
+  }
+
+  deProductor(productorId) {
+    return this.#productos.filter(
+      (producto) =&gt; producto.productorId === Number(productorId),
+    )
+  }
+
+  listar({
+    categoria = 'Todos',
+    texto = '',
+    orden = ORDENES.RELEVANCIA,
+  } = {}) {
+    let resultados = this.disponibles
+    if (categoria !== 'Todos') {
+      resultados = resultados.filter(
+        (producto) =&gt; producto.categoria === categoria,
+      )
+    }
+    if (texto) {
+      const buscado = String(texto).toLowerCase()
+      resultados = resultados.filter((producto) =&gt;
+        `${producto.nombre} ${producto.productor}`
+          .toLowerCase()
+          .includes(buscado),
+      )
+    }
+    if (orden === ORDENES.PRECIO_ASC) {
+      resultados = [...resultados].sort((a, b) =&gt; a.precio - b.precio)
+    }
+    if (orden === ORDENES.PRECIO_DESC) {
+      resultados = [...resultados].sort((a, b) =&gt; b.precio - a.precio)
+    }
+    if (orden === ORDENES.NOMBRE) {
+      resultados = [...resultados].sort((a, b) =&gt;
+        a.nombre.localeCompare(b.nombre, 'es'),
+      )</pre>
+<p>La separación entre <em>Catálogo</em> y <em>Producto</em> evita que una clase concentre demasiadas responsabilidades. La prueba «Catálogo: filtra, busca, ordena y consulta por productor» cubre los cuatro criterios de orden y la búsqueda.</p>
+
+<h2>4.6 Tienda: servicio y casos de uso</h2>
+<p><em>Tienda</em> es el servicio de aplicación. Carga y guarda el estado, registra usuarios, autentica, publica y actualiza productos, administra el carrito, confirma solicitudes, responde y exporta. Antes de cada operación valida el rol y la propiedad del recurso; por ejemplo, solo el productor dueño puede modificar un producto y solo el destinatario puede responder una solicitud.</p>
+<p class="codigo-titulo">poo/dominio/tienda.js (registro, ingreso y publicación)</p>
+<pre class="code">  async registrar({
+    nombre,
+    email,
+    clave,
+    rol = ROL.CONSUMIDOR,
+    finca,
+    vereda,
+    telefono,
+  }) {
+    if (this.buscarUsuarioPorEmail(email)) {
+      throw new ErrorDeValidacion(
+        'Ya existe una cuenta registrada con ese correo electrónico.',
+      )
+    }
+    const datos = {
+      id: siguienteId(this.#usuarios),
+      nombre,
+      email,
+      clave,
+      finca,
+      vereda,
+      telefono,
+    }
+    const persona =
+      rol === ROL.PRODUCTOR ? new Productor(datos) : new Consumidor(datos)
+    this.#usuarios.push(persona)
+    await this.#persistir()
+    return persona
+  }
+
+  autenticar(email, clave) {
+    const usuario = this.buscarUsuarioPorEmail(email)
+    if (!usuario || !usuario.verificarClave(clave)) {
+      throw new ErrorDeAutenticacion('Correo o contraseña incorrectos.')
+    }
+    return usuario
+  }
+
+  listarProductos(opciones) {
+    return this.#catalogo.listar(opciones)
+  }
+
+  obtenerProducto(id) {
+    return this.#catalogo.buscarPorId(id)
+  }
+
+  productosDe(productorId) {
+    return this.#catalogo.deProductor(productorId)
+  }
+
+  async publicar(productor, datos) {
+    this.#exigirProductor(productor)
+    const producto = new Producto({
+      id: siguienteId(this.#catalogo.productos),
+      ...datos,
+      productorId: productor.id,
+      productor: productor.nombre,
+      vereda: productor.vereda,
+    })
+    this.#catalogo.agregar(producto)
+    await this.#persistir()
+    return producto
+  }
+
+  async actualizarProducto(productor, id, datos) {
+    this.#exigirProductor(productor)
+    const producto = this.#catalogo.buscarPorId(id)
+    if (producto.productorId !== productor.id) {
+      throw new ErrorDeNegocio(
+        'Solo el productor dueño puede modificar este producto.',
+      )
+    }
+    producto.actualizar(datos)
+    await this.#persistir()
+    return producto
+  }
+
+  async desactivarProducto(productor, id) {
+    this.#exigirProductor(productor)
+    const producto = this.#catalogo.buscarPorId(id)
+    if (producto.productorId !== productor.id) {
+      throw new ErrorDeNegocio(
+        'Solo el productor dueño puede desactivar este producto.',
+      )
+    }
+    producto.desactivar()
+    await this.#persistir()
+    return producto
+  }
+
+  async actualizarPerfil(productor, datos) {
+    this.#exigirProductor(productor)
+    productor.actualizarPerfil(datos)
+    await this.#persistir()
+    return productor
+  }
+
+  async agregarAlCarrito(consumidor, productoId, cantidad) {
+    this.#exigirConsumidor(consumidor)
+    const producto = this.#catalogo.buscarPorId(productoId)
+    consumidor.carrito.agregar(producto, cantidad)
+    await this.#persistir()
+    return consumidor.carrito
+  }
+
+  async quitarDelCarrito(consumidor, indice) {
+    this.#exigirConsumidor(consumidor)
+    consumidor.carrito.quitar(indice)
+    await this.#persistir()
+    return consumidor.carrito
+  }
+</pre>
+<p class="codigo-titulo">poo/dominio/tienda.js (confirmación, respuesta y exportación)</p>
+<pre class="code">  async confirmarSolicitud(consumidor, datos = {}) {
+    this.#exigirConsumidor(consumidor)
+    const carrito = consumidor.carrito
+    if (carrito.vacio) {
+      throw new ErrorDeNegocio(
+        'La solicitud está vacía. Agregue productos del catálogo.',
+      )
+    }
+    const nombre = validarTexto(
+      datos.nombre ?? consumidor.nombre,
+      'nombre de quien recibe',
+    )
+    const direccion = validarTexto(datos.direccion, 'dirección')
+    const telefono = validarTexto(datos.telefono, 'teléfono')
+    const entrega = datos.entrega ?? 'Domicilio'
+    let id = siguienteId(this.#solicitudes)
+    const creadas = []
+    for (const [productorId, items] of carrito.agruparPorProductor()) {
+      const solicitud = new Solicitud({
+        id: id++,
+        items,
+        consumidorId: consumidor.id,
+        consumidor: nombre,
+        productorId,
+        fecha: fechaCorta(this.#ahora()),
+        entrega,
+        direccion,
+        telefono,
+      })
+      this.#solicitudes.push(solicitud)
+      creadas.push(solicitud)
+    }
+    carrito.vaciar()
+    await this.#persistir()
+    return creadas
+  }
+
+  solicitudesDeConsumidor(consumidor) {
+    this.#exigirConsumidor(consumidor)
+    return this.#solicitudes
+      .filter((solicitud) =&gt; solicitud.consumidorId === consumidor.id)
+      .sort((a, b) =&gt; b.id - a.id)
+  }
+
+  solicitudesDeProductor(productor) {
+    this.#exigirProductor(productor)
+    return this.#solicitudes
+      .filter((solicitud) =&gt; solicitud.productorId === productor.id)
+      .sort((a, b) =&gt; b.id - a.id)
+  }
+
+  async responderSolicitud(productor, id, aceptar) {
+    this.#exigirProductor(productor)
+    const solicitud = this.#solicitudes.find(
+      (item) =&gt; item.id === Number(id),
+    )
+    if (!solicitud) {
+      throw new ErrorDeNegocio(`La solicitud #${id} no existe.`)
+    }
+    if (solicitud.productorId !== productor.id) {
+      throw new ErrorDeNegocio(
+        'Solo el productor destinatario puede responder esta solicitud.',
+      )
+    }
+    if (aceptar) solicitud.aceptar()
+    else solicitud.rechazar()
+    await this.#persistir()
+    return solicitud
+  }
+
+  ventasEstimadas(productor) {
+    return this.solicitudesDeProductor(productor)
+      .filter((solicitud) =&gt; solicitud.estado !== ESTADO.RECHAZADA)
+      .reduce((total, solicitud) =&gt; total + solicitud.total, 0)
+  }
+
+  exportarSolicitudesCsv(productor) {
+    return solicitudesACsv(this.solicitudesDeProductor(productor))
+  }
+}</pre>
+<p>El método <em>confirmarSolicitud()</em> recorre el mapa de grupos por productor, crea una solicitud por cada uno, vacía el carrito y persiste el estado. La respuesta usa un booleano <em>aceptar</em> y delega la transición en la clase <em>Solicitud</em>; así la regla de negocio queda en el dominio y no en el servicio.</p>
+
+<h2>4.7 Repositorio y persistencia</h2>
+<p><em>Repositorio</em> define el contrato <em>cargar()</em> y <em>guardar(estado)</em>. <em>RepositorioArchivo</em> implementa el contrato con un archivo JSON y crea la carpeta si no existe; <em>RepositorioMemoria</em> guarda una copia en memoria y se usa en pruebas y en la demostración. Esta abstracción permite sustituir el almacenamiento sin cambiar la tienda.</p>
+<p class="codigo-titulo">poo/persistencia/repositorio.js</p>
+<pre class="code">import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
+
+export class Repositorio {
+  async cargar() {
+    throw new Error('El método cargar() debe implementarse.')
+  }
+
+  async guardar(_estado) {
+    throw new Error('El método guardar() debe implementarse.')
+  }
+}
+
+export class RepositorioMemoria extends Repositorio {
+  #estado
+
+  constructor(estado = null) {
+    super()
+    this.#estado = estado
+  }
+
+  async cargar() {
+    return this.#estado ? structuredClone(this.#estado) : null
+  }
+
+  async guardar(estado) {
+    this.#estado = structuredClone(estado)
+  }
+}
+
+export class RepositorioArchivo extends Repositorio {
+  #ruta
+
+  constructor(ruta) {
+    super()
+    if (!ruta) throw new Error('El repositorio de archivo requiere una ruta.')
+    this.#ruta = ruta
+  }
+
+  get ruta() {
+    return this.#ruta
+  }
+
+  async cargar() {
+    try {
+      const contenido = await readFile(this.#ruta, 'utf8')
+      return JSON.parse(contenido)</pre>
+<p>El archivo de datos se guarda en <em>poo/datos/agrimarket.json</em> y está excluido del control de versiones para no publicar datos de ejecución. La prueba de persistencia crea una carpeta temporal, guarda, recupera y verifica el carrito y los usuarios.</p>
+
+<h2>4.8 Interfaz de consola</h2>
+<p>La interfaz usa el módulo nativo <em>readline/promises</em> para leer datos y un formateador propio para imprimir tablas. El menú principal permite ingresar, registrarse o consultar el catálogo; el menú del consumidor permite ver el catálogo, el detalle, la solicitud, confirmar y consultar el historial; el menú del productor permite ver el panel, publicar, editar, desactivar, consultar solicitudes, exportar CSV y editar el perfil.</p>
+<p class="codigo-titulo">poo/interfaz/consola.js (formato de tablas)</p>
+<pre class="code">import { dinero } from '../dominio/utilidades.js'
+
+const ANCHO = 78
+
+export const linea = (caracter = '=') =&gt; console.log(caracter.repeat(ANCHO))
+
+export function titulo(texto) {
+  linea()
+  console.log(texto)
+  linea()
+}
+
+export function subtitulo(texto) {
+  console.log(`\n--- ${texto} ---`)
+}
+
+function imprimirTabla(columnas, filas) {
+  if (!filas.length) {
+    console.log('Sin registros para mostrar.')
+    return
+  }
+  const anchos = columnas.map((columna, indice) =&gt;
+    Math.max(
+      columna.length,
+      ...filas.map((fila) =&gt; String(fila[indice] ?? '').length),
+    ),
+  )
+  const separador = '+' + anchos.map((ancho) =&gt; '-'.repeat(ancho + 2)).join('+') + '+'
+  const formatear = (celdas) =&gt;
+    '| ' +
+    celdas
+      .map((celda, indice) =&gt; String(celda ?? '').padEnd(anchos[indice]))
+      .join(' | ') +
+    ' |'
+
+  console.log(separador)
+  console.log(formatear(columnas))
+  console.log(separador)
+  for (const fila of filas) console.log(formatear(fila))
+  console.log(separador)
+}
+
+export function tablaProductos(productos, { mostrarEstado = false } = {}) {
+  const columnas = ['ID', 'Producto', 'Categoría', 'Precio', 'Cantidad', 'Productor']
+  if (mostrarEstado) columnas.push('Estado')
+  const filas = productos.map((producto) =&gt; {
+    const fila = [
+      producto.id,
+      `${producto.emoji} ${producto.nombre}`,
+      producto.categoria,
+      `${dinero(producto.precio)} / ${producto.unidad}`,
+      `${producto.cantidad} ${producto.unidad}`,
+      `${producto.productor} (${producto.vereda})`,
+    ]
+    if (mostrarEstado) fila.push(producto.activo ? 'Activo' : 'Inactivo')
+    return fila
+  })
+  imprimirTabla(columnas, filas)
+}
+</pre>
+<p>El formato de tablas se construye con anchos calculados a partir del contenido, lo que mantiene legible la salida en la consola y en las capturas del documento. El archivo <em>poo/index.js</em> contiene los menús y el archivo <em>poo/demo.js</em> ejecuta un recorrido automático del flujo completo.</p>
+
+<h2>4.9 Pruebas automatizadas</h2>
+<p>Las pruebas usan el runner nativo de Node.js (<em>node:test</em>) y el módulo <em>node:assert/strict</em>. Se organizan en tres archivos: dominio, servicio y persistencia. La prueba de servicio usa <em>RepositorioMemoria</em> y una fecha fija para que los resultados sean deterministas.</p>
+<p class="codigo-titulo">poo/pruebas/tienda.test.js (fragmento)</p>
+<pre class="code">import test from 'node:test'
+import assert from 'node:assert/strict'
+
+import { Tienda } from '../dominio/tienda.js'
+import { RepositorioMemoria } from '../persistencia/repositorio.js'
+import { ESTADO, ROL } from '../dominio/constantes.js'
+import {
+  ErrorDeAutenticacion,
+  ErrorDeNegocio,
+  ErrorDeValidacion,
+} from '../dominio/errores.js'
+
+const crearTienda = () =&gt;
+  new Tienda({
+    repositorio: new RepositorioMemoria(),
+    ahora: () =&gt; new Date('2026-12-13T10:00:00'),
+  }).iniciar()
+
+test('Tienda: inicia con datos semilla coherentes', async () =&gt; {
+  const tienda = await crearTienda()
+  assert.equal(tienda.usuarios.length, 5)
+  assert.equal(tienda.catalogo.productos.length, 7)
+  assert.equal(tienda.solicitudes.length, 0)
+  const jose = tienda.autenticar('jose@ejemplo.com', '123456')
+  assert.equal(jose.rol, ROL.PRODUCTOR)
+  assert.equal(tienda.productosDe(jose.id).length, 2)
+})
+
+test('Tienda: autentica y rechaza credenciales incorrectas', async () =&gt; {
+  const tienda = await crearTienda()
+  const consumidor = tienda.autenticar('maria@ejemplo.com', '123456')
+  assert.equal(consumidor.nombre, 'María Fernanda')
+  assert.throws(
+    () =&gt; tienda.autenticar('maria@ejemplo.com', 'incorrecta'),
+    ErrorDeAutenticacion,
+  )
+  assert.throws(
+    () =&gt; tienda.autenticar('noexiste@ejemplo.com', '123456'),
+    ErrorDeAutenticacion,
+  )
+})
+
+test('Tienda: registra usuarios y evita correos duplicados', async () =&gt; {
+  const tienda = await crearTienda()
+  const usuario = await tienda.registrar({
+    nombre: 'Laura Restrepo',
+    email: 'laura@ejemplo.com',
+    clave: 'agrimarket',
+    rol: ROL.CONSUMIDOR,
+  })
+  assert.equal(usuario.id, 6)
+  assert.equal(tienda.usuarios.length, 6)
+  await assert.rejects(
+    () =&gt;
+      tienda.registrar({
+        nombre: 'Otra Laura',
+        email: 'laura@ejemplo.com',
+        clave: 'agrimarket',
+      }),
+    ErrorDeValidacion,</pre>
+<p>La cobertura funcional incluye validaciones, autenticación, registro, publicación, propiedad de productos, agrupamiento de solicitudes, respuestas, exportación CSV y persistencia. Los resultados se presentan en la sección 6 y en el Anexo C.</p>
+
+<!-- 5. TRAZABILIDAD -->
+<h1>5. Trazabilidad con las historias de usuario</h1>
+<p>La Tabla 4 relaciona cada historia del MVP con la operación que la implementa y con la evidencia en el código o en la demostración. Las historias US-01 a US-10 corresponden al MVP de la Actividad 2; la US-11 se incluye porque permite al consumidor ver el estado de sus solicitudes, criterio de aceptación de la US-10. La US-12 (precios de referencia del administrador) se mantiene como fase posterior, tal como se definió en la Actividad 4.</p>
+
+<p class="tbltitle">Tabla 4</p>
+<p class="tblttl">Trazabilidad entre historias de usuario e implementación POO</p>
+<table class="tbl">
+<tr><th style="width:8%">ID</th><th style="width:34%">Historia de usuario</th><th style="width:33%">Implementación</th><th>Evidencia</th></tr>
+<tr><td>US-01</td><td>Registrarme como productor o consumidor.</td><td><em>Tienda.registrar()</em>; <em>Persona</em>, <em>Consumidor</em>, <em>Productor</em>.</td><td>Menú «Registrarme»; prueba de registro.</td></tr>
+<tr><td>US-02</td><td>Iniciar sesión para gestionar mis actividades.</td><td><em>Tienda.autenticar()</em>; <em>verificarClave()</em>.</td><td>Menú «Ingresar»; prueba de autenticación.</td></tr>
+<tr><td>US-03</td><td>Crear el perfil del productor con datos de la finca.</td><td><em>Productor.actualizarPerfil()</em>; <em>Tienda.actualizarPerfil()</em>.</td><td>Menú «Perfil»; prueba de perfil.</td></tr>
+<tr><td>US-04</td><td>Publicar productos con precio y cantidad.</td><td><em>Tienda.publicar()</em>; <em>Producto</em>.</td><td>Menú «Publicar»; prueba de publicación.</td></tr>
+<tr><td>US-05</td><td>Editar o desactivar los productos publicados.</td><td><em>Tienda.actualizarProducto()</em>; <em>desactivarProducto()</em>.</td><td>Menú «Editar» y «Desactivar»; prueba de propiedad.</td></tr>
+<tr><td>US-06</td><td>Explorar el catálogo por categorías.</td><td><em>Catálogo.listar({ categoria })</em>.</td><td>Menú «Catálogo»; prueba de catálogo.</td></tr>
+<tr><td>US-07</td><td>Buscar un producto por nombre o productor.</td><td><em>Catálogo.listar({ texto })</em>.</td><td>Menú «Catálogo»; prueba de búsqueda.</td></tr>
+<tr><td>US-08</td><td>Ver el detalle del producto y del productor.</td><td><em>Tienda.obtenerProducto()</em>; <em>detalleProducto()</em>.</td><td>Menú «Ver detalle»; Paso 5 de la demostración.</td></tr>
+<tr><td>US-09</td><td>Generar una solicitud de compra.</td><td><em>Carrito</em>; <em>Tienda.confirmarSolicitud()</em>; <em>Solicitud</em>.</td><td>Menú «Confirmar»; Pasos 6 y 7.</td></tr>
+<tr><td>US-10</td><td>Recibir y responder las solicitudes.</td><td><em>Tienda.solicitudesDeProductor()</em>; <em>responderSolicitud()</em>.</td><td>Menú «Solicitudes»; Pasos 8 y 9.</td></tr>
+<tr><td>US-11</td><td>Consultar el historial de solicitudes.</td><td><em>Tienda.solicitudesDeConsumidor()</em>.</td><td>Menú «Mis solicitudes»; Paso 10.</td></tr>
+<tr><td>US-12</td><td>Precios de referencia del administrador.</td><td>Fase posterior (no incluida en el MVP).</td><td>Actividad 4, Tabla 3.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia con base en las historias de usuario de la Actividad 2.</p>
+
+<!-- 6. PRUEBAS Y CALIDAD -->
+<h1>6. Pruebas y calidad</h1>
+<p>La estrategia de pruebas combina pruebas unitarias del dominio, pruebas de integración del servicio y pruebas de persistencia. Las pruebas unitarias verifican las reglas de cada clase sin depender de archivos ni de la consola; las de integración recorren los casos de uso con un repositorio en memoria; y las de persistencia comprueban el guardado y la recuperación real en disco. La Tabla 5 resume los grupos y los casos cubiertos.</p>
+
+<p class="tbltitle">Tabla 5</p>
+<p class="tblttl">Grupos de pruebas de la implementación POO</p>
+<table class="tbl">
+<tr><th style="width:22%">Grupo</th><th style="width:58%">Casos cubiertos</th><th>Pruebas</th></tr>
+<tr><td>Persona</td><td>Cifrado de clave, rol, polimorfismo de <em>describir()</em>, validación de correo.</td><td>3</td></tr>
+<tr><td>Producto</td><td>Precio, categoría y unidad inválidos; disponibilidad; actualización y desactivación.</td><td>2</td></tr>
+<tr><td>Carrito</td><td>Acumulación, total, eliminación, producto no disponible y agrupamiento.</td><td>2</td></tr>
+<tr><td>Solicitud</td><td>Total, resumen, transición de estado, doble respuesta y entrega inválida.</td><td>2</td></tr>
+<tr><td>Catálogo</td><td>Filtro, búsqueda, orden por precio y nombre, consulta por productor.</td><td>1</td></tr>
+<tr><td>Tienda</td><td>Semilla, autenticación, registro, publicación, propiedad, perfil, solicitudes, respuesta y CSV.</td><td>9</td></tr>
+<tr><td>Persistencia</td><td>Guardado y recuperación del estado; recarga de usuarios, productos y carrito.</td><td>2</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia. Total: 21 pruebas automatizadas.</p>
+
+<h2>6.1 Resultados</h2>
+<p>Las veintiuna pruebas de la implementación POO se ejecutaron correctamente. Adicionalmente, las cuarenta y nueve pruebas del prototipo web siguen pasando y el análisis estático con ESLint no reporta errores. La Figura 3 muestra el resumen de la ejecución de las pruebas de la aplicación de consola.</p>
+
+<p class="figtitle">Figura 3</p>
+<p class="figttl">Resultado de las pruebas automatizadas de la implementación POO</p>
+<div class="figimg"><pre class="terminal">��� � �   P e r s o n a :   e n c a p s u l a   l a   c l a v e   y   d e f i n e   e l   r o l   e n   l a s   s u b c l a s e s   ( 3 . 2 8 8 m s )  
+ � � �   P e r s o n a :   e l   c o n s u m i d o r   h e r e d a   y   s o b r e s c r i b e   d e s c r i b i r   ( 0 . 5 7 6 9 m s )  
+ � � �   P e r s o n a :   v a l i d a   e l   c o r r e o   e l e c t r %%n i c o   ( 2 . 1 7 4 2 m s )  
+ � � �   P r o d u c t o :   v a l i d a   p r e c i o ,   c a t e g o r %� a ,   u n i d a d   y   d i s p o n i b i l i d a d   ( 0 . 6 7 3 5 m s )  
+ � � �   P r o d u c t o :   a c t u a l i z a r   y   d e s a c t i v a r   c a m b i a n   e l   e s t a d o   ( 0 . 3 6 4 4 m s )  
+ � � �   C a r r i t o :   a g r e g a ,   a c u m u l a ,   c a l c u l a   t o t a l   y   q u i t a   a r t %� c u l o s   ( 0 . 4 7 3 5 m s )  
+ � � �   C a r r i t o :   r e c h a z a   p r o d u c t o s   n o   d i s p o n i b l e s   y   a g r u p a   p o r   p r o d u c t o r   ( 0 . 5 0 4 m s )  
+ � � �   S o l i c i t u d :   c a l c u l a   t o t a l ,   c a m b i a   d e   e s t a d o   y   b l o q u e a   d o b l e s   r e s p u e s t a s   ( 0 . 6 7 6 5 m s )  
+ � � �   S o l i c i t u d :   e x i g e   p r o d u c t o s   y   u n a   f o r m a   d e   e n t r e g a   v %� l i d a   ( 0 . 5 0 7 m s )  
+ � � �   C a t %� l o g o :   f i l t r a ,   b u s c a ,   o r d e n a   y   c o n s u l t a   p o r   p r o d u c t o r   ( 1 4 . 7 0 0 8 m s )  
+ � � �   R e p o s i t o r i o A r c h i v o :   g u a r d a   y   r e c u p e r a   e l   e s t a d o   ( 2 3 . 8 2 8 8 m s )  
+ � � �   T i e n d a :   p e r s i s t e   y   r e c u p e r a   u s u a r i o s ,   p r o d u c t o s   y   c a r r i t o   ( 1 9 . 0 5 0 1 m s )  
+ � � �   T i e n d a :   i n i c i a   c o n   d a t o s   s e m i l l a   c o h e r e n t e s   ( 7 . 9 7 1 7 m s )  
+ � � �   T i e n d a :   a u t e n t i c a   y   r e c h a z a   c r e d e n c i a l e s   i n c o r r e c t a s   ( 1 . 2 3 0 3 m s )  
+ � � �   T i e n d a :   r e g i s t r a   u s u a r i o s   y   e v i t a   c o r r e o s   d u p l i c a d o s   ( 1 . 0 9 8 7 m s )  
+ � � �   T i e n d a :   p u b l i c a   p r o d u c t o s   y   p r o t e g e   l a   p r o p i e d a d   ( 1 . 6 5 0 1 m s )  
+ � � �   T i e n d a :   a c t u a l i z a   e l   p e r f i l   s o l o   d e   p r o d u c t o r e s   ( 1 . 1 1 4 3 m s )  
+ � � �   T i e n d a :   c o n f i r m a   s o l i c i t u d e s   a g r u p a d a s   p o r   p r o d u c t o r   ( 2 6 . 9 6 7 7 m s )  
+ � � �   T i e n d a :   i m p i d e   c o n f i r m a r   u n a   s o l i c i t u d   v a c %� a   ( 0 . 6 0 6 6 m s )  
+ � � �   T i e n d a :   r e s p o n d e   s o l i c i t u d e s   s o l o   e l   p r o d u c t o r   d e s t i n a t a r i o   ( 0 . 8 7 5 8 m s )  
+ � � �   T i e n d a :   e x p o r t a   l a s   s o l i c i t u d e s   d e l   p r o d u c t o r   a   C S V   ( 1 . 0 6 2 8 m s )  
+ � � c%  t e s t s   2 1  
+ � � c%  s u i t e s   0  
+ � � c%  p a s s   2 1  
+ � � c%  f a i l   0  
+ � � c%  c a n c e l l e d   0  
+ � � c%  s k i p p e d   0  
+ � � c%  t o d o   0  
+ � � c%  d u r a t i o n _ m s   3 0 7 . 2 3 1 6  
+ </pre></div>
+<p class="nota"><em>Nota.</em> Elaboración propia. Salida de <em>npm run test:poo</em>; el detalle completo está en el Anexo C.</p>
+
+<h2>6.2 Buenas prácticas aplicadas</h2>
+<p>La Tabla 6 relaciona las prácticas de calidad con la forma en que se aplicaron. El objetivo es mostrar que la implementación no solo funciona, sino que sigue un proceso ordenado y verificable (Pressman, 2010; Omaña y Cadenas, 2010).</p>
+
+<p class="tbltitle">Tabla 6</p>
+<p class="tblttl">Buenas prácticas aplicadas en la implementación</p>
+<table class="tbl">
+<tr><th style="width:26%">Práctica</th><th>Aplicación en el proyecto</th></tr>
+<tr><td>Nombres descriptivos</td><td>Clases, métodos y variables en español, con nombres que expresan la intención (<em>confirmarSolicitud</em>, <em>ventasEstimadas</em>).</td></tr>
+<tr><td>Funciones y clases pequeñas</td><td>Cada clase tiene una responsabilidad: producto, carrito, solicitud, catálogo, persistencia o interfaz.</td></tr>
+<tr><td>Validación en el dominio</td><td>Las reglas se validan en los constructores y en los métodos de actualización, no en la consola.</td></tr>
+<tr><td>Manejo de errores</td><td>Excepciones propias y mensajes claros; la interfaz captura el error y lo muestra sin cerrar la aplicación.</td></tr>
+<tr><td>Pruebas automatizadas</td><td>21 pruebas con <em>node:test</em>; repositorio en memoria y reloj fijo para resultados deterministas.</td></tr>
+<tr><td>Análisis estático y formato</td><td>ESLint y Prettier configurados en el repositorio; el análisis no reporta errores.</td></tr>
+<tr><td>Control de versiones</td><td>Git con rama principal, ramas de trabajo y mensajes convencionales; integración continua en GitHub Actions.</td></tr>
+<tr><td>Documentación</td><td>Manual técnico, README del repositorio y comentarios solo donde aportan claridad.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia con base en Martin (2008) y Pressman (2010).</p>
+
+<!-- 7. INSTALACION -->
+<h1>7. Instalación, ejecución y repositorio</h1>
+<p>La aplicación requiere Node.js 18 o superior. El repositorio contiene el prototipo web y la implementación POO. Los comandos de la Tabla 7 permiten ejecutar la consola, la demostración, las pruebas y el prototipo web.</p>
+
+<p class="tbltitle">Tabla 7</p>
+<p class="tblttl">Comandos de ejecución y verificación</p>
+<table class="tbl">
+<tr><th style="width:34%">Comando</th><th>Propósito</th></tr>
+<tr><td>npm install</td><td>Instala las dependencias del prototipo web.</td></tr>
+<tr><td>npm run poo</td><td>Inicia la consola interactiva de AgriMarket.</td></tr>
+<tr><td>npm run poo:demo</td><td>Ejecuta la demostración guiada del flujo completo.</td></tr>
+<tr><td>npm run test:poo</td><td>Ejecuta las 21 pruebas de la implementación POO.</td></tr>
+<tr><td>npm test</td><td>Ejecuta las 49 pruebas del prototipo web.</td></tr>
+<tr><td>npm run lint</td><td>Ejecuta ESLint sobre todo el proyecto.</td></tr>
+<tr><td>npm run build</td><td>Compila el prototipo web en la carpeta <em>dist</em>.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia.</p>
+
+<p>Para ingresar con los datos de demostración se pueden usar las cuentas de la Tabla 8. Todas las cuentas de ejemplo tienen la contraseña <em>123456</em>; en el código se almacena únicamente su hash.</p>
+
+<p class="tbltitle">Tabla 8</p>
+<p class="tblttl">Cuentas de demostración</p>
+<table class="tbl">
+<tr><th style="width:34%">Correo</th><th style="width:30%">Rol</th><th>Nombre</th></tr>
+<tr><td>maria@ejemplo.com</td><td>Consumidor</td><td>María Fernanda</td></tr>
+<tr><td>jose@ejemplo.com</td><td>Productor</td><td>José Ramón</td></tr>
+<tr><td>maria.lopez@ejemplo.com</td><td>Productor</td><td>María López</td></tr>
+<tr><td>pedro@ejemplo.com</td><td>Productor</td><td>Pedro Ruiz</td></tr>
+<tr><td>ana@ejemplo.com</td><td>Productor</td><td>Ana Gómez</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia. Contraseña de demostración: 123456.</p>
+
+<p><strong>Repositorio:</strong> https://github.com/Antonio-br14/AgriMarket_Proyecto</p>
+<p><strong>Prototipo web desplegado:</strong> https://agrimarketac.netlify.app/</p>
+
+<!-- 8. EVIDENCIAS -->
+<h1>8. Evidencias</h1>
+<p>El prototipo web desplegado se conserva como evidencia de la interfaz y de los flujos validados en la Actividad 4. Las Figuras 4 a 6 muestran la pantalla de inicio, el catálogo y el panel del productor. La Figura 7 presenta un fragmento de la demostración de la aplicación de consola.</p>
+
+<p class="figtitle">Figura 4</p>
+<p class="figttl">Pantalla de inicio del prototipo web desplegado</p>
+<p class="figimg"><img src="figuras/react_inicio.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. Disponible en https://agrimarketac.netlify.app/</p>
+
+<p class="figtitle">Figura 5</p>
+<p class="figttl">Catálogo con búsqueda y filtro por categorías</p>
+<p class="figimg"><img src="figuras/react_catalogo.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. La versión web corresponde al prototipo de la Actividad 4.</p>
+
+<p class="figtitle">Figura 6</p>
+<p class="figttl">Panel del productor con productos y solicitudes</p>
+<p class="figimg"><img src="figuras/react_panel.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia.</p>
+
+<p class="figtitle">Figura 7</p>
+<p class="figttl">Demostración de la aplicación de consola: solicitud, panel y respuesta</p>
+<div class="figimg"><pre class="terminal"> - - -   P a s o   6 .   P r o d u c t o s   a g r e g a d o s   a   l a   s o l i c i t u d   - - -  
+ + - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - +  
+ |   #   |   P r o d u c t o                     |   C a n t i d a d   |   P r e c i o   |   S u b t o t a l   |  
+ + - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - +  
+ |   1   |   � �� �   P l %� t a n o   h a r t %%n   |   2   k g           |   $ 2 . 5 0 0   |   $ 5 . 0 0 0       |  
+ |   2   |   � �� �   L e c h u g a                 |   1   u n i d a d   |   $ 1 . 5 0 0   |   $ 1 . 5 0 0       |  
+ + - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - +  
+ T O T A L :   $ 6 . 5 0 0  
+  
+ - - -   P a s o   7 .   C o n f i r m a c i %%n   d e   l a   s o l i c i t u d   - - -  
+ S e   g e n e r a r o n   2   s o l i c i t u d e s   ( u n a   p o r   p r o d u c t o r ) .  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   I D   |   F e c h a             |   C o n s u m i d o r           |   P r o d u c t o s                       |   T o t a l     |   E n t r e g a       |   E s t a d o         |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   1     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   2   k g   P l %� t a n o   h a r t %%n   |   $ 5 . 0 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ |   2     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   1   u n i d a d   L e c h u g a         |   $ 1 . 5 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+  
+ - - -   P a s o   8 .   P a n e l   d e l   p r o d u c t o r   J o s %�   R a m %%n   - - -  
+ P r o d u c t o r :   J o s %�   R a m %%n   ,%�   F i n c a   E l   N a r a n j a l   ( E l   N a r a n j a l )  
+ V e n t a s   e s t i m a d a s :   $ 5 . 0 0 0  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - +  
+ |   I D   |   P r o d u c t o                     |   C a t e g o r %� a   |   P r e c i o             |   C a n t i d a d   |   P r o d u c t o r                                 |   E s t a d o   |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - +  
+ |   1     |   � �� �   P l %� t a n o   h a r t %%n   |   F r u t a s         |   $ 2 . 5 0 0   /   k g   |   8 0   k g         |   J o s %�   R a m %%n   ( E l   N a r a n j a l )   |   A c t i v o   |  
+ |   5     |   � �� �   C a c a o                     |   O t r o s           |   $ 8 . 0 0 0   /   k g   |   3 0   k g         |   J o s %�   R a m %%n   ( E l   N a r a n j a l )   |   A c t i v o   |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - +  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   I D   |   F e c h a             |   C o n s u m i d o r           |   P r o d u c t o s                       |   T o t a l     |   E n t r e g a       |   E s t a d o         |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   1     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   2   k g   P l %� t a n o   h a r t %%n   |   $ 5 . 0 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+  
+ - - -   P a s o   9 .   R e s p u e s t a   a   l a   s o l i c i t u d   - - -  
+ S o l i c i t u d   # 1   r e s p o n d i d a :   A c e p t a d a .  
+  
+ - - -   P a s o   1 0 .   H i s t o r i a l   d e   l a   c o n s u m i d o r a   - - -  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   I D   |   F e c h a             |   C o n s u m i d o r           |   P r o d u c t o s                       |   T o t a l     |   E n t r e g a       |   E s t a d o         |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   2     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   1   u n i d a d   L e c h u g a         |   $ 1 . 5 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ |   1     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   2   k g   P l %� t a n o   h a r t %%n   |   $ 5 . 0 0 0   |   D o m i c i l i o   |   A c e p t a d a     |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+  
+ - - -   P a s o   1 1 .   E x p o r t a c i %%n   d e   s o l i c i t u d e s   a   C S V   - - -  
+ I D , F e c h a , C o n s u m i d o r , E s t a d o , P r o d u c t o s , T o t a l , D i r e c c i o n , T e l e f o n o  
+ 1 , 1 3 / 1 2 / 2 0 2 6 , L a u r a   R e s t r e p o , A c e p t a d a , 2   k g   P l %� t a n o   h a r t %%n , 5 0 0 0 , " C a l l e   5   #   8 - 1 2 ,   P u r %� s i m a " , 3 0 0 1 2 3 4 5 6 7  
+  </pre></div>
+<p class="nota"><em>Nota.</em> Elaboración propia. Salida de <em>npm run poo:demo</em>; el recorrido completo está en el Anexo B.</p>
+
+<!-- 9. CONCLUSIONES -->
+<h1>9. Conclusiones</h1>
+<p>La implementación orientada a objetos de AgriMarket permitió cerrar el proyecto con un software funcional, verificable y coherente con la formulación de la Actividad 2 y con el prototipo de la Actividad 4. La transcripción a clases no fue una copia mecánica: obligó a separar responsabilidades, a proteger el estado, a modelar las relaciones entre usuarios, productos y solicitudes, y a expresar las reglas del negocio en el dominio. El resultado evidencia los cuatro pilares de la POO y aplica buenas prácticas de validación, manejo de errores y pruebas automatizadas (Gamma et al., 1994; Martin, 2008).</p>
+<p>La arquitectura en capas y la abstracción del repositorio facilitan el mantenimiento y la evolución. La agrupación de solicitudes por productor corrige una simplificación del prototipo y hace que cada productor gestione únicamente sus pedidos. El cifrado de contraseñas, la inyección de dependencias y las pruebas con repositorio en memoria y reloj fijo son decisiones sencillas que mejoran la seguridad y la confiabilidad del ejercicio. La ejecución de las 21 pruebas de la aplicación de consola y de las 49 pruebas del prototipo web, junto con el análisis estático sin errores, respalda la calidad de la entrega (Pressman, 2010; Omaña y Cadenas, 2010).</p>
+<p>Como limitaciones, la aplicación de consola no incluye backend, base de datos, autenticación con servicios externos ni pagos; la persistencia es un archivo JSON y los datos son de demostración. Estas limitaciones son coherentes con el alcance del MVP y con el carácter académico del proyecto. Como trabajo futuro se propone convertir el dominio en una API REST, conectar el prototipo React a esa API, incorporar una base de datos y ampliar las historias US-11 y US-12. La base de clases, pruebas y documentación deja el proyecto preparado para esas siguientes iteraciones y demuestra que es posible ofrecer un canal de comercialización directa, sencillo y de bajo consumo de datos para los productores de Purísima.</p>
+
+<!-- REFERENCIAS -->
+<h1>Referencias</h1>
+<p class="ref">American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7.ª ed.). https://doi.org/10.1037/0000165-000</p>
+<p class="ref">Báez Pérez, C. I., y Suárez Zarabanda, M. I. (2013). <em>Proceso de desarrollo de software: basado en la articulación de RUP y CMMI priorizando su calidad</em>. Universidad de Boyacá.</p>
+<p class="ref">Barrios Reyes, A. J., y Hernández García, C. S. (2026a). <em>Actividad 2 - Documento de formulación del proyecto AgriMarket</em> [Documento académico]. Corporación Universitaria Iberoamericana.</p>
+<p class="ref">Barrios Reyes, A. J., y Hernández García, C. S. (2026b). <em>Actividad 4 - Diseño del prototipo</em> [Documento académico]. Corporación Universitaria Iberoamericana.</p>
+<p class="ref">Brown, T. (2008). Design thinking. <em>Harvard Business Review, 86</em>(6), 84-92.</p>
+<p class="ref">Fowler, M. (2002). <em>Patterns of enterprise application architecture</em>. Addison-Wesley.</p>
+<p class="ref">Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). <em>Design patterns: Elements of reusable object-oriented software</em>. Addison-Wesley.</p>
+<p class="ref">Martin, R. C. (2008). <em>Clean code: A handbook of agile software craftsmanship</em>. Prentice Hall.</p>
+<p class="ref">Mozilla. (s. f.). <em>Classes</em>. MDN Web Docs. https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Classes</p>
+<p class="ref">Nielsen, J. (2012). <em>Usability 101: Introduction to usability</em>. Nielsen Norman Group.</p>
+<p class="ref">Node.js. (s. f.). <em>Node.js documentation</em>. https://nodejs.org/en/docs</p>
+<p class="ref">Omaña, M., y Cadenas, J. (2010). Manufactura esbelta: una contribución para el desarrollo de software con calidad. <em>Enl@ce: Revista Venezolana de Información, Tecnología y Conocimiento, 7</em>(3), 11-26.</p>
+<p class="ref">Pressman, R. S. (2010). <em>Ingeniería del software: Un enfoque práctico</em> (7.ª ed.). McGraw-Hill.</p>
+<p class="ref">Project Management Institute. (2021). <em>A guide to the project management body of knowledge (PMBOK guide)</em> (7.ª ed.). PMI.</p>
+<p class="ref">React. (s. f.). <em>React: biblioteca de JavaScript para interfaces de usuario</em>. https://react.dev/</p>
+<p class="ref">Sommerville, I. (2011). <em>Ingeniería de software</em> (9.ª ed.). Pearson Educación.</p>
+<p class="ref">Vite. (s. f.). <em>Vite: Next Generation Frontend Tooling</em>. https://vitejs.dev/</p>
+
+<!-- ANEXO A -->
+<h1>Anexo A. Código fuente completo</h1>
+<p>Se incluye el código de las clases del dominio, el servicio y la persistencia. Los archivos de interfaz, menús, demostración y pruebas se encuentran en el repositorio y se referencian en la Tabla 3.</p>
+
+<p class="codigo-titulo">poo/dominio/constantes.js</p>
+<pre class="code">export const ROL = Object.freeze({
+  CONSUMIDOR: 'consumidor',
+  PRODUCTOR: 'productor',
+})
+
+export const ESTADO = Object.freeze({
+  PENDIENTE: 'Pendiente',
+  ACEPTADA: 'Aceptada',
+  RECHAZADA: 'Rechazada',
+})
+
+export const CATEGORIAS = Object.freeze([
+  'Frutas',
+  'Hortalizas',
+  'Tubérculos',
+  'Cereales',
+  'Otros',
+])
+
+export const UNIDADES = Object.freeze(['kg', 'unidad', 'bulto', 'docena'])
+
+export const ENTREGAS = Object.freeze([
+  'Domicilio',
+  'Recoger en finca',
+  'Punto de encuentro',
+])
+
+export const ORDENES = Object.freeze({
+  RELEVANCIA: 'relevancia',
+  PRECIO_ASC: 'precio-asc',
+  PRECIO_DESC: 'precio-desc',
+  NOMBRE: 'nombre',
+})
+</pre>
+<p class="codigo-titulo">poo/dominio/errores.js</p>
+<pre class="code">export class ErrorAgriMarket extends Error {
+  constructor(mensaje) {
+    super(mensaje)
+    this.name = new.target.name
+  }
+}
+
+export class ErrorDeValidacion extends ErrorAgriMarket {}
+
+export class ErrorDeAutenticacion extends ErrorAgriMarket {}
+
+export class ErrorDeNegocio extends ErrorAgriMarket {}
+
+export class NoEncontrado extends ErrorAgriMarket {}
+</pre>
+<p class="codigo-titulo">poo/dominio/utilidades.js</p>
+<pre class="code">import { createHash } from 'node:crypto'
+import { ErrorDeValidacion } from './errores.js'
+
+export const dinero = (valor) =&gt; '$' + Number(valor).toLocaleString('es-CO')
+
+export const fechaCorta = (fecha = new Date()) =&gt;
+  new Date(fecha).toLocaleDateString('es-CO')
+
+export function cifrarClave(clave) {
+  return createHash('sha256').update(String(clave)).digest('hex')
+}
+
+export function validarTexto(valor, campo, { min = 1, max = 120 } = {}) {
+  const texto = String(valor ?? '').trim()
+  if (texto.length &lt; min) {
+    throw new ErrorDeValidacion(`El campo ${campo} es obligatorio.`)
+  }
+  if (texto.length &gt; max) {
+    throw new ErrorDeValidacion(
+      `El campo ${campo} no puede superar ${max} caracteres.`,
+    )
+  }
+  return texto
+}
+
+export function validarEmail(valor) {
+  const email = String(valor ?? '').trim().toLowerCase()
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new ErrorDeValidacion('Escriba un correo electrónico válido.')
+  }
+  return email
+}
+
+export function validarEnteroNoNegativo(valor, campo) {
+  const numero = Number(valor)
+  if (!Number.isInteger(numero) || numero &lt; 0) {
+    throw new ErrorDeValidacion(
+      `El campo ${campo} debe ser un número entero mayor o igual a cero.`,
+    )
+  }
+  return numero
+}
+
+export function validarEnteroPositivo(valor, campo) {
+  const numero = Number(valor)
+  if (!Number.isInteger(numero) || numero &lt;= 0) {
+    throw new ErrorDeValidacion(
+      `El campo ${campo} debe ser un número entero mayor que cero.`,
+    )
+  }
+  return numero
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/persona.js</p>
+<pre class="code">import { ROL } from './constantes.js'
+import { ErrorDeValidacion } from './errores.js'
+import { cifrarClave, validarEmail, validarTexto } from './utilidades.js'
+import { Carrito } from './carrito.js'
+
+export class Persona {
+  #id
+  #nombre
+  #email
+  #claveHash
+
+  constructor({ id, nombre, email, clave, claveHash }) {
+    const identificador = Number(id)
+    if (!Number.isInteger(identificador) || identificador &lt;= 0) {
+      throw new ErrorDeValidacion('El identificador debe ser un entero positivo.')
+    }
+    this.#id = identificador
+    this.#nombre = validarTexto(nombre, 'nombre')
+    this.#email = validarEmail(email)
+    if (claveHash) {
+      this.#claveHash = String(claveHash)
+    } else {
+      this.#claveHash = cifrarClave(validarTexto(clave, 'contraseña', { min: 6 }))
+    }
+  }
+
+  get id() {
+    return this.#id
+  }
+
+  get nombre() {
+    return this.#nombre
+  }
+
+  get email() {
+    return this.#email
+  }
+
+  get rol() {
+    throw new Error('El rol debe definirse en la subclase.')
+  }
+
+  verificarClave(clave) {
+    return this.#claveHash === cifrarClave(String(clave))
+  }
+
+  describir() {
+    return `${this.#nombre} &lt;${this.#email}&gt;`
+  }
+
+  toJSON() {
+    return {
+      id: this.#id,
+      nombre: this.#nombre,
+      email: this.#email,
+      claveHash: this.#claveHash,
+      rol: this.rol,
+    }
+  }
+
+  static desdeJSON(datos) {
+    if (datos.rol === ROL.PRODUCTOR) return Productor.desdeJSON(datos)
+    if (datos.rol === ROL.CONSUMIDOR) return Consumidor.desdeJSON(datos)
+    throw new ErrorDeValidacion(`Rol desconocido: ${datos.rol}`)
+  }
+}
+
+export class Consumidor extends Persona {
+  #carrito
+
+  constructor(datos) {
+    super(datos)
+    this.#carrito =
+      datos.carrito instanceof Carrito
+        ? datos.carrito
+        : Carrito.desdeJSON(datos.carrito)
+  }
+
+  get rol() {
+    return ROL.CONSUMIDOR
+  }
+
+  get carrito() {
+    return this.#carrito
+  }
+
+  toJSON() {
+    return { ...super.toJSON(), carrito: this.#carrito.toJSON() }
+  }
+
+  static desdeJSON(datos) {
+    return new Consumidor(datos)
+  }
+}
+
+export class Productor extends Persona {
+  #finca
+  #vereda
+  #telefono
+
+  constructor(datos) {
+    super(datos)
+    this.#finca = validarTexto(datos.finca ?? 'Finca sin nombre', 'finca')
+    this.#vereda = validarTexto(datos.vereda ?? 'Sin vereda', 'vereda')
+    this.#telefono = String(datos.telefono ?? '').trim()
+  }
+
+  get rol() {
+    return ROL.PRODUCTOR
+  }
+
+  get finca() {
+    return this.#finca
+  }
+
+  get vereda() {
+    return this.#vereda
+  }
+
+  get telefono() {
+    return this.#telefono
+  }
+
+  actualizarPerfil({ finca, vereda, telefono } = {}) {
+    if (finca !== undefined) this.#finca = validarTexto(finca, 'finca')
+    if (vereda !== undefined) this.#vereda = validarTexto(vereda, 'vereda')
+    if (telefono !== undefined) this.#telefono = String(telefono).trim()
+    return this
+  }
+
+  describir() {
+    return `${this.nombre} · ${this.#finca} (${this.#vereda})`
+  }
+
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      finca: this.#finca,
+      vereda: this.#vereda,
+      telefono: this.#telefono,
+    }
+  }
+
+  static desdeJSON(datos) {
+    return new Productor(datos)
+  }
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/producto.js</p>
+<pre class="code">import { CATEGORIAS, UNIDADES } from './constantes.js'
+import { ErrorDeValidacion } from './errores.js'
+import {
+  validarEnteroNoNegativo,
+  validarEnteroPositivo,
+  validarTexto,
+} from './utilidades.js'
+
+export class Producto {
+  #id
+  #nombre
+  #categoria
+  #precio
+  #unidad
+  #cantidad
+  #desc
+  #emoji
+  #productorId
+  #productor
+  #vereda
+  #activo
+
+  constructor(datos) {
+    const identificador = Number(datos.id)
+    if (!Number.isInteger(identificador) || identificador &lt;= 0) {
+      throw new ErrorDeValidacion('El identificador del producto es inválido.')
+    }
+    this.#id = identificador
+    this.#nombre = validarTexto(datos.nombre, 'nombre del producto')
+    if (!CATEGORIAS.includes(datos.categoria)) {
+      throw new ErrorDeValidacion(`Categoría inválida: ${datos.categoria}`)
+    }
+    this.#categoria = datos.categoria
+    if (!UNIDADES.includes(datos.unidad)) {
+      throw new ErrorDeValidacion(`Unidad inválida: ${datos.unidad}`)
+    }
+    this.#unidad = datos.unidad
+    this.#precio = validarEnteroPositivo(datos.precio, 'precio')
+    this.#cantidad = validarEnteroNoNegativo(datos.cantidad, 'cantidad')
+    this.#desc = String(datos.desc ?? '').trim()
+    this.#emoji = String(datos.emoji ?? '🌽')
+    this.#productorId = Number(datos.productorId)
+    this.#productor = validarTexto(datos.productor, 'productor')
+    this.#vereda = validarTexto(datos.vereda, 'vereda')
+    this.#activo = datos.activo !== false
+  }
+
+  get id() {
+    return this.#id
+  }
+
+  get nombre() {
+    return this.#nombre
+  }
+
+  get categoria() {
+    return this.#categoria
+  }
+
+  get precio() {
+    return this.#precio
+  }
+
+  get unidad() {
+    return this.#unidad
+  }
+
+  get cantidad() {
+    return this.#cantidad
+  }
+
+  get desc() {
+    return this.#desc
+  }
+
+  get emoji() {
+    return this.#emoji
+  }
+
+  get productorId() {
+    return this.#productorId
+  }
+
+  get productor() {
+    return this.#productor
+  }
+
+  get vereda() {
+    return this.#vereda
+  }
+
+  get activo() {
+    return this.#activo
+  }
+
+  get disponible() {
+    return this.#activo &amp;&amp; this.#cantidad &gt; 0
+  }
+
+  actualizar({ nombre, categoria, unidad, precio, cantidad, desc, emoji } = {}) {
+    if (nombre !== undefined) {
+      this.#nombre = validarTexto(nombre, 'nombre del producto')
+    }
+    if (categoria !== undefined) {
+      if (!CATEGORIAS.includes(categoria)) {
+        throw new ErrorDeValidacion(`Categoría inválida: ${categoria}`)
+      }
+      this.#categoria = categoria
+    }
+    if (unidad !== undefined) {
+      if (!UNIDADES.includes(unidad)) {
+        throw new ErrorDeValidacion(`Unidad inválida: ${unidad}`)
+      }
+      this.#unidad = unidad
+    }
+    if (precio !== undefined) {
+      this.#precio = validarEnteroPositivo(precio, 'precio')
+    }
+    if (cantidad !== undefined) {
+      this.#cantidad = validarEnteroNoNegativo(cantidad, 'cantidad')
+    }
+    if (desc !== undefined) this.#desc = String(desc).trim()
+    if (emoji !== undefined) this.#emoji = String(emoji)
+    return this
+  }
+
+  desactivar() {
+    this.#activo = false
+    return this
+  }
+
+  toJSON() {
+    return {
+      id: this.#id,
+      nombre: this.#nombre,
+      categoria: this.#categoria,
+      precio: this.#precio,
+      unidad: this.#unidad,
+      cantidad: this.#cantidad,
+      desc: this.#desc,
+      emoji: this.#emoji,
+      productorId: this.#productorId,
+      productor: this.#productor,
+      vereda: this.#vereda,
+      activo: this.#activo,
+    }
+  }
+
+  static desdeJSON(datos) {
+    return new Producto(datos)
+  }
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/carrito.js</p>
+<pre class="code">import { ErrorDeNegocio, NoEncontrado } from './errores.js'
+import { validarEnteroPositivo } from './utilidades.js'
+
+export class ItemCarrito {
+  #productoId
+  #nombre
+  #precio
+  #unidad
+  #emoji
+  #productorId
+  #cantidad
+
+  constructor(producto, cantidad) {
+    this.#productoId = producto.id
+    this.#nombre = producto.nombre
+    this.#precio = producto.precio
+    this.#unidad = producto.unidad
+    this.#emoji = producto.emoji
+    this.#productorId = producto.productorId
+    this.#cantidad = validarEnteroPositivo(cantidad, 'cantidad')
+  }
+
+  get productoId() {
+    return this.#productoId
+  }
+
+  get nombre() {
+    return this.#nombre
+  }
+
+  get precio() {
+    return this.#precio
+  }
+
+  get unidad() {
+    return this.#unidad
+  }
+
+  get emoji() {
+    return this.#emoji
+  }
+
+  get productorId() {
+    return this.#productorId
+  }
+
+  get cantidad() {
+    return this.#cantidad
+  }
+
+  get subtotal() {
+    return this.#precio * this.#cantidad
+  }
+
+  aumentar(cantidad) {
+    this.#cantidad = validarEnteroPositivo(
+      this.#cantidad + Number(cantidad),
+      'cantidad',
+    )
+    return this
+  }
+
+  toJSON() {
+    return {
+      productoId: this.#productoId,
+      nombre: this.#nombre,
+      precio: this.#precio,
+      unidad: this.#unidad,
+      emoji: this.#emoji,
+      productorId: this.#productorId,
+      cantidad: this.#cantidad,
+    }
+  }
+
+  static desdeJSON(datos) {
+    return new ItemCarrito(
+      {
+        id: datos.productoId,
+        nombre: datos.nombre,
+        precio: datos.precio,
+        unidad: datos.unidad,
+        emoji: datos.emoji,
+        productorId: datos.productorId,
+      },
+      datos.cantidad,
+    )
+  }
+}
+
+export class Carrito {
+  #items
+
+  constructor(items = []) {
+    this.#items = items
+  }
+
+  get items() {
+    return [...this.#items]
+  }
+
+  get vacio() {
+    return this.#items.length === 0
+  }
+
+  get total() {
+    return this.#items.reduce((suma, item) =&gt; suma + item.subtotal, 0)
+  }
+
+  get cantidadProductos() {
+    return this.#items.reduce((suma, item) =&gt; suma + item.cantidad, 0)
+  }
+
+  agregar(producto, cantidad) {
+    if (!producto.disponible) {
+      throw new ErrorDeNegocio(
+        `El producto "${producto.nombre}" no está disponible.`,
+      )
+    }
+    const existente = this.#items.find(
+      (item) =&gt; item.productoId === producto.id,
+    )
+    if (existente) {
+      existente.aumentar(cantidad)
+      return this
+    }
+    this.#items.push(new ItemCarrito(producto, cantidad))
+    return this
+  }
+
+  quitar(indice) {
+    if (indice &lt; 0 || indice &gt;= this.#items.length) {
+      throw new NoEncontrado('El artículo indicado no existe en la solicitud.')
+    }
+    this.#items.splice(indice, 1)
+    return this
+  }
+
+  vaciar() {
+    this.#items = []
+    return this
+  }
+
+  agruparPorProductor() {
+    const grupos = new Map()
+    for (const item of this.#items) {
+      if (!grupos.has(item.productorId)) grupos.set(item.productorId, [])
+      grupos.get(item.productorId).push(item)
+    }
+    return grupos
+  }
+
+  toJSON() {
+    return this.#items.map((item) =&gt; item.toJSON())
+  }
+
+  static desdeJSON(lista) {
+    if (!Array.isArray(lista)) return new Carrito()
+    return new Carrito(lista.map((item) =&gt; ItemCarrito.desdeJSON(item)))
+  }
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/solicitud.js</p>
+<pre class="code">import { ENTREGAS, ESTADO } from './constantes.js'
+import { ErrorDeNegocio, ErrorDeValidacion } from './errores.js'
+import { ItemCarrito } from './carrito.js'
+import { fechaCorta, validarTexto } from './utilidades.js'
+
+export class Solicitud {
+  #id
+  #items
+  #total
+  #estado
+  #consumidorId
+  #consumidor
+  #productorId
+  #fecha
+  #entrega
+  #direccion
+  #telefono
+
+  constructor(datos) {
+    const identificador = Number(datos.id)
+    if (!Number.isInteger(identificador) || identificador &lt;= 0) {
+      throw new ErrorDeValidacion('El identificador de la solicitud es inválido.')
+    }
+    if (!datos.items?.length) {
+      throw new ErrorDeNegocio('La solicitud debe tener al menos un producto.')
+    }
+    if (!ENTREGAS.includes(datos.entrega ?? ENTREGAS[0])) {
+      throw new ErrorDeValidacion(`Forma de entrega inválida: ${datos.entrega}`)
+    }
+    this.#id = identificador
+    this.#items = datos.items.map((item) =&gt;
+      item instanceof ItemCarrito ? item : ItemCarrito.desdeJSON(item),
+    )
+    this.#total = this.#items.reduce((suma, item) =&gt; suma + item.subtotal, 0)
+    this.#estado = datos.estado ?? ESTADO.PENDIENTE
+    this.#consumidorId = Number(datos.consumidorId)
+    this.#consumidor = validarTexto(datos.consumidor, 'consumidor')
+    this.#productorId = Number(datos.productorId)
+    this.#fecha = datos.fecha ?? fechaCorta()
+    this.#entrega = datos.entrega ?? ENTREGAS[0]
+    this.#direccion = validarTexto(datos.direccion, 'dirección')
+    this.#telefono = validarTexto(datos.telefono, 'teléfono')
+  }
+
+  get id() {
+    return this.#id
+  }
+
+  get items() {
+    return [...this.#items]
+  }
+
+  get total() {
+    return this.#total
+  }
+
+  get estado() {
+    return this.#estado
+  }
+
+  get consumidorId() {
+    return this.#consumidorId
+  }
+
+  get consumidor() {
+    return this.#consumidor
+  }
+
+  get productorId() {
+    return this.#productorId
+  }
+
+  get fecha() {
+    return this.#fecha
+  }
+
+  get entrega() {
+    return this.#entrega
+  }
+
+  get direccion() {
+    return this.#direccion
+  }
+
+  get telefono() {
+    return this.#telefono
+  }
+
+  get pendiente() {
+    return this.#estado === ESTADO.PENDIENTE
+  }
+
+  get resumen() {
+    return this.#items
+      .map((item) =&gt; `${item.cantidad} ${item.unidad} ${item.nombre}`)
+      .join(' | ')
+  }
+
+  aceptar() {
+    this.#cambiarEstado(ESTADO.ACEPTADA)
+    return this
+  }
+
+  rechazar() {
+    this.#cambiarEstado(ESTADO.RECHAZADA)
+    return this
+  }
+
+  #cambiarEstado(nuevoEstado) {
+    if (this.#estado !== ESTADO.PENDIENTE) {
+      throw new ErrorDeNegocio(
+        `La solicitud #${this.#id} ya fue ${this.#estado.toLowerCase()}.`,
+      )
+    }
+    this.#estado = nuevoEstado
+  }
+
+  toJSON() {
+    return {
+      id: this.#id,
+      items: this.#items.map((item) =&gt; item.toJSON()),
+      total: this.#total,
+      estado: this.#estado,
+      consumidorId: this.#consumidorId,
+      consumidor: this.#consumidor,
+      productorId: this.#productorId,
+      fecha: this.#fecha,
+      entrega: this.#entrega,
+      direccion: this.#direccion,
+      telefono: this.#telefono,
+    }
+  }
+
+  static desdeJSON(datos) {
+    return new Solicitud(datos)
+  }
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/catalogo.js</p>
+<pre class="code">import { ORDENES } from './constantes.js'
+import { NoEncontrado } from './errores.js'
+import { Producto } from './producto.js'
+
+export class Catalogo {
+  #productos
+
+  constructor(productos = []) {
+    this.#productos = productos.map((producto) =&gt;
+      producto instanceof Producto ? producto : Producto.desdeJSON(producto),
+    )
+  }
+
+  get productos() {
+    return [...this.#productos]
+  }
+
+  get disponibles() {
+    return this.#productos.filter((producto) =&gt; producto.disponible)
+  }
+
+  get categorias() {
+    return [...new Set(this.#productos.map((producto) =&gt; producto.categoria))]
+  }
+
+  agregar(producto) {
+    this.#productos.unshift(producto)
+    return producto
+  }
+
+  buscarPorId(id) {
+    const producto = this.#productos.find(
+      (item) =&gt; String(item.id) === String(id),
+    )
+    if (!producto) throw new NoEncontrado(`Producto ${id} no encontrado.`)
+    return producto
+  }
+
+  eliminar(id) {
+    const producto = this.buscarPorId(id)
+    this.#productos = this.#productos.filter((item) =&gt; item !== producto)
+    return producto
+  }
+
+  deProductor(productorId) {
+    return this.#productos.filter(
+      (producto) =&gt; producto.productorId === Number(productorId),
+    )
+  }
+
+  listar({
+    categoria = 'Todos',
+    texto = '',
+    orden = ORDENES.RELEVANCIA,
+  } = {}) {
+    let resultados = this.disponibles
+    if (categoria !== 'Todos') {
+      resultados = resultados.filter(
+        (producto) =&gt; producto.categoria === categoria,
+      )
+    }
+    if (texto) {
+      const buscado = String(texto).toLowerCase()
+      resultados = resultados.filter((producto) =&gt;
+        `${producto.nombre} ${producto.productor}`
+          .toLowerCase()
+          .includes(buscado),
+      )
+    }
+    if (orden === ORDENES.PRECIO_ASC) {
+      resultados = [...resultados].sort((a, b) =&gt; a.precio - b.precio)
+    }
+    if (orden === ORDENES.PRECIO_DESC) {
+      resultados = [...resultados].sort((a, b) =&gt; b.precio - a.precio)
+    }
+    if (orden === ORDENES.NOMBRE) {
+      resultados = [...resultados].sort((a, b) =&gt;
+        a.nombre.localeCompare(b.nombre, 'es'),
+      )
+    }
+    return resultados
+  }
+
+  toJSON() {
+    return this.#productos.map((producto) =&gt; producto.toJSON())
+  }
+
+  static desdeJSON(lista) {
+    return new Catalogo(lista)
+  }
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/csv.js</p>
+<pre class="code">export function escaparCsv(valor) {
+  const texto = String(valor ?? '')
+  if (/[",\r\n;]/.test(texto)) {
+    return '"' + texto.replace(/"/g, '""') + '"'
+  }
+  return texto
+}
+
+export function solicitudesACsv(solicitudes) {
+  const encabezados = [
+    'ID',
+    'Fecha',
+    'Consumidor',
+    'Estado',
+    'Productos',
+    'Total',
+    'Direccion',
+    'Telefono',
+  ]
+  const filas = solicitudes.map((solicitud) =&gt; [
+    solicitud.id,
+    solicitud.fecha,
+    solicitud.consumidor,
+    solicitud.estado,
+    solicitud.resumen,
+    solicitud.total,
+    solicitud.direccion,
+    solicitud.telefono,
+  ])
+  return [encabezados, ...filas]
+    .map((fila) =&gt; fila.map(escaparCsv).join(','))
+    .join('\r\n')
+}
+</pre>
+<p class="codigo-titulo">poo/dominio/tienda.js</p>
+<pre class="code">import { ESTADO, ROL } from './constantes.js'
+import {
+  ErrorDeAutenticacion,
+  ErrorDeNegocio,
+  ErrorDeValidacion,
+} from './errores.js'
+import { Consumidor, Persona, Productor } from './persona.js'
+import { Producto } from './producto.js'
+import { Catalogo } from './catalogo.js'
+import { Solicitud } from './solicitud.js'
+import { fechaCorta, validarTexto } from './utilidades.js'
+import { solicitudesACsv } from './csv.js'
+
+const siguienteId = (coleccion) =&gt;
+  coleccion.reduce((maximo, item) =&gt; Math.max(maximo, Number(item.id) || 0), 0) +
+  1
+
+const USUARIOS_SEMILLA = [
+  {
+    id: 1,
+    nombre: 'María Fernanda',
+    email: 'maria@ejemplo.com',
+    rol: ROL.CONSUMIDOR,
+  },
+  {
+    id: 2,
+    nombre: 'José Ramón',
+    email: 'jose@ejemplo.com',
+    rol: ROL.PRODUCTOR,
+    finca: 'Finca El Naranjal',
+    vereda: 'El Naranjal',
+  },
+  {
+    id: 3,
+    nombre: 'María López',
+    email: 'maria.lopez@ejemplo.com',
+    rol: ROL.PRODUCTOR,
+    finca: 'Finca La Esperanza',
+    vereda: 'La Esperanza',
+  },
+  {
+    id: 4,
+    nombre: 'Pedro Ruiz',
+    email: 'pedro@ejemplo.com',
+    rol: ROL.PRODUCTOR,
+    finca: 'Finca El Cedro',
+    vereda: 'El Cedro',
+  },
+  {
+    id: 5,
+    nombre: 'Ana Gómez',
+    email: 'ana@ejemplo.com',
+    rol: ROL.PRODUCTOR,
+    finca: 'Finca El Naranjal',
+    vereda: 'El Naranjal',
+  },
+]
+
+const PRODUCTOS_SEMILLA = [
+  {
+    id: 1,
+    nombre: 'Plátano hartón',
+    categoria: 'Frutas',
+    precio: 2500,
+    unidad: 'kg',
+    cantidad: 80,
+    emoji: '🍌',
+    productorId: 2,
+    productor: 'José Ramón',
+    vereda: 'El Naranjal',
+    desc: 'Plátano fresco de cosecha reciente.',
+  },
+  {
+    id: 2,
+    nombre: 'Yuca',
+    categoria: 'Tubérculos',
+    precio: 1800,
+    unidad: 'kg',
+    cantidad: 60,
+    emoji: '🥔',
+    productorId: 3,
+    productor: 'María López',
+    vereda: 'La Esperanza',
+    desc: 'Yuca de buena calidad, recién cosechada.',
+  },
+  {
+    id: 3,
+    nombre: 'Maíz',
+    categoria: 'Cereales',
+    precio: 2200,
+    unidad: 'kg',
+    cantidad: 100,
+    emoji: '🌽',
+    productorId: 4,
+    productor: 'Pedro Ruiz',
+    vereda: 'El Cedro',
+    desc: 'Maíz seco, listo para moler.',
+  },
+  {
+    id: 4,
+    nombre: 'Lechuga',
+    categoria: 'Hortalizas',
+    precio: 1500,
+    unidad: 'unidad',
+    cantidad: 40,
+    emoji: '🥬',
+    productorId: 5,
+    productor: 'Ana Gómez',
+    vereda: 'El Naranjal',
+    desc: 'Lechuga fresca y crujiente.',
+  },
+  {
+    id: 5,
+    nombre: 'Cacao',
+    categoria: 'Otros',
+    precio: 8000,
+    unidad: 'kg',
+    cantidad: 30,
+    emoji: '🍫',
+    productorId: 2,
+    productor: 'José Ramón',
+    vereda: 'El Naranjal',
+    desc: 'Cacao de aroma, fermentado y seco.',
+  },
+  {
+    id: 6,
+    nombre: 'Naranja',
+    categoria: 'Frutas',
+    precio: 2000,
+    unidad: 'kg',
+    cantidad: 70,
+    emoji: '🍊',
+    productorId: 3,
+    productor: 'María López',
+    vereda: 'La Esperanza',
+    desc: 'Naranja dulce para jugo.',
+  },
+  {
+    id: 7,
+    nombre: 'Cilantro',
+    categoria: 'Hortalizas',
+    precio: 800,
+    unidad: 'unidad',
+    cantidad: 50,
+    emoji: '🌿',
+    productorId: 5,
+    productor: 'Ana Gómez',
+    vereda: 'El Naranjal',
+    desc: 'Cilantro fresco aromático.',
+  },
+]
+
+export class Tienda {
+  #repositorio
+  #ahora
+  #usuarios = []
+  #catalogo = new Catalogo()
+  #solicitudes = []
+  #iniciada = false
+
+  constructor({ repositorio, ahora = () =&gt; new Date() } = {}) {
+    if (!repositorio?.cargar || !repositorio?.guardar) {
+      throw new ErrorDeValidacion('La tienda requiere un repositorio válido.')
+    }
+    this.#repositorio = repositorio
+    this.#ahora = ahora
+  }
+
+  get catalogo() {
+    return this.#catalogo
+  }
+
+  get usuarios() {
+    return [...this.#usuarios]
+  }
+
+  get solicitudes() {
+    return [...this.#solicitudes]
+  }
+
+  async iniciar() {
+    if (this.#iniciada) return this
+    const datos = await this.#repositorio.cargar()
+    if (datos) {
+      this.#hidratar(datos)
+    } else {
+      await this.#sembrar()
+    }
+    this.#iniciada = true
+    return this
+  }
+
+  #hidratar(datos) {
+    this.#usuarios = (datos.usuarios ?? []).map((usuario) =&gt;
+      Persona.desdeJSON(usuario),
+    )
+    this.#catalogo = new Catalogo(datos.productos ?? [])
+    this.#solicitudes = (datos.solicitudes ?? []).map((solicitud) =&gt;
+      Solicitud.desdeJSON(solicitud),
+    )
+  }
+
+  async #sembrar() {
+    this.#usuarios = USUARIOS_SEMILLA.map((usuario) =&gt;
+      Persona.desdeJSON({ ...usuario, clave: '123456' }),
+    )
+    this.#catalogo = new Catalogo(PRODUCTOS_SEMILLA)
+    this.#solicitudes = []
+    await this.#persistir()
+  }
+
+  async #persistir() {
+    await this.#repositorio.guardar({
+      version: 1,
+      actualizado: this.#ahora().toISOString(),
+      usuarios: this.#usuarios.map((usuario) =&gt; usuario.toJSON()),
+      productos: this.#catalogo.toJSON(),
+      solicitudes: this.#solicitudes.map((solicitud) =&gt; solicitud.toJSON()),
+    })
+  }
+
+  #exigirConsumidor(persona) {
+    if (!(persona instanceof Consumidor)) {
+      throw new ErrorDeNegocio('Esta acción requiere una cuenta de consumidor.')
+    }
+  }
+
+  #exigirProductor(persona) {
+    if (!(persona instanceof Productor)) {
+      throw new ErrorDeNegocio('Esta acción requiere una cuenta de productor.')
+    }
+  }
+
+  buscarUsuarioPorEmail(email) {
+    const buscado = String(email ?? '').trim().toLowerCase()
+    return this.#usuarios.find((usuario) =&gt; usuario.email === buscado) ?? null
+  }
+
+  async registrar({
+    nombre,
+    email,
+    clave,
+    rol = ROL.CONSUMIDOR,
+    finca,
+    vereda,
+    telefono,
+  }) {
+    if (this.buscarUsuarioPorEmail(email)) {
+      throw new ErrorDeValidacion(
+        'Ya existe una cuenta registrada con ese correo electrónico.',
+      )
+    }
+    const datos = {
+      id: siguienteId(this.#usuarios),
+      nombre,
+      email,
+      clave,
+      finca,
+      vereda,
+      telefono,
+    }
+    const persona =
+      rol === ROL.PRODUCTOR ? new Productor(datos) : new Consumidor(datos)
+    this.#usuarios.push(persona)
+    await this.#persistir()
+    return persona
+  }
+
+  autenticar(email, clave) {
+    const usuario = this.buscarUsuarioPorEmail(email)
+    if (!usuario || !usuario.verificarClave(clave)) {
+      throw new ErrorDeAutenticacion('Correo o contraseña incorrectos.')
+    }
+    return usuario
+  }
+
+  listarProductos(opciones) {
+    return this.#catalogo.listar(opciones)
+  }
+
+  obtenerProducto(id) {
+    return this.#catalogo.buscarPorId(id)
+  }
+
+  productosDe(productorId) {
+    return this.#catalogo.deProductor(productorId)
+  }
+
+  async publicar(productor, datos) {
+    this.#exigirProductor(productor)
+    const producto = new Producto({
+      id: siguienteId(this.#catalogo.productos),
+      ...datos,
+      productorId: productor.id,
+      productor: productor.nombre,
+      vereda: productor.vereda,
+    })
+    this.#catalogo.agregar(producto)
+    await this.#persistir()
+    return producto
+  }
+
+  async actualizarProducto(productor, id, datos) {
+    this.#exigirProductor(productor)
+    const producto = this.#catalogo.buscarPorId(id)
+    if (producto.productorId !== productor.id) {
+      throw new ErrorDeNegocio(
+        'Solo el productor dueño puede modificar este producto.',
+      )
+    }
+    producto.actualizar(datos)
+    await this.#persistir()
+    return producto
+  }
+
+  async desactivarProducto(productor, id) {
+    this.#exigirProductor(productor)
+    const producto = this.#catalogo.buscarPorId(id)
+    if (producto.productorId !== productor.id) {
+      throw new ErrorDeNegocio(
+        'Solo el productor dueño puede desactivar este producto.',
+      )
+    }
+    producto.desactivar()
+    await this.#persistir()
+    return producto
+  }
+
+  async actualizarPerfil(productor, datos) {
+    this.#exigirProductor(productor)
+    productor.actualizarPerfil(datos)
+    await this.#persistir()
+    return productor
+  }
+
+  async agregarAlCarrito(consumidor, productoId, cantidad) {
+    this.#exigirConsumidor(consumidor)
+    const producto = this.#catalogo.buscarPorId(productoId)
+    consumidor.carrito.agregar(producto, cantidad)
+    await this.#persistir()
+    return consumidor.carrito
+  }
+
+  async quitarDelCarrito(consumidor, indice) {
+    this.#exigirConsumidor(consumidor)
+    consumidor.carrito.quitar(indice)
+    await this.#persistir()
+    return consumidor.carrito
+  }
+
+  async confirmarSolicitud(consumidor, datos = {}) {
+    this.#exigirConsumidor(consumidor)
+    const carrito = consumidor.carrito
+    if (carrito.vacio) {
+      throw new ErrorDeNegocio(
+        'La solicitud está vacía. Agregue productos del catálogo.',
+      )
+    }
+    const nombre = validarTexto(
+      datos.nombre ?? consumidor.nombre,
+      'nombre de quien recibe',
+    )
+    const direccion = validarTexto(datos.direccion, 'dirección')
+    const telefono = validarTexto(datos.telefono, 'teléfono')
+    const entrega = datos.entrega ?? 'Domicilio'
+    let id = siguienteId(this.#solicitudes)
+    const creadas = []
+    for (const [productorId, items] of carrito.agruparPorProductor()) {
+      const solicitud = new Solicitud({
+        id: id++,
+        items,
+        consumidorId: consumidor.id,
+        consumidor: nombre,
+        productorId,
+        fecha: fechaCorta(this.#ahora()),
+        entrega,
+        direccion,
+        telefono,
+      })
+      this.#solicitudes.push(solicitud)
+      creadas.push(solicitud)
+    }
+    carrito.vaciar()
+    await this.#persistir()
+    return creadas
+  }
+
+  solicitudesDeConsumidor(consumidor) {
+    this.#exigirConsumidor(consumidor)
+    return this.#solicitudes
+      .filter((solicitud) =&gt; solicitud.consumidorId === consumidor.id)
+      .sort((a, b) =&gt; b.id - a.id)
+  }
+
+  solicitudesDeProductor(productor) {
+    this.#exigirProductor(productor)
+    return this.#solicitudes
+      .filter((solicitud) =&gt; solicitud.productorId === productor.id)
+      .sort((a, b) =&gt; b.id - a.id)
+  }
+
+  async responderSolicitud(productor, id, aceptar) {
+    this.#exigirProductor(productor)
+    const solicitud = this.#solicitudes.find(
+      (item) =&gt; item.id === Number(id),
+    )
+    if (!solicitud) {
+      throw new ErrorDeNegocio(`La solicitud #${id} no existe.`)
+    }
+    if (solicitud.productorId !== productor.id) {
+      throw new ErrorDeNegocio(
+        'Solo el productor destinatario puede responder esta solicitud.',
+      )
+    }
+    if (aceptar) solicitud.aceptar()
+    else solicitud.rechazar()
+    await this.#persistir()
+    return solicitud
+  }
+
+  ventasEstimadas(productor) {
+    return this.solicitudesDeProductor(productor)
+      .filter((solicitud) =&gt; solicitud.estado !== ESTADO.RECHAZADA)
+      .reduce((total, solicitud) =&gt; total + solicitud.total, 0)
+  }
+
+  exportarSolicitudesCsv(productor) {
+    return solicitudesACsv(this.solicitudesDeProductor(productor))
+  }
+}
+
+export { PRODUCTOS_SEMILLA, USUARIOS_SEMILLA }
+</pre>
+<p class="codigo-titulo">poo/persistencia/repositorio.js</p>
+<pre class="code">import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
+
+export class Repositorio {
+  async cargar() {
+    throw new Error('El método cargar() debe implementarse.')
+  }
+
+  async guardar(_estado) {
+    throw new Error('El método guardar() debe implementarse.')
+  }
+}
+
+export class RepositorioMemoria extends Repositorio {
+  #estado
+
+  constructor(estado = null) {
+    super()
+    this.#estado = estado
+  }
+
+  async cargar() {
+    return this.#estado ? structuredClone(this.#estado) : null
+  }
+
+  async guardar(estado) {
+    this.#estado = structuredClone(estado)
+  }
+}
+
+export class RepositorioArchivo extends Repositorio {
+  #ruta
+
+  constructor(ruta) {
+    super()
+    if (!ruta) throw new Error('El repositorio de archivo requiere una ruta.')
+    this.#ruta = ruta
+  }
+
+  get ruta() {
+    return this.#ruta
+  }
+
+  async cargar() {
+    try {
+      const contenido = await readFile(this.#ruta, 'utf8')
+      return JSON.parse(contenido)
+    } catch (error) {
+      if (error.code === 'ENOENT') return null
+      throw error
+    }
+  }
+
+  async guardar(estado) {
+    await mkdir(dirname(this.#ruta), { recursive: true })
+    await writeFile(this.#ruta, JSON.stringify(estado, null, 2), 'utf8')
+  }
+}
+</pre>
+<p class="codigo-titulo">poo/interfaz/consola.js</p>
+<pre class="code">import { dinero } from '../dominio/utilidades.js'
+
+const ANCHO = 78
+
+export const linea = (caracter = '=') =&gt; console.log(caracter.repeat(ANCHO))
+
+export function titulo(texto) {
+  linea()
+  console.log(texto)
+  linea()
+}
+
+export function subtitulo(texto) {
+  console.log(`\n--- ${texto} ---`)
+}
+
+function imprimirTabla(columnas, filas) {
+  if (!filas.length) {
+    console.log('Sin registros para mostrar.')
+    return
+  }
+  const anchos = columnas.map((columna, indice) =&gt;
+    Math.max(
+      columna.length,
+      ...filas.map((fila) =&gt; String(fila[indice] ?? '').length),
+    ),
+  )
+  const separador = '+' + anchos.map((ancho) =&gt; '-'.repeat(ancho + 2)).join('+') + '+'
+  const formatear = (celdas) =&gt;
+    '| ' +
+    celdas
+      .map((celda, indice) =&gt; String(celda ?? '').padEnd(anchos[indice]))
+      .join(' | ') +
+    ' |'
+
+  console.log(separador)
+  console.log(formatear(columnas))
+  console.log(separador)
+  for (const fila of filas) console.log(formatear(fila))
+  console.log(separador)
+}
+
+export function tablaProductos(productos, { mostrarEstado = false } = {}) {
+  const columnas = ['ID', 'Producto', 'Categoría', 'Precio', 'Cantidad', 'Productor']
+  if (mostrarEstado) columnas.push('Estado')
+  const filas = productos.map((producto) =&gt; {
+    const fila = [
+      producto.id,
+      `${producto.emoji} ${producto.nombre}`,
+      producto.categoria,
+      `${dinero(producto.precio)} / ${producto.unidad}`,
+      `${producto.cantidad} ${producto.unidad}`,
+      `${producto.productor} (${producto.vereda})`,
+    ]
+    if (mostrarEstado) fila.push(producto.activo ? 'Activo' : 'Inactivo')
+    return fila
+  })
+  imprimirTabla(columnas, filas)
+}
+
+export function tablaCarrito(carrito) {
+  if (carrito.vacio) {
+    console.log('La solicitud está vacía.')
+    return
+  }
+  imprimirTabla(
+    ['#', 'Producto', 'Cantidad', 'Precio', 'Subtotal'],
+    carrito.items.map((item, indice) =&gt; [
+      indice + 1,
+      `${item.emoji} ${item.nombre}`,
+      `${item.cantidad} ${item.unidad}`,
+      dinero(item.precio),
+      dinero(item.subtotal),
+    ]),
+  )
+  console.log(`TOTAL: ${dinero(carrito.total)}`)
+}
+
+export function tablaSolicitudes(solicitudes) {
+  imprimirTabla(
+    ['ID', 'Fecha', 'Consumidor', 'Productos', 'Total', 'Entrega', 'Estado'],
+    solicitudes.map((solicitud) =&gt; [
+      solicitud.id,
+      solicitud.fecha,
+      solicitud.consumidor,
+      solicitud.resumen,
+      dinero(solicitud.total),
+      solicitud.entrega,
+      solicitud.estado,
+    ]),
+  )
+}
+
+export function detalleProducto(producto) {
+  subtitulo(`Producto #${producto.id}`)
+  console.log(`${producto.emoji}  ${producto.nombre}`)
+  console.log(`Categoría: ${producto.categoria}`)
+  console.log(`Precio: ${dinero(producto.precio)} / ${producto.unidad}`)
+  console.log(`Disponible: ${producto.cantidad} ${producto.unidad}`)
+  console.log(`Productor: ${producto.productor} · ${producto.vereda}`)
+  console.log(`Descripción: ${producto.desc}`)
+}
+</pre>
+
+<!-- ANEXO B -->
+<h1>Anexo B. Salida completa de la demostración</h1>
+<p>La siguiente salida se generó con <em>npm run poo:demo</em>. Recorre el registro, el ingreso, el catálogo, el detalle, el carrito, la confirmación, el panel del productor, la respuesta, el historial, la exportación CSV y la validación de credenciales.</p>
+<pre class="terminal">��= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =  
+ D e m o s t r a c i %%n   g u i a d a   ,%�   A g r i M a r k e t   P O O  
+ = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =  
+ R e c o r r i d o   c o m p l e t o   d e l   M V P   s i n   i n t e r a c c i %%n   m a n u a l .  
+  
+  
+ - - -   P a s o   1 .   C a t %� l o g o   o r d e n a d o   p o r   n o m b r e   - - -  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - - - +  
+ |   I D   |   P r o d u c t o                     |   C a t e g o r %� a     |   P r e c i o                     |   C a n t i d a d     |   P r o d u c t o r                                     |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - - - +  
+ |   5     |   � �� �   C a c a o                     |   O t r o s             |   $ 8 . 0 0 0   /   k g           |   3 0   k g           |   J o s %�   R a m %%n   ( E l   N a r a n j a l )       |  
+ |   7     |   � �� %  C i l a n t r o               |   H o r t a l i z a s   |   $ 8 0 0   /   u n i d a d       |   5 0   u n i d a d   |   A n a   G %%m e z   ( E l   N a r a n j a l )         |  
+ |   4     |   � �� �   L e c h u g a                 |   H o r t a l i z a s   |   $ 1 . 5 0 0   /   u n i d a d   |   4 0   u n i d a d   |   A n a   G %%m e z   ( E l   N a r a n j a l )         |  
+ |   3     |   � �� �   M a %� z                       |   C e r e a l e s       |   $ 2 . 2 0 0   /   k g           |   1 0 0   k g         |   P e d r o   R u i z   ( E l   C e d r o )             |  
+ |   6     |   � �� �   N a r a n j a                 |   F r u t a s           |   $ 2 . 0 0 0   /   k g           |   7 0   k g           |   M a r %� a   L %%p e z   ( L a   E s p e r a n z a )   |  
+ |   1     |   � �� �   P l %� t a n o   h a r t %%n   |   F r u t a s           |   $ 2 . 5 0 0   /   k g           |   8 0   k g           |   J o s %�   R a m %%n   ( E l   N a r a n j a l )       |  
+ |   2     |   � �� �   Y u c a                       |   T u b %� r c u l o s   |   $ 1 . 8 0 0   /   k g           |   6 0   k g           |   M a r %� a   L %%p e z   ( L a   E s p e r a n z a )   |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - - - +  
+  
+ - - -   P a s o   2 .   B %Q%s q u e d a   d e   " p l %� t a n o "   - - -  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - +  
+ |   I D   |   P r o d u c t o                     |   C a t e g o r %� a   |   P r e c i o             |   C a n t i d a d   |   P r o d u c t o r                                 |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - +  
+ |   1     |   � �� �   P l %� t a n o   h a r t %%n   |   F r u t a s         |   $ 2 . 5 0 0   /   k g   |   8 0   k g         |   J o s %�   R a m %%n   ( E l   N a r a n j a l )   |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - +  
+  
+ - - -   P a s o   3 .   R e g i s t r o   d e   u n a   c o n s u m i d o r a   - - -  
+ C u e n t a   c r e a d a :   L a u r a   R e s t r e p o   &lt; l a u r a @ e j e m p l o . c o m &gt;  
+  
+ - - -   P a s o   4 .   I n i c i o   d e   s e s i %%n   - - -  
+ S e s i %%n   i n i c i a d a :   L a u r a   R e s t r e p o   ( c o n s u m i d o r )  
+  
+ - - -   P a s o   5 .   D e t a l l e   d e l   p r o d u c t o   1   - - -  
+  
+ - - -   P r o d u c t o   # 1   - - -  
+ � �� �     P l %� t a n o   h a r t %%n  
+ C a t e g o r %� a :   F r u t a s  
+ P r e c i o :   $ 2 . 5 0 0   /   k g  
+ D i s p o n i b l e :   8 0   k g  
+ P r o d u c t o r :   J o s %�   R a m %%n   ,%�   E l   N a r a n j a l  
+ D e s c r i p c i %%n :   P l %� t a n o   f r e s c o   d e   c o s e c h a   r e c i e n t e .  
+  
+ - - -   P a s o   6 .   P r o d u c t o s   a g r e g a d o s   a   l a   s o l i c i t u d   - - -  
+ + - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - +  
+ |   #   |   P r o d u c t o                     |   C a n t i d a d   |   P r e c i o   |   S u b t o t a l   |  
+ + - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - +  
+ |   1   |   � �� �   P l %� t a n o   h a r t %%n   |   2   k g           |   $ 2 . 5 0 0   |   $ 5 . 0 0 0       |  
+ |   2   |   � �� �   L e c h u g a                 |   1   u n i d a d   |   $ 1 . 5 0 0   |   $ 1 . 5 0 0       |  
+ + - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - +  
+ T O T A L :   $ 6 . 5 0 0  
+  
+ - - -   P a s o   7 .   C o n f i r m a c i %%n   d e   l a   s o l i c i t u d   - - -  
+ S e   g e n e r a r o n   2   s o l i c i t u d e s   ( u n a   p o r   p r o d u c t o r ) .  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   I D   |   F e c h a             |   C o n s u m i d o r           |   P r o d u c t o s                       |   T o t a l     |   E n t r e g a       |   E s t a d o         |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   1     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   2   k g   P l %� t a n o   h a r t %%n   |   $ 5 . 0 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ |   2     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   1   u n i d a d   L e c h u g a         |   $ 1 . 5 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+  
+ - - -   P a s o   8 .   P a n e l   d e l   p r o d u c t o r   J o s %�   R a m %%n   - - -  
+ P r o d u c t o r :   J o s %�   R a m %%n   ,%�   F i n c a   E l   N a r a n j a l   ( E l   N a r a n j a l )  
+ V e n t a s   e s t i m a d a s :   $ 5 . 0 0 0  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - +  
+ |   I D   |   P r o d u c t o                     |   C a t e g o r %� a   |   P r e c i o             |   C a n t i d a d   |   P r o d u c t o r                                 |   E s t a d o   |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - +  
+ |   1     |   � �� �   P l %� t a n o   h a r t %%n   |   F r u t a s         |   $ 2 . 5 0 0   /   k g   |   8 0   k g         |   J o s %�   R a m %%n   ( E l   N a r a n j a l )   |   A c t i v o   |  
+ |   5     |   � �� �   C a c a o                     |   O t r o s           |   $ 8 . 0 0 0   /   k g   |   3 0   k g         |   J o s %�   R a m %%n   ( E l   N a r a n j a l )   |   A c t i v o   |  
+ + - - - - + - - - - - - - - - - - - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - - - + - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - +  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   I D   |   F e c h a             |   C o n s u m i d o r           |   P r o d u c t o s                       |   T o t a l     |   E n t r e g a       |   E s t a d o         |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   1     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   2   k g   P l %� t a n o   h a r t %%n   |   $ 5 . 0 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+  
+ - - -   P a s o   9 .   R e s p u e s t a   a   l a   s o l i c i t u d   - - -  
+ S o l i c i t u d   # 1   r e s p o n d i d a :   A c e p t a d a .  
+  
+ - - -   P a s o   1 0 .   H i s t o r i a l   d e   l a   c o n s u m i d o r a   - - -  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   I D   |   F e c h a             |   C o n s u m i d o r           |   P r o d u c t o s                       |   T o t a l     |   E n t r e g a       |   E s t a d o         |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+ |   2     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   1   u n i d a d   L e c h u g a         |   $ 1 . 5 0 0   |   D o m i c i l i o   |   P e n d i e n t e   |  
+ |   1     |   1 3 / 1 2 / 2 0 2 6   |   L a u r a   R e s t r e p o   |   2   k g   P l %� t a n o   h a r t %%n   |   $ 5 . 0 0 0   |   D o m i c i l i o   |   A c e p t a d a     |  
+ + - - - - + - - - - - - - - - - - - + - - - - - - - - - - - - - - - - + - - - - - - - - - - - - - - - - - - - - - + - - - - - - - - + - - - - - - - - - - - + - - - - - - - - - - - +  
+  
+ - - -   P a s o   1 1 .   E x p o r t a c i %%n   d e   s o l i c i t u d e s   a   C S V   - - -  
+ I D , F e c h a , C o n s u m i d o r , E s t a d o , P r o d u c t o s , T o t a l , D i r e c c i o n , T e l e f o n o  
+ 1 , 1 3 / 1 2 / 2 0 2 6 , L a u r a   R e s t r e p o , A c e p t a d a , 2   k g   P l %� t a n o   h a r t %%n , 5 0 0 0 , " C a l l e   5   #   8 - 1 2 ,   P u r %� s i m a " , 3 0 0 1 2 3 4 5 6 7  
+  
+ - - -   P a s o   1 2 .   V a l i d a c i %%n   d e   c r e d e n c i a l e s   - - -  
+ [ ! ]   C o r r e o   o   c o n t r a s e %�%a   i n c o r r e c t o s .  
+  
+ D e m o s t r a c i %%n   f i n a l i z a d a   c o r r e c t a m e n t e .  
+ </pre>
+
+<!-- ANEXO C -->
+<h1>Anexo C. Resultados completos de las pruebas</h1>
+<p>Salida de <em>npm run test:poo</em> con el runner nativo de Node.js.</p>
+<pre class="terminal">��� � �   P e r s o n a :   e n c a p s u l a   l a   c l a v e   y   d e f i n e   e l   r o l   e n   l a s   s u b c l a s e s   ( 3 . 2 8 8 m s )  
+ � � �   P e r s o n a :   e l   c o n s u m i d o r   h e r e d a   y   s o b r e s c r i b e   d e s c r i b i r   ( 0 . 5 7 6 9 m s )  
+ � � �   P e r s o n a :   v a l i d a   e l   c o r r e o   e l e c t r %%n i c o   ( 2 . 1 7 4 2 m s )  
+ � � �   P r o d u c t o :   v a l i d a   p r e c i o ,   c a t e g o r %� a ,   u n i d a d   y   d i s p o n i b i l i d a d   ( 0 . 6 7 3 5 m s )  
+ � � �   P r o d u c t o :   a c t u a l i z a r   y   d e s a c t i v a r   c a m b i a n   e l   e s t a d o   ( 0 . 3 6 4 4 m s )  
+ � � �   C a r r i t o :   a g r e g a ,   a c u m u l a ,   c a l c u l a   t o t a l   y   q u i t a   a r t %� c u l o s   ( 0 . 4 7 3 5 m s )  
+ � � �   C a r r i t o :   r e c h a z a   p r o d u c t o s   n o   d i s p o n i b l e s   y   a g r u p a   p o r   p r o d u c t o r   ( 0 . 5 0 4 m s )  
+ � � �   S o l i c i t u d :   c a l c u l a   t o t a l ,   c a m b i a   d e   e s t a d o   y   b l o q u e a   d o b l e s   r e s p u e s t a s   ( 0 . 6 7 6 5 m s )  
+ � � �   S o l i c i t u d :   e x i g e   p r o d u c t o s   y   u n a   f o r m a   d e   e n t r e g a   v %� l i d a   ( 0 . 5 0 7 m s )  
+ � � �   C a t %� l o g o :   f i l t r a ,   b u s c a ,   o r d e n a   y   c o n s u l t a   p o r   p r o d u c t o r   ( 1 4 . 7 0 0 8 m s )  
+ � � �   R e p o s i t o r i o A r c h i v o :   g u a r d a   y   r e c u p e r a   e l   e s t a d o   ( 2 3 . 8 2 8 8 m s )  
+ � � �   T i e n d a :   p e r s i s t e   y   r e c u p e r a   u s u a r i o s ,   p r o d u c t o s   y   c a r r i t o   ( 1 9 . 0 5 0 1 m s )  
+ � � �   T i e n d a :   i n i c i a   c o n   d a t o s   s e m i l l a   c o h e r e n t e s   ( 7 . 9 7 1 7 m s )  
+ � � �   T i e n d a :   a u t e n t i c a   y   r e c h a z a   c r e d e n c i a l e s   i n c o r r e c t a s   ( 1 . 2 3 0 3 m s )  
+ � � �   T i e n d a :   r e g i s t r a   u s u a r i o s   y   e v i t a   c o r r e o s   d u p l i c a d o s   ( 1 . 0 9 8 7 m s )  
+ � � �   T i e n d a :   p u b l i c a   p r o d u c t o s   y   p r o t e g e   l a   p r o p i e d a d   ( 1 . 6 5 0 1 m s )  
+ � � �   T i e n d a :   a c t u a l i z a   e l   p e r f i l   s o l o   d e   p r o d u c t o r e s   ( 1 . 1 1 4 3 m s )  
+ � � �   T i e n d a :   c o n f i r m a   s o l i c i t u d e s   a g r u p a d a s   p o r   p r o d u c t o r   ( 2 6 . 9 6 7 7 m s )  
+ � � �   T i e n d a :   i m p i d e   c o n f i r m a r   u n a   s o l i c i t u d   v a c %� a   ( 0 . 6 0 6 6 m s )  
+ � � �   T i e n d a :   r e s p o n d e   s o l i c i t u d e s   s o l o   e l   p r o d u c t o r   d e s t i n a t a r i o   ( 0 . 8 7 5 8 m s )  
+ � � �   T i e n d a :   e x p o r t a   l a s   s o l i c i t u d e s   d e l   p r o d u c t o r   a   C S V   ( 1 . 0 6 2 8 m s )  
+ � � c%  t e s t s   2 1  
+ � � c%  s u i t e s   0  
+ � � c%  p a s s   2 1  
+ � � c%  f a i l   0  
+ � � c%  c a n c e l l e d   0  
+ � � c%  s k i p p e d   0  
+ � � c%  t o d o   0  
+ � � c%  d u r a t i o n _ m s   3 0 7 . 2 3 1 6  
+ </pre>
+
+<!-- ANEXO D -->
+<h1>Anexo D. Enlaces y estructura del repositorio</h1>
+<p class="noindent"><strong>Repositorio:</strong> https://github.com/Antonio-br14/AgriMarket_Proyecto</p>
+<p class="noindent"><strong>Prototipo web:</strong> https://agrimarketac.netlify.app/</p>
+<p class="noindent"><strong>Carpeta de la implementación POO:</strong> poo/</p>
+<p class="noindent"><strong>Documentación:</strong> docs/</p>
+<p class="noindent"><strong>Pruebas POO:</strong> poo/pruebas/</p>
+<p class="noindent"><strong>Datos de ejecución:</strong> poo/datos/agrimarket.json (generado y excluido del repositorio)</p>
+
+</body>
+</html>
+

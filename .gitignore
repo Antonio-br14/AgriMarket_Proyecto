@@ -7,3 +7,5 @@ dist
 .idea
 coverage
 *.log
+poo/datos/*.json
+poo/datos/*.csv

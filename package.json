@@ -12,6 +12,9 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:poo": "node --test poo/pruebas",
+    "poo": "node poo/index.js",
+    "poo:demo": "node poo/demo.js",
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {

@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Actividad 5 - Implementación del prototipo en POO</title>
+<style>
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 2.0; color: #000; }
+  p { margin: 0; text-align: justify; text-indent: 1.27cm; }
+  p.noindent { text-indent: 0; }
+  h1 { font-size: 12pt; font-weight: bold; text-align: center; margin: 18pt 0 6pt 0; }
+  h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: 14pt 0 4pt 0; }
+  h3 { font-size: 12pt; font-weight: bold; font-style: italic; text-align: left; margin: 12pt 0 4pt 0; }
+  ul, ol { margin: 0 0 0 1.27cm; text-align: justify; }
+  li { margin-bottom: 4pt; }
+  .cover { text-align: center; text-indent: 0; line-height: 2.0; }
+  .cover .title { font-weight: bold; }
+  table.tbl { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.15; margin: 6pt 0; }
+  table.tbl th, table.tbl td { border: 1px solid #555; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  table.tbl th { background: #EDEDED; font-weight: bold; }
+  .figtitle { text-indent: 0; font-weight: bold; margin: 8pt 0 0 0; }
+  .figttl { text-indent: 0; font-style: italic; margin: 0 0 4pt 0; }
+  .nota { text-indent: 0; font-size: 10pt; line-height: 1.15; margin: 4pt 0 10pt 0; }
+  .figimg { text-align: center; text-indent: 0; margin: 6pt 0; }
+  .tbltitle { text-indent: 0; font-weight: bold; margin: 8pt 0 0 0; }
+  .tblttl { text-indent: 0; font-style: italic; margin: 0 0 4pt 0; }
+  .ref { text-indent: -1.27cm; margin-left: 1.27cm; text-align: left; margin-bottom: 6pt; }
+  .codigo-titulo { font-family: "Consolas", monospace; font-size: 9pt; font-weight: bold; text-indent: 0; margin: 10pt 0 2pt 0; }
+  pre.code { font-family: "Consolas", monospace; font-size: 8pt; line-height: 1.05; background: #F7F7F7; border: 1px solid #BBBBBB; padding: 5pt 6pt; margin: 2pt 0 10pt 0; text-align: left; text-indent: 0; white-space: pre; }
+  pre.terminal { font-family: "Consolas", monospace; font-size: 7.5pt; line-height: 1.0; background: #FAFAFA; border: 1px solid #999999; padding: 5pt 6pt; margin: 2pt 0 10pt 0; text-align: left; text-indent: 0; white-space: pre; }
+  .pagebreak { page-break-after: always; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+<p class="noindent">&nbsp;</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">&nbsp;</p>
+<p class="title">Actividad 5 - Implementación del prototipo en POO</p>
+<p class="noindent">Manual técnico y continuidad del proyecto AgriMarket</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Antonio José Barrios Reyes</p>
+<p class="noindent">Cristian Santiago Hernández García</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Facultad de Ingeniería</p>
+<p class="noindent">Programa de Ingeniería de Software</p>
+<p class="noindent">Corporación Universitaria Iberoamericana</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Proyecto de software</p>
+<p class="noindent">Docente: Ana Milena Mosquera</p>
+<p class="noindent">&nbsp;</p>
+<p class="noindent">Diciembre de 2026</p>
+</div>
+<div class="pagebreak"></div>
+
+<!-- INTRODUCCION -->
+<h1>Introducción</h1>
+<p>El presente documento cierra el proyecto AgriMarket y da continuidad a la formulación de la Actividad 2 y al prototipo funcional de la Actividad 4 (Barrios Reyes y Hernández García, 2026a, 2026b). En esta fase se entrega el proceso de implementación del prototipo en un lenguaje de programación orientado a objetos, junto con el manual técnico que explica las clases, las decisiones de diseño, las pruebas y la forma de ejecutar la solución. La implementación se construyó con JavaScript sobre Node.js y aplica encapsulamiento, herencia, polimorfismo y abstracción, además de buenas prácticas de validación, manejo de errores, pruebas automatizadas y control de versiones (Martin, 2008; Pressman, 2010).</p>
+<p>El documento se organiza en nueve secciones. Primero se presenta el marco conceptual de la programación orientada a objetos y el lenguaje seleccionado. Luego se retoma la continuidad del proyecto y se describe la arquitectura en capas de la solución. Después se documenta la implementación de cada clase con sus líneas de código, se traza cada historia de usuario frente a la clase o método que la resuelve y se presentan las pruebas y los resultados de calidad. Finalmente, se explican la instalación y el uso, se incluyen las evidencias y se formulan las conclusiones. El código completo, la salida de la demostración y los resultados de las pruebas se incluyen en los anexos y en el repositorio del proyecto.</p>
+<p>La implementación conserva el alcance del producto mínimo viable (MVP) definido en la Actividad 2: registro e ingreso, perfil y publicación del productor, catálogo con búsqueda y filtro, detalle del producto, solicitud de compra, confirmación y respuesta a las solicitudes. Sobre esa base, el código orientado a objetos agrega mejoras de diseño, como el agrupamiento de una solicitud por productor, el cifrado de contraseñas con SHA-256, la separación entre dominio, servicio, persistencia e interfaz, y un conjunto de veintiuna pruebas automatizadas. Estas decisiones buscan un software funcional, mantenible y trazable con las necesidades del territorio (Omaña y Cadenas, 2010).</p>
+
+<!-- 1. MARCO CONCEPTUAL -->
+<h1>1. Marco conceptual de la programación orientada a objetos</h1>
+<p>La programación orientada a objetos (POO) organiza el software alrededor de objetos que combinan estado y comportamiento. Un objeto es una instancia de una clase; la clase define los atributos que describen el estado y los métodos que expresan las operaciones permitidas. Este enfoque facilita modelar el dominio del problema con las mismas nociones que usan los usuarios y reduce el acoplamiento entre partes del sistema (Gamma et al., 1994; Sommerville, 2011). En AgriMarket, las clases <em>Productor</em>, <em>Producto</em>, <em>Carrito</em> y <em>Solicitud</em> representan directamente los conceptos del negocio agrícola.</p>
+
+<h2>1.1 Pilares aplicados</h2>
+<h3>Encapsulamiento</h3>
+<p>El encapsulamiento protege el estado interno y obliga a modificarlo únicamente a través de métodos que validan las reglas. En la implementación se usan campos privados de JavaScript (<em>#atributo</em>) y se exponen lectores controlados; por ejemplo, <em>Producto</em> no permite asignar un precio negativo ni una categoría inexistente. El resultado es que las reglas del negocio no dependen de la interfaz de consola y se pueden probar de forma aislada (Martin, 2008).</p>
+
+<h3>Herencia</h3>
+<p>La herencia permite reutilizar comportamiento común y especializar. <em>Persona</em> concentra identificador, nombre, correo y contraseña cifrada; <em>Consumidor</em> y <em>Productor</em> heredan esos datos y agregan los suyos. Así se evita duplicar validaciones y se garantiza que todo usuario cumpla las mismas reglas mínimas.</p>
+
+<h3>Polimorfismo</h3>
+<p>El polimorfismo permite que un mismo mensaje produzca comportamientos distintos según el objeto. El método <em>describir()</em> se define en <em>Persona</em> y se sobrescribe en <em>Productor</em> para incluir la finca y la vereda; el método <em>rol()</em> se implementa en cada subclase. La tienda trabaja con referencias de tipo <em>Persona</em> sin conocer la clase concreta y delega en el objeto la respuesta correcta.</p>
+
+<h3>Abstracción</h3>
+<p>La abstracción consiste en modelar lo esencial y ocultar el detalle. <em>Persona</em> y <em>Repositorio</em> son clases abstractas: definen el contrato y obligan a las subclases a implementarlo. La tienda depende de <em>Repositorio</em>, no de un archivo o de una base de datos concreta; por eso las pruebas usan <em>RepositorioMemoria</em> y la ejecución real usa <em>RepositorioArchivo</em> sin cambiar la lógica del negocio (Fowler, 2002).</p>
+
+<p class="tbltitle">Tabla 1</p>
+<p class="tblttl">Pilares de la POO y su evidencia en la implementación</p>
+<table class="tbl">
+<tr><th style="width:18%">Pilar</th><th style="width:44%">Implementación en AgriMarket</th><th>Evidencia</th></tr>
+<tr><td>Encapsulamiento</td><td>Campos privados, lectores controlados y validaciones en <em>Producto</em>, <em>Solicitud</em> y <em>Persona</em>; la contraseña se guarda cifrada.</td><td>Sección 4.1 y 4.2; pruebas de dominio.</td></tr>
+<tr><td>Herencia</td><td><em>Consumidor</em> y <em>Productor</em> extienden <em>Persona</em>; <em>RepositorioArchivo</em> y <em>RepositorioMemoria</em> extienden <em>Repositorio</em>.</td><td>Sección 4.1 y 4.7; Figura 2.</td></tr>
+<tr><td>Polimorfismo</td><td><em>rol()</em> y <em>describir()</em> se resuelven según la subclase; la tienda usa <em>Persona</em> y <em>Repositorio</em> como tipos generales.</td><td>Pruebas «Persona…» y «Repositorio…».</td></tr>
+<tr><td>Abstracción</td><td><em>Persona</em> y <em>Repositorio</em> definen contratos; <em>Tienda</em> coordina casos de uso sin depender de detalles de persistencia o de interfaz.</td><td>Sección 4.6 y 4.7; Figura 1.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia con base en Gamma et al. (1994) y Sommerville (2011).</p>
+
+<h2>1.2 Buenas prácticas de programación</h2>
+<p>Además de los pilares de la POO, la implementación adopta prácticas que mejoran la calidad y la mantenibilidad. Los nombres de clases, métodos y variables son descriptivos y están en español; las reglas de validación se concentran en el dominio; los errores se expresan con excepciones propias (<em>ErrorDeValidacion</em>, <em>ErrorDeNegocio</em>, <em>ErrorDeAutenticacion</em>); la configuración se inyecta por constructor (repositorio y reloj); y la lógica se cubre con pruebas automatizadas. El proyecto aplica ESLint y Prettier, mantiene una estructura de carpetas por capas y usa Git con ramas y mensajes convencionales, en línea con las recomendaciones de código limpio y de mejora continua (Martin, 2008; Omaña y Cadenas, 2010).</p>
+
+<h2>1.3 Lenguaje seleccionado</h2>
+<p>Se seleccionó JavaScript sobre Node.js porque el prototipo funcional de la Actividad 4 ya está construido con React y JavaScript, porque el lenguaje soporta programación orientada a objetos basada en clases desde ECMAScript 2015 (Mozilla, s. f.) y porque Node.js permite ejecutar una aplicación de consola sin servidor ni dependencias externas. JavaScript es un lenguaje multiparadigma: admite funciones, objetos y clases; la implementación aprovecha las clases, los campos privados, la herencia y los módulos ES. Node.js aporta los módulos nativos <em>fs</em>, <em>path</em>, <em>crypto</em> y <em>readline</em> para persistencia, rutas, cifrado y entrada de datos (Node.js, s. f.). Esta decisión mantiene la coherencia con el repositorio y con el despliegue web, y reduce el riesgo de reescribir el proyecto en otro lenguaje.</p>
+
+<!-- 2. CONTINUIDAD -->
+<h1>2. Continuidad del proyecto: de la formulación al código</h1>
+<p>La entrega final no es un proyecto nuevo: continúa la formulación de la Actividad 2 y el prototipo funcional de la Actividad 4. La Tabla 2 resume el hilo conductor y muestra cómo cada artefacto previo se convierte en una decisión de implementación.</p>
+
+<p class="tbltitle">Tabla 2</p>
+<p class="tblttl">Continuidad entre las entregas del proyecto AgriMarket</p>
+<table class="tbl">
+<tr><th style="width:16%">Entrega</th><th style="width:30%">Producto obtenido</th><th style="width:28%">Aporte a la entrega final</th><th>Evidencia</th></tr>
+<tr><td>Actividad 2</td><td>Formulación del proyecto: problema, objetivos, alcance, EDT, riesgos, cronograma, presupuesto, requisitos e historias de usuario.</td><td>Define el alcance del MVP y las historias US-01 a US-12 que se implementan o se difieren.</td><td>Documento de formulación (Barrios Reyes y Hernández García, 2026a).</td></tr>
+<tr><td>Actividad 4</td><td>Prototipo funcional de alta fidelidad en React, Vite y CSS, con evaluación con cinco usuarios y refinamiento.</td><td>Aporta las pantallas, los flujos y las reglas de interacción que se transcriben a POO.</td><td>Documento del prototipo (Barrios Reyes y Hernández García, 2026b); aplicación desplegada.</td></tr>
+<tr><td>Actividad 5</td><td>Aplicación de consola en JavaScript/Node con clases, persistencia JSON, pruebas y documentación técnica.</td><td>Implementa el MVP en un lenguaje orientado a objetos y evidencia los pilares de la POO.</td><td>Este documento y el repositorio del proyecto.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia.</p>
+
+<h2>2.1 Síntesis de la Actividad 2</h2>
+<p>La Actividad 2 identificó que en Purísima (Córdoba, Colombia) los pequeños productores dependen de intermediarios, desconocen los precios reales y pierden parte de la cosecha por demoras en la comercialización. La solución propuesta fue una plataforma web de comercialización directa con catálogo y solicitudes de compra. El alcance del MVP quedó delimitado por las historias US-01 a US-10; las historias US-11 (historial de solicitudes) y US-12 (precios de referencia del administrador) se marcaron como fases posteriores. La formulación incluyó objetivos, interesados, estructura de desglose, matriz de riesgos, cronograma y presupuesto, y sirvió de base para el prototipo.</p>
+
+<h2>2.2 Síntesis de la Actividad 4</h2>
+<p>La Actividad 4 construyó un prototipo funcional de alta fidelidad con React 18, Vite, React Router y almacenamiento local. El prototipo permitió registrarse, iniciar sesión, publicar productos, explorar el catálogo, consultar el detalle y generar solicitudes de compra. La evaluación con cinco usuarios y la revisión heurística permitieron ajustar la visibilidad del buscador, la claridad del total y el énfasis en el perfil del productor (Barrios Reyes y Hernández García, 2026b). Ese prototipo es la referencia funcional de esta entrega.</p>
+
+<h2>2.3 Decisión de implementación</h2>
+<p>Como el prototipo estaba escrito con componentes funcionales de React, no evidenciaba por sí solo los conceptos de la POO que exige esta actividad. Por ello se construyó una aplicación de consola independiente, dentro del mismo repositorio, que reutiliza las reglas del MVP y las expresa con clases, objetos, herencia y polimorfismo. La aplicación web desplegada se conserva como evidencia del prototipo y la aplicación de consola se entrega como implementación orientada a objetos. Ambas comparten el mismo dominio y los mismos datos de ejemplo.</p>
+
+<!-- 3. ARQUITECTURA -->
+<h1>3. Arquitectura de la solución</h1>
+<p>La solución se organiza en cuatro capas con dependencias dirigidas hacia el dominio. La capa de interfaz presenta los menús y el formato de salida; la capa de servicio coordina los casos de uso; la capa de dominio contiene las entidades y las reglas; y la capa de persistencia guarda y recupera el estado. Esta separación permite cambiar la interfaz o el almacenamiento sin reescribir las reglas del negocio (Fowler, 2002; Martin, 2008).</p>
+
+<p class="figtitle">Figura 1</p>
+<p class="figttl">Arquitectura en capas de la implementación POO</p>
+<p class="figimg"><img src="figuras/act5_arquitectura.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. La interfaz depende del servicio; el servicio depende del dominio y de la abstracción del repositorio; la persistencia implementa esa abstracción.</p>
+
+<h2>3.1 Estructura del proyecto</h2>
+<p>El código se ubica en la carpeta <em>poo/</em> del repositorio. La Tabla 3 describe la responsabilidad de cada archivo y su tamaño aproximado en líneas.</p>
+
+<p class="tbltitle">Tabla 3</p>
+<p class="tblttl">Estructura de la implementación orientada a objetos</p>
+<table class="tbl">
+<tr><th style="width:30%">Archivo</th><th style="width:52%">Responsabilidad</th><th>Líneas</th></tr>
+<tr><td>poo/dominio/persona.js</td><td>Persona abstracta, Consumidor y Productor.</td><td>121</td></tr>
+<tr><td>poo/dominio/producto.js</td><td>Producto, validaciones y disponibilidad.</td><td>133</td></tr>
+<tr><td>poo/dominio/carrito.js</td><td>ItemCarrito y Carrito; totales y agrupamiento.</td><td>135</td></tr>
+<tr><td>poo/dominio/solicitud.js</td><td>Solicitud y transiciones de estado.</td><td>117</td></tr>
+<tr><td>poo/dominio/catalogo.js</td><td>Catálogo; búsqueda, filtro y orden.</td><td>79</td></tr>
+<tr><td>poo/dominio/tienda.js</td><td>Servicio con los casos de uso del MVP.</td><td>399</td></tr>
+<tr><td>poo/dominio/constantes.js, errores.js, utilidades.js, csv.js</td><td>Constantes, excepciones, validaciones y exportación CSV.</td><td>115</td></tr>
+<tr><td>poo/persistencia/repositorio.js</td><td>Repositorio abstracto, en archivo y en memoria.</td><td>47</td></tr>
+<tr><td>poo/interfaz/consola.js</td><td>Tablas y formato de salida.</td><td>92</td></tr>
+<tr><td>poo/index.js, poo/demo.js</td><td>Menú interactivo y demostración guiada.</td><td>329 y 83</td></tr>
+<tr><td>poo/pruebas/*.test.js</td><td>Pruebas de dominio, servicio y persistencia.</td><td>421</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia. El total del código de la aplicación (sin pruebas) es de aproximadamente 1.150 líneas, y con pruebas supera las 2.000 líneas.</p>
+
+<h2>3.2 Modelo de clases</h2>
+<p>La Figura 2 presenta el diagrama de clases. Las relaciones principales son: <em>Consumidor</em> y <em>Productor</em> heredan de <em>Persona</em>; <em>Carrito</em> se compone de <em>ItemCarrito</em>; <em>Catálogo</em> se compone de <em>Producto</em>; <em>Tienda</em> usa <em>Catálogo</em>, <em>Solicitud</em> y <em>Repositorio</em>; y las implementaciones de <em>Repositorio</em> heredan de la abstracción.</p>
+
+<p class="figtitle">Figura 2</p>
+<p class="figttl">Diagrama de clases de la implementación POO de AgriMarket</p>
+<p class="figimg"><img src="figuras/act5_clases.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. Los métodos se muestran de forma resumida; el código completo está en el Anexo A.</p>
+
+<h2>3.3 Decisiones de diseño</h2>
+<ul>
+<li><strong>Agrupamiento por productor:</strong> al confirmar una solicitud, el carrito se agrupa por productor y se genera una solicitud independiente para cada uno. Esto corrige la simplificación del prototipo, donde una sola solicitud mezclaba productos de varios productores, y permite que cada productor responda solo lo que le corresponde.</li>
+<li><strong>Inyección de dependencias:</strong> <em>Tienda</em> recibe el repositorio y la función de reloj por constructor. Así las pruebas usan memoria y una fecha fija, y la ejecución real usa un archivo JSON y la fecha del sistema.</li>
+<li><strong>Persistencia abstraída:</strong> la interfaz <em>Repositorio</em> desacopla el dominio del almacenamiento. Cambiar a una base de datos implicaría crear una nueva implementación sin tocar las clases del negocio.</li>
+<li><strong>Seguridad básica:</strong> las contraseñas se almacenan como hash SHA-256 y nunca en texto plano; las comparaciones se hacen sobre el hash.</li>
+<li><strong>Errores explícitos:</strong> las excepciones propias distinguen validación, autenticación y reglas de negocio, lo que facilita mensajes claros y pruebas precisas.</li>
+<li><strong>Inmutabilidad de lectura:</strong> los lectores devuelven copias de las colecciones para que el exterior no modifique el estado interno sin pasar por los métodos.</li>
+</ul>
+
+<!-- 4. IMPLEMENTACION -->
+<h1>4. Implementación de las clases (manual técnico)</h1>
+<p>Esta sección documenta las clases principales con sus líneas de código. El código completo de todos los archivos se incluye en el Anexo A. Las referencias de archivo y línea permiten ubicar cada fragmento en el repositorio.</p>
+
+<h2>4.1 Persona, Consumidor y Productor</h2>
+<p><em>Persona</em> es la clase abstracta de la jerarquía. Valida el identificador, el nombre, el correo y la contraseña; cifra la clave con SHA-256; expone el método abstracto <em>rol()</em> y una fábrica <em>desdeJSON()</em> que reconstruye la subclase correcta. <em>Consumidor</em> agrega el carrito y <em>Productor</em> agrega finca, vereda y teléfono, además de sobrescribir <em>describir()</em>.</p>
+<p class="codigo-titulo">poo/dominio/persona.js (Persona abstracta)</p>
+{{CODIGO:poo/dominio/persona.js:1:66}}
+<p class="codigo-titulo">poo/dominio/persona.js (subclases)</p>
+{{CODIGO:poo/dominio/persona.js:68:155}}
+<p>La herencia se evidencia en <em>Consumidor extends Persona</em> y <em>Productor extends Persona</em>. El polimorfismo se observa en <em>rol()</em> y <em>describir()</em>: la tienda invoca estos métodos sin conocer la clase concreta. El encapsulamiento se garantiza con los campos <em>#nombre</em>, <em>#email</em> y <em>#claveHash</em>, que no son accesibles desde fuera de la clase.</p>
+
+<h2>4.2 Producto</h2>
+<p><em>Producto</em> modela un bien ofrecido por un productor. El constructor valida el identificador, el nombre, la categoría, la unidad, el precio y la cantidad; el método <em>disponible()</em> combina el estado activo con la existencia; <em>actualizar()</em> revalida los cambios y <em>desactivar()</em> implementa una eliminación lógica.</p>
+<p class="codigo-titulo">poo/dominio/producto.js</p>
+{{CODIGO:poo/dominio/producto.js:1:133}}
+<p>Las validaciones impiden precios negativos o decimales, categorías fuera del catálogo y cantidades negativas. La prueba «Producto: valida precio, categoría, unidad y disponibilidad» verifica estos casos.</p>
+
+<h2>4.3 Carrito e ItemCarrito</h2>
+<p><em>ItemCarrito</em> guarda una copia de los datos del producto y la cantidad; su <em>subtotal()</em> se calcula con el precio y la cantidad. <em>Carrito</em> compone los ítems, acumula cantidades cuando se agrega el mismo producto, calcula el total y agrupa por productor para generar solicitudes independientes.</p>
+<p class="codigo-titulo">poo/dominio/carrito.js</p>
+{{CODIGO:poo/dominio/carrito.js:1:161}}
+<p>La composición se representa con el atributo privado <em>#items</em> y se refleja en el diagrama de clases con un rombo. Los lectores devuelven una copia del arreglo para proteger el estado.</p>
+
+<h2>4.4 Solicitud</h2>
+<p><em>Solicitud</em> representa un pedido de un consumidor a un productor. Calcula el total a partir de los ítems, valida la forma de entrega y controla las transiciones de estado: una solicitud pendiente puede aceptarse o rechazarse una sola vez. El método privado <em>#cambiarEstado()</em> impide respuestas dobles.</p>
+<p class="codigo-titulo">poo/dominio/solicitud.js</p>
+{{CODIGO:poo/dominio/solicitud.js:1:117}}
+<p>La prueba «Solicitud: calcula total, cambia de estado y bloquea dobles respuestas» verifica el cálculo y la transición. Este control evita que un productor acepte y rechace la misma solicitud.</p>
+
+<h2>4.5 Catálogo</h2>
+<p><em>Catálogo</em> encapsula la colección de productos y ofrece operaciones de consulta: listar disponibles, filtrar por categoría, buscar por nombre o productor y ordenar por precio o nombre. No modifica el estado de los productos; su responsabilidad es la consulta.</p>
+<p class="codigo-titulo">poo/dominio/catalogo.js</p>
+{{CODIGO:poo/dominio/catalogo.js:1:79}}
+<p>La separación entre <em>Catálogo</em> y <em>Producto</em> evita que una clase concentre demasiadas responsabilidades. La prueba «Catálogo: filtra, busca, ordena y consulta por productor» cubre los cuatro criterios de orden y la búsqueda.</p>
+
+<h2>4.6 Tienda: servicio y casos de uso</h2>
+<p><em>Tienda</em> es el servicio de aplicación. Carga y guarda el estado, registra usuarios, autentica, publica y actualiza productos, administra el carrito, confirma solicitudes, responde y exporta. Antes de cada operación valida el rol y la propiedad del recurso; por ejemplo, solo el productor dueño puede modificar un producto y solo el destinatario puede responder una solicitud.</p>
+<p class="codigo-titulo">poo/dominio/tienda.js (registro, ingreso y publicación)</p>
+{{CODIGO:poo/dominio/tienda.js:239:350}}
+<p class="codigo-titulo">poo/dominio/tienda.js (confirmación, respuesta y exportación)</p>
+{{CODIGO:poo/dominio/tienda.js:351:430}}
+<p>El método <em>confirmarSolicitud()</em> recorre el mapa de grupos por productor, crea una solicitud por cada uno, vacía el carrito y persiste el estado. La respuesta usa un booleano <em>aceptar</em> y delega la transición en la clase <em>Solicitud</em>; así la regla de negocio queda en el dominio y no en el servicio.</p>
+
+<h2>4.7 Repositorio y persistencia</h2>
+<p><em>Repositorio</em> define el contrato <em>cargar()</em> y <em>guardar(estado)</em>. <em>RepositorioArchivo</em> implementa el contrato con un archivo JSON y crea la carpeta si no existe; <em>RepositorioMemoria</em> guarda una copia en memoria y se usa en pruebas y en la demostración. Esta abstracción permite sustituir el almacenamiento sin cambiar la tienda.</p>
+<p class="codigo-titulo">poo/persistencia/repositorio.js</p>
+{{CODIGO:poo/persistencia/repositorio.js:1:47}}
+<p>El archivo de datos se guarda en <em>poo/datos/agrimarket.json</em> y está excluido del control de versiones para no publicar datos de ejecución. La prueba de persistencia crea una carpeta temporal, guarda, recupera y verifica el carrito y los usuarios.</p>
+
+<h2>4.8 Interfaz de consola</h2>
+<p>La interfaz usa el módulo nativo <em>readline/promises</em> para leer datos y un formateador propio para imprimir tablas. El menú principal permite ingresar, registrarse o consultar el catálogo; el menú del consumidor permite ver el catálogo, el detalle, la solicitud, confirmar y consultar el historial; el menú del productor permite ver el panel, publicar, editar, desactivar, consultar solicitudes, exportar CSV y editar el perfil.</p>
+<p class="codigo-titulo">poo/interfaz/consola.js (formato de tablas)</p>
+{{CODIGO:poo/interfaz/consola.js:1:60}}
+<p>El formato de tablas se construye con anchos calculados a partir del contenido, lo que mantiene legible la salida en la consola y en las capturas del documento. El archivo <em>poo/index.js</em> contiene los menús y el archivo <em>poo/demo.js</em> ejecuta un recorrido automático del flujo completo.</p>
+
+<h2>4.9 Pruebas automatizadas</h2>
+<p>Las pruebas usan el runner nativo de Node.js (<em>node:test</em>) y el módulo <em>node:assert/strict</em>. Se organizan en tres archivos: dominio, servicio y persistencia. La prueba de servicio usa <em>RepositorioMemoria</em> y una fecha fija para que los resultados sean deterministas.</p>
+<p class="codigo-titulo">poo/pruebas/tienda.test.js (fragmento)</p>
+{{CODIGO:poo/pruebas/tienda.test.js:1:60}}
+<p>La cobertura funcional incluye validaciones, autenticación, registro, publicación, propiedad de productos, agrupamiento de solicitudes, respuestas, exportación CSV y persistencia. Los resultados se presentan en la sección 6 y en el Anexo C.</p>
+
+<!-- 5. TRAZABILIDAD -->
+<h1>5. Trazabilidad con las historias de usuario</h1>
+<p>La Tabla 4 relaciona cada historia del MVP con la operación que la implementa y con la evidencia en el código o en la demostración. Las historias US-01 a US-10 corresponden al MVP de la Actividad 2; la US-11 se incluye porque permite al consumidor ver el estado de sus solicitudes, criterio de aceptación de la US-10. La US-12 (precios de referencia del administrador) se mantiene como fase posterior, tal como se definió en la Actividad 4.</p>
+
+<p class="tbltitle">Tabla 4</p>
+<p class="tblttl">Trazabilidad entre historias de usuario e implementación POO</p>
+<table class="tbl">
+<tr><th style="width:8%">ID</th><th style="width:34%">Historia de usuario</th><th style="width:33%">Implementación</th><th>Evidencia</th></tr>
+<tr><td>US-01</td><td>Registrarme como productor o consumidor.</td><td><em>Tienda.registrar()</em>; <em>Persona</em>, <em>Consumidor</em>, <em>Productor</em>.</td><td>Menú «Registrarme»; prueba de registro.</td></tr>
+<tr><td>US-02</td><td>Iniciar sesión para gestionar mis actividades.</td><td><em>Tienda.autenticar()</em>; <em>verificarClave()</em>.</td><td>Menú «Ingresar»; prueba de autenticación.</td></tr>
+<tr><td>US-03</td><td>Crear el perfil del productor con datos de la finca.</td><td><em>Productor.actualizarPerfil()</em>; <em>Tienda.actualizarPerfil()</em>.</td><td>Menú «Perfil»; prueba de perfil.</td></tr>
+<tr><td>US-04</td><td>Publicar productos con precio y cantidad.</td><td><em>Tienda.publicar()</em>; <em>Producto</em>.</td><td>Menú «Publicar»; prueba de publicación.</td></tr>
+<tr><td>US-05</td><td>Editar o desactivar los productos publicados.</td><td><em>Tienda.actualizarProducto()</em>; <em>desactivarProducto()</em>.</td><td>Menú «Editar» y «Desactivar»; prueba de propiedad.</td></tr>
+<tr><td>US-06</td><td>Explorar el catálogo por categorías.</td><td><em>Catálogo.listar({ categoria })</em>.</td><td>Menú «Catálogo»; prueba de catálogo.</td></tr>
+<tr><td>US-07</td><td>Buscar un producto por nombre o productor.</td><td><em>Catálogo.listar({ texto })</em>.</td><td>Menú «Catálogo»; prueba de búsqueda.</td></tr>
+<tr><td>US-08</td><td>Ver el detalle del producto y del productor.</td><td><em>Tienda.obtenerProducto()</em>; <em>detalleProducto()</em>.</td><td>Menú «Ver detalle»; Paso 5 de la demostración.</td></tr>
+<tr><td>US-09</td><td>Generar una solicitud de compra.</td><td><em>Carrito</em>; <em>Tienda.confirmarSolicitud()</em>; <em>Solicitud</em>.</td><td>Menú «Confirmar»; Pasos 6 y 7.</td></tr>
+<tr><td>US-10</td><td>Recibir y responder las solicitudes.</td><td><em>Tienda.solicitudesDeProductor()</em>; <em>responderSolicitud()</em>.</td><td>Menú «Solicitudes»; Pasos 8 y 9.</td></tr>
+<tr><td>US-11</td><td>Consultar el historial de solicitudes.</td><td><em>Tienda.solicitudesDeConsumidor()</em>.</td><td>Menú «Mis solicitudes»; Paso 10.</td></tr>
+<tr><td>US-12</td><td>Precios de referencia del administrador.</td><td>Fase posterior (no incluida en el MVP).</td><td>Actividad 4, Tabla 3.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia con base en las historias de usuario de la Actividad 2.</p>
+
+<!-- 6. PRUEBAS Y CALIDAD -->
+<h1>6. Pruebas y calidad</h1>
+<p>La estrategia de pruebas combina pruebas unitarias del dominio, pruebas de integración del servicio y pruebas de persistencia. Las pruebas unitarias verifican las reglas de cada clase sin depender de archivos ni de la consola; las de integración recorren los casos de uso con un repositorio en memoria; y las de persistencia comprueban el guardado y la recuperación real en disco. La Tabla 5 resume los grupos y los casos cubiertos.</p>
+
+<p class="tbltitle">Tabla 5</p>
+<p class="tblttl">Grupos de pruebas de la implementación POO</p>
+<table class="tbl">
+<tr><th style="width:22%">Grupo</th><th style="width:58%">Casos cubiertos</th><th>Pruebas</th></tr>
+<tr><td>Persona</td><td>Cifrado de clave, rol, polimorfismo de <em>describir()</em>, validación de correo.</td><td>3</td></tr>
+<tr><td>Producto</td><td>Precio, categoría y unidad inválidos; disponibilidad; actualización y desactivación.</td><td>2</td></tr>
+<tr><td>Carrito</td><td>Acumulación, total, eliminación, producto no disponible y agrupamiento.</td><td>2</td></tr>
+<tr><td>Solicitud</td><td>Total, resumen, transición de estado, doble respuesta y entrega inválida.</td><td>2</td></tr>
+<tr><td>Catálogo</td><td>Filtro, búsqueda, orden por precio y nombre, consulta por productor.</td><td>1</td></tr>
+<tr><td>Tienda</td><td>Semilla, autenticación, registro, publicación, propiedad, perfil, solicitudes, respuesta y CSV.</td><td>9</td></tr>
+<tr><td>Persistencia</td><td>Guardado y recuperación del estado; recarga de usuarios, productos y carrito.</td><td>2</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia. Total: 21 pruebas automatizadas.</p>
+
+<h2>6.1 Resultados</h2>
+<p>Las veintiuna pruebas de la implementación POO se ejecutaron correctamente. Adicionalmente, las cuarenta y nueve pruebas del prototipo web siguen pasando y el análisis estático con ESLint no reporta errores. La Figura 3 muestra el resumen de la ejecución de las pruebas de la aplicación de consola.</p>
+
+<p class="figtitle">Figura 3</p>
+<p class="figttl">Resultado de las pruebas automatizadas de la implementación POO</p>
+<div class="figimg">{{TEXTO:docs/evidencias/pruebas-poo.txt}}</div>
+<p class="nota"><em>Nota.</em> Elaboración propia. Salida de <em>npm run test:poo</em>; el detalle completo está en el Anexo C.</p>
+
+<h2>6.2 Buenas prácticas aplicadas</h2>
+<p>La Tabla 6 relaciona las prácticas de calidad con la forma en que se aplicaron. El objetivo es mostrar que la implementación no solo funciona, sino que sigue un proceso ordenado y verificable (Pressman, 2010; Omaña y Cadenas, 2010).</p>
+
+<p class="tbltitle">Tabla 6</p>
+<p class="tblttl">Buenas prácticas aplicadas en la implementación</p>
+<table class="tbl">
+<tr><th style="width:26%">Práctica</th><th>Aplicación en el proyecto</th></tr>
+<tr><td>Nombres descriptivos</td><td>Clases, métodos y variables en español, con nombres que expresan la intención (<em>confirmarSolicitud</em>, <em>ventasEstimadas</em>).</td></tr>
+<tr><td>Funciones y clases pequeñas</td><td>Cada clase tiene una responsabilidad: producto, carrito, solicitud, catálogo, persistencia o interfaz.</td></tr>
+<tr><td>Validación en el dominio</td><td>Las reglas se validan en los constructores y en los métodos de actualización, no en la consola.</td></tr>
+<tr><td>Manejo de errores</td><td>Excepciones propias y mensajes claros; la interfaz captura el error y lo muestra sin cerrar la aplicación.</td></tr>
+<tr><td>Pruebas automatizadas</td><td>21 pruebas con <em>node:test</em>; repositorio en memoria y reloj fijo para resultados deterministas.</td></tr>
+<tr><td>Análisis estático y formato</td><td>ESLint y Prettier configurados en el repositorio; el análisis no reporta errores.</td></tr>
+<tr><td>Control de versiones</td><td>Git con rama principal, ramas de trabajo y mensajes convencionales; integración continua en GitHub Actions.</td></tr>
+<tr><td>Documentación</td><td>Manual técnico, README del repositorio y comentarios solo donde aportan claridad.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia con base en Martin (2008) y Pressman (2010).</p>
+
+<!-- 7. INSTALACION -->
+<h1>7. Instalación, ejecución y repositorio</h1>
+<p>La aplicación requiere Node.js 18 o superior. El repositorio contiene el prototipo web y la implementación POO. Los comandos de la Tabla 7 permiten ejecutar la consola, la demostración, las pruebas y el prototipo web.</p>
+
+<p class="tbltitle">Tabla 7</p>
+<p class="tblttl">Comandos de ejecución y verificación</p>
+<table class="tbl">
+<tr><th style="width:34%">Comando</th><th>Propósito</th></tr>
+<tr><td>npm install</td><td>Instala las dependencias del prototipo web.</td></tr>
+<tr><td>npm run poo</td><td>Inicia la consola interactiva de AgriMarket.</td></tr>
+<tr><td>npm run poo:demo</td><td>Ejecuta la demostración guiada del flujo completo.</td></tr>
+<tr><td>npm run test:poo</td><td>Ejecuta las 21 pruebas de la implementación POO.</td></tr>
+<tr><td>npm test</td><td>Ejecuta las 49 pruebas del prototipo web.</td></tr>
+<tr><td>npm run lint</td><td>Ejecuta ESLint sobre todo el proyecto.</td></tr>
+<tr><td>npm run build</td><td>Compila el prototipo web en la carpeta <em>dist</em>.</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia.</p>
+
+<p>Para ingresar con los datos de demostración se pueden usar las cuentas de la Tabla 8. Todas las cuentas de ejemplo tienen la contraseña <em>123456</em>; en el código se almacena únicamente su hash.</p>
+
+<p class="tbltitle">Tabla 8</p>
+<p class="tblttl">Cuentas de demostración</p>
+<table class="tbl">
+<tr><th style="width:34%">Correo</th><th style="width:30%">Rol</th><th>Nombre</th></tr>
+<tr><td>maria@ejemplo.com</td><td>Consumidor</td><td>María Fernanda</td></tr>
+<tr><td>jose@ejemplo.com</td><td>Productor</td><td>José Ramón</td></tr>
+<tr><td>maria.lopez@ejemplo.com</td><td>Productor</td><td>María López</td></tr>
+<tr><td>pedro@ejemplo.com</td><td>Productor</td><td>Pedro Ruiz</td></tr>
+<tr><td>ana@ejemplo.com</td><td>Productor</td><td>Ana Gómez</td></tr>
+</table>
+<p class="nota"><em>Nota.</em> Elaboración propia. Contraseña de demostración: 123456.</p>
+
+<p><strong>Repositorio:</strong> https://github.com/Antonio-br14/AgriMarket_Proyecto</p>
+<p><strong>Prototipo web desplegado:</strong> https://agrimarketac.netlify.app/</p>
+
+<!-- 8. EVIDENCIAS -->
+<h1>8. Evidencias</h1>
+<p>El prototipo web desplegado se conserva como evidencia de la interfaz y de los flujos validados en la Actividad 4. Las Figuras 4 a 6 muestran la pantalla de inicio, el catálogo y el panel del productor. La Figura 7 presenta un fragmento de la demostración de la aplicación de consola.</p>
+
+<p class="figtitle">Figura 4</p>
+<p class="figttl">Pantalla de inicio del prototipo web desplegado</p>
+<p class="figimg"><img src="figuras/react_inicio.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. Disponible en https://agrimarketac.netlify.app/</p>
+
+<p class="figtitle">Figura 5</p>
+<p class="figttl">Catálogo con búsqueda y filtro por categorías</p>
+<p class="figimg"><img src="figuras/react_catalogo.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia. La versión web corresponde al prototipo de la Actividad 4.</p>
+
+<p class="figtitle">Figura 6</p>
+<p class="figttl">Panel del productor con productos y solicitudes</p>
+<p class="figimg"><img src="figuras/react_panel.png" style="width:6.3in"></p>
+<p class="nota"><em>Nota.</em> Elaboración propia.</p>
+
+<p class="figtitle">Figura 7</p>
+<p class="figttl">Demostración de la aplicación de consola: solicitud, panel y respuesta</p>
+<div class="figimg">{{TEXTO:docs/evidencias/consola-demo.txt:43:90}}</div>
+<p class="nota"><em>Nota.</em> Elaboración propia. Salida de <em>npm run poo:demo</em>; el recorrido completo está en el Anexo B.</p>
+
+<!-- 9. CONCLUSIONES -->
+<h1>9. Conclusiones</h1>
+<p>La implementación orientada a objetos de AgriMarket permitió cerrar el proyecto con un software funcional, verificable y coherente con la formulación de la Actividad 2 y con el prototipo de la Actividad 4. La transcripción a clases no fue una copia mecánica: obligó a separar responsabilidades, a proteger el estado, a modelar las relaciones entre usuarios, productos y solicitudes, y a expresar las reglas del negocio en el dominio. El resultado evidencia los cuatro pilares de la POO y aplica buenas prácticas de validación, manejo de errores y pruebas automatizadas (Gamma et al., 1994; Martin, 2008).</p>
+<p>La arquitectura en capas y la abstracción del repositorio facilitan el mantenimiento y la evolución. La agrupación de solicitudes por productor corrige una simplificación del prototipo y hace que cada productor gestione únicamente sus pedidos. El cifrado de contraseñas, la inyección de dependencias y las pruebas con repositorio en memoria y reloj fijo son decisiones sencillas que mejoran la seguridad y la confiabilidad del ejercicio. La ejecución de las 21 pruebas de la aplicación de consola y de las 49 pruebas del prototipo web, junto con el análisis estático sin errores, respalda la calidad de la entrega (Pressman, 2010; Omaña y Cadenas, 2010).</p>
+<p>Como limitaciones, la aplicación de consola no incluye backend, base de datos, autenticación con servicios externos ni pagos; la persistencia es un archivo JSON y los datos son de demostración. Estas limitaciones son coherentes con el alcance del MVP y con el carácter académico del proyecto. Como trabajo futuro se propone convertir el dominio en una API REST, conectar el prototipo React a esa API, incorporar una base de datos y ampliar las historias US-11 y US-12. La base de clases, pruebas y documentación deja el proyecto preparado para esas siguientes iteraciones y demuestra que es posible ofrecer un canal de comercialización directa, sencillo y de bajo consumo de datos para los productores de Purísima.</p>
+
+<!-- REFERENCIAS -->
+<h1>Referencias</h1>
+<p class="ref">American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7.ª ed.). https://doi.org/10.1037/0000165-000</p>
+<p class="ref">Báez Pérez, C. I., y Suárez Zarabanda, M. I. (2013). <em>Proceso de desarrollo de software: basado en la articulación de RUP y CMMI priorizando su calidad</em>. Universidad de Boyacá.</p>
+<p class="ref">Barrios Reyes, A. J., y Hernández García, C. S. (2026a). <em>Actividad 2 - Documento de formulación del proyecto AgriMarket</em> [Documento académico]. Corporación Universitaria Iberoamericana.</p>
+<p class="ref">Barrios Reyes, A. J., y Hernández García, C. S. (2026b). <em>Actividad 4 - Diseño del prototipo</em> [Documento académico]. Corporación Universitaria Iberoamericana.</p>
+<p class="ref">Brown, T. (2008). Design thinking. <em>Harvard Business Review, 86</em>(6), 84-92.</p>
+<p class="ref">Fowler, M. (2002). <em>Patterns of enterprise application architecture</em>. Addison-Wesley.</p>
+<p class="ref">Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). <em>Design patterns: Elements of reusable object-oriented software</em>. Addison-Wesley.</p>
+<p class="ref">Martin, R. C. (2008). <em>Clean code: A handbook of agile software craftsmanship</em>. Prentice Hall.</p>
+<p class="ref">Mozilla. (s. f.). <em>Classes</em>. MDN Web Docs. https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Classes</p>
+<p class="ref">Nielsen, J. (2012). <em>Usability 101: Introduction to usability</em>. Nielsen Norman Group.</p>
+<p class="ref">Node.js. (s. f.). <em>Node.js documentation</em>. https://nodejs.org/en/docs</p>
+<p class="ref">Omaña, M., y Cadenas, J. (2010). Manufactura esbelta: una contribución para el desarrollo de software con calidad. <em>Enl@ce: Revista Venezolana de Información, Tecnología y Conocimiento, 7</em>(3), 11-26.</p>
+<p class="ref">Pressman, R. S. (2010). <em>Ingeniería del software: Un enfoque práctico</em> (7.ª ed.). McGraw-Hill.</p>
+<p class="ref">Project Management Institute. (2021). <em>A guide to the project management body of knowledge (PMBOK guide)</em> (7.ª ed.). PMI.</p>
+<p class="ref">React. (s. f.). <em>React: biblioteca de JavaScript para interfaces de usuario</em>. https://react.dev/</p>
+<p class="ref">Sommerville, I. (2011). <em>Ingeniería de software</em> (9.ª ed.). Pearson Educación.</p>
+<p class="ref">Vite. (s. f.). <em>Vite: Next Generation Frontend Tooling</em>. https://vitejs.dev/</p>
+
+<!-- ANEXO A -->
+<h1>Anexo A. Código fuente completo</h1>
+<p>Se incluye el código de las clases del dominio, el servicio y la persistencia. Los archivos de interfaz, menús, demostración y pruebas se encuentran en el repositorio y se referencian en la Tabla 3.</p>
+
+<p class="codigo-titulo">poo/dominio/constantes.js</p>
+{{CODIGO:poo/dominio/constantes.js}}
+<p class="codigo-titulo">poo/dominio/errores.js</p>
+{{CODIGO:poo/dominio/errores.js}}
+<p class="codigo-titulo">poo/dominio/utilidades.js</p>
+{{CODIGO:poo/dominio/utilidades.js}}
+<p class="codigo-titulo">poo/dominio/persona.js</p>
+{{CODIGO:poo/dominio/persona.js}}
+<p class="codigo-titulo">poo/dominio/producto.js</p>
+{{CODIGO:poo/dominio/producto.js}}
+<p class="codigo-titulo">poo/dominio/carrito.js</p>
+{{CODIGO:poo/dominio/carrito.js}}
+<p class="codigo-titulo">poo/dominio/solicitud.js</p>
+{{CODIGO:poo/dominio/solicitud.js}}
+<p class="codigo-titulo">poo/dominio/catalogo.js</p>
+{{CODIGO:poo/dominio/catalogo.js}}
+<p class="codigo-titulo">poo/dominio/csv.js</p>
+{{CODIGO:poo/dominio/csv.js}}
+<p class="codigo-titulo">poo/dominio/tienda.js</p>
+{{CODIGO:poo/dominio/tienda.js}}
+<p class="codigo-titulo">poo/persistencia/repositorio.js</p>
+{{CODIGO:poo/persistencia/repositorio.js}}
+<p class="codigo-titulo">poo/interfaz/consola.js</p>
+{{CODIGO:poo/interfaz/consola.js}}
+
+<!-- ANEXO B -->
+<h1>Anexo B. Salida completa de la demostración</h1>
+<p>La siguiente salida se generó con <em>npm run poo:demo</em>. Recorre el registro, el ingreso, el catálogo, el detalle, el carrito, la confirmación, el panel del productor, la respuesta, el historial, la exportación CSV y la validación de credenciales.</p>
+{{TEXTO:docs/evidencias/consola-demo.txt}}
+
+<!-- ANEXO C -->
+<h1>Anexo C. Resultados completos de las pruebas</h1>
+<p>Salida de <em>npm run test:poo</em> con el runner nativo de Node.js.</p>
+{{TEXTO:docs/evidencias/pruebas-poo.txt}}
+
+<!-- ANEXO D -->
+<h1>Anexo D. Enlaces y estructura del repositorio</h1>
+<p class="noindent"><strong>Repositorio:</strong> https://github.com/Antonio-br14/AgriMarket_Proyecto</p>
+<p class="noindent"><strong>Prototipo web:</strong> https://agrimarketac.netlify.app/</p>
+<p class="noindent"><strong>Carpeta de la implementación POO:</strong> poo/</p>
+<p class="noindent"><strong>Documentación:</strong> docs/</p>
+<p class="noindent"><strong>Pruebas POO:</strong> poo/pruebas/</p>
+<p class="noindent"><strong>Datos de ejecución:</strong> poo/datos/agrimarket.json (generado y excluido del repositorio)</p>
+
+</body>
+</html>
+
