@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  body { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; color: #e6e6e6; font-size: 15px; line-height: 1.4; }
+  .bar { background: #2d2d2d; color: #cfcfcf; font-size: 13px; padding: 8px 18px; border-bottom: 1px solid #3c3c3c; }
+  .pre { padding: 14px 20px 18px 20px; white-space: pre; }
+  .paso { color: #79c0ff; font-weight: bold; }
+  .total { color: #ffd166; }
+  .ok { color: #7ee787; }
+  .pend { color: #d2a8ff; }
+  .dim { color: #9da5b4; }
+</style>
+</head>
+<body>
+<div class="bar">PowerShell — C:\Mio\AgriMarket_Proyecto — npm run poo:demo</div>
+<div class="pre"><span class="paso">PASO 5 · Detalle del producto</span>
+  Plátano hartón · Frutas · $2.500 / kg · 80 kg disponibles
+  Productor: José Ramón · El Naranjal
+
+<span class="paso">PASO 6 · Carrito de la consumidora</span>
+  2 kg de plátano hartón ............ $5.000
+  1 unidad de lechuga ............... $1.500
+  <span class="total">TOTAL ............................. $6.500</span>
+
+<span class="paso">PASO 7 · Solicitudes generadas (una por productor)</span>
+  #1 · José Ramón · 2 kg Plátano hartón · $5.000 · <span class="pend">Pendiente</span>
+  #2 · Ana Gómez  · 1 unidad Lechuga    · $1.500 · <span class="pend">Pendiente</span>
+
+<span class="paso">PASO 8 · Panel de José Ramón</span>
+  Productos publicados: 2
+  Solicitudes recibidas: 1
+  <span class="total">Ventas estimadas: $5.000</span>
+  Mis productos:
+    Plátano hartón · $2.500 / kg · 80 kg · Activo
+    Cacao          · $8.000 / kg · 30 kg · Activo
+
+<span class="paso">PASO 9 · Respuesta a la solicitud</span>
+  <span class="ok">Solicitud #1 respondida: Aceptada.</span>
+
+<span class="paso">PASO 10 · Historial de Laura Restrepo</span>
+  #1 · 2 kg Plátano hartón · $5.000 · <span class="ok">Aceptada</span>
+  #2 · 1 unidad Lechuga    · $1.500 · <span class="pend">Pendiente</span>
+</div>
+</body>
+</html>

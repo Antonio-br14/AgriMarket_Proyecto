@@ -1,8 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$html = Join-Path $root 'Actividad5_Implementacion_AgriMarket.html'
-$docx = Join-Path $root 'Actividad5_Implementacion_AgriMarket.docx'
-$pdf  = Join-Path $root 'Actividad5_Implementacion_AgriMarket.pdf'
+$html = Join-Path $root 'Actividad6_Entrega_Final.html'
+$docx = Join-Path $root 'Actividad 6 - Entrega final del proyecto.docx'
+$pdf  = Join-Path $root 'Actividad 6 - Entrega final del proyecto.pdf'
 
 if (!(Test-Path $html)) { throw "No existe el HTML: $html" }
 

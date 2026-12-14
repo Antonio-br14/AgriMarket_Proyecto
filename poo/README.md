@@ -48,4 +48,4 @@ Todas usan la contraseña `123456`.
 
 ## Documentación
 
-El manual técnico completo está en `docs/Actividad5_Implementacion_AgriMarket.pdf`.
+El manual técnico completo está en `docs/Actividad 6 - Entrega final del proyecto.pdf`.

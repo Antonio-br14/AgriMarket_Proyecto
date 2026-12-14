@@ -45,7 +45,7 @@ if (pendientes) {
   throw new Error(`Quedaron marcadores sin reemplazar: ${pendientes.join(', ')}`)
 }
 
-const salida = join(raiz, 'docs', 'Actividad5_Implementacion_AgriMarket.html')
+const salida = join(raiz, 'docs', 'Actividad6_Entrega_Final.html')
 await writeFile(salida, html, 'utf8')
 
 console.log(`HTML generado: ${salida}`)

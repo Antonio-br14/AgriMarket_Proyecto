@@ -9,7 +9,7 @@ Prototipo funcional de una plataforma web para la **comercialización directa de
 
 ![Pantalla de inicio](capturas/inicio.png)
 
-## Actividad 5 - Implementación del prototipo en POO
+## Actividad 6 - Entrega final del proyecto
 
 Entrega final del curso **Proyecto de software** (docente Ana Milena Mosquera). El prototipo funcional de la Actividad 4 se transcribió a una **aplicación de consola en JavaScript/Node.js** que aplica programación orientada a objetos: clases, encapsulamiento con campos privados, herencia, polimorfismo y abstracción.
 
@@ -18,7 +18,7 @@ Entrega final del curso **Proyecto de software** (docente Ana Milena Mosquera). 
 - **Consola interactiva:** `npm run poo`.
 - **Pruebas:** `npm run test:poo` (21 pruebas con el runner de Node).
 - **Prototipo web desplegado:** https://agrimarketac.netlify.app/
-- **Documento final (PDF):** [`docs/Actividad5_Implementacion_AgriMarket.pdf`](docs/Actividad5_Implementacion_AgriMarket.pdf)
+- **Documento final (PDF):** [`docs/Actividad 6 - Entrega final del proyecto.pdf`](docs/Actividad%206%20-%20Entrega%20final%20del%20proyecto.pdf)
 
 ### Clases principales
 
@@ -36,7 +36,7 @@ Entrega final del curso **Proyecto de software** (docente Ana Milena Mosquera). 
 
 ## Entrega final - Análisis y diseño de sistemas
 
-> Esta sección corresponde a otra asignatura. La entrega de **Proyecto de software** (Actividad 5) se documenta en la sección anterior y en `docs/Actividad5_Implementacion_AgriMarket.pdf`.
+> Esta sección corresponde a otra asignatura. La entrega de **Proyecto de software** (Actividad 6) se documenta en la sección anterior y en `docs/Actividad 6 - Entrega final del proyecto.pdf`.
 
 Este repositorio se reutiliza para la entrega final del proyecto AgriMarket. El MVP es **solo frontend**: usa React, Vite y `localStorage` como mecanismo de persistencia; no requiere backend ni base de datos para desplegarse.
 
@@ -64,7 +64,9 @@ Este repositorio se reutiliza para la entrega final del proyecto AgriMarket. El 
 | --- | --- |
 | Actividad 2 - Formulación del proyecto | `docs/Actividad2_Formulacion_Proyecto_AgriMarket.pdf` |
 | Actividad 4 - Diseño del prototipo | `docs/Actividad4_Prototipo_Funcional_AgriMarket.pdf` |
-| Actividad 5 - Implementación en POO (entrega final) | `docs/Actividad5_Implementacion_AgriMarket.pdf` |
+| Actividad 6 - Entrega final del proyecto | `docs/Actividad 6 - Entrega final del proyecto.pdf` |
+| Manual de usuario (complementario) | `docs/manual-usuario/Manual_Usuario_AgriMarket.pdf` |
+| Manual de usuario editable | `docs/manual-usuario/Manual_Usuario_AgriMarket.pptx` |
 
 ## Demo sin instalar nada
 
@@ -102,7 +104,7 @@ poo/
 ├── index.js            Menú interactivo
 └── demo.js             Demostración guiada
 
-docs/                   Documentos de las actividades 2, 4 y 5
+docs/                   Documentos de las actividades 2, 4 y 6
 ```
 
 ## Puesta en marcha
